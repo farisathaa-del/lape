@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:,"/>
+<title>Ruang Belajar UPKP</title>
+<style>
+:root{
+  --bg:#fdf6f0; --surface:#fffdfb; --surface2:#f7ecdc; --ink:#3d2b2b; --muted:#7d665c; --line:#e9dac6;
+  --teal:#0f4c5c; --gold:#c98a2d; --gold-soft:#f6e3ba;
+  --m1:#0f4c5c; --m2:#8a4a1d; --m3:#47632f; --m4:#7c2d3e; --m5:#2c4a63;
+  --ok:#1e7a3c; --okbg:#e3f2e1; --bad:#b3261e; --badbg:#fbe8e2;
+  --radius:22px;
+  --shadow:0 2px 6px rgba(61,43,43,.05),0 16px 36px -20px rgba(61,43,43,.25);
+  --shadow-lift:0 4px 10px rgba(61,43,43,.06),0 24px 46px -20px rgba(61,43,43,.32);
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Nunito Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1d1410; --surface:#2b1e16; --surface2:#3a2a1e; --ink:#f5ead9; --muted:#c6ad9a; --line:#4e3a2b;
+  --teal:#8ec9d8; --gold:#e2ab4f; --gold-soft:#4d3a15;
+  --m1:#8ec9d8; --m2:#e2a468; --m3:#aacb8d; --m4:#e79cae; --m5:#a3c2de;
+  --ok:#82d198; --okbg:#1d3a22; --bad:#f0988d; --badbg:#43221b;
+  --shadow:0 2px 6px rgba(0,0,0,.35),0 16px 36px -20px rgba(0,0,0,.65);
+  --shadow-lift:0 4px 10px rgba(0,0,0,.4),0 24px 46px -20px rgba(0,0,0,.75); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.62;
+  background:
+    radial-gradient(1100px 540px at 10% -6%, rgba(201,138,45,.15), transparent 60%),
+    radial-gradient(920px 500px at 106% 2%, rgba(15,76,92,.13), transparent 55%),
+    radial-gradient(820px 620px at 50% 116%, rgba(201,138,45,.09), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+@media (prefers-color-scheme: dark){
+  body{background:
+    radial-gradient(1100px 540px at 10% -6%, rgba(226,171,79,.10), transparent 60%),
+    radial-gradient(920px 500px at 106% 2%, rgba(142,201,216,.08), transparent 55%),
+    radial-gradient(820px 620px at 50% 116%, rgba(226,171,79,.06), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+}
+::selection{background:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button,[role="button"],select,summary{min-height:2.25rem}
+.sans{font-family:var(--sans)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+/* HERO */
+.hero{padding:40px 0 8px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,5.4vw,3.2rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em}
+.hero h1 mark{background:var(--gold-soft);color:inherit;padding:0 .18em;border-radius:6px}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:46rem;margin:0 0 18px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--sans);font-size:.82rem;font-weight:600}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;box-shadow:0 1px 3px rgba(61,43,43,.05)}
+/* PROGRESS */
+.progress-box{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:var(--radius);padding:16px 18px;margin:20px 0 6px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.progress-box:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.progress-box .row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--sans);font-size:.86rem;gap:10px;flex-wrap:wrap}
+.pbar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
+.pbar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .5s ease}
+.pdots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;font-family:var(--sans);font-size:.78rem}
+.pdot{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--surface2);color:var(--muted)}
+.pdot.done{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:700}
+/* NAV */
+nav.modules{position:sticky;top:0;z-index:20;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav.modules .links{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;font-family:var(--sans)}
+nav.modules a{flex:0 0 auto;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;min-height:2.25rem;box-shadow:0 1px 3px rgba(61,43,43,.05);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+nav.modules a .dot{width:9px;height:9px;border-radius:50%;margin-right:8px;display:inline-block}
+nav.modules a:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:var(--shadow)}
+/* SECTIONS */
+section.module{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--mc,var(--gold));border-radius:var(--radius);padding:26px 24px;margin:24px 0;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+section.module:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+section.module h2{font-family:var(--serif);font-weight:600;margin:0 0 6px;font-size:1.65rem;line-height:1.2}
+.kicker{font-family:var(--sans);font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mc,var(--gold))}
+.sub{color:var(--muted);margin:0 0 16px;font-size:1.02rem}
+h3{font-family:var(--serif);font-weight:600;font-size:1.22rem;margin:24px 0 8px}
+h4{font-family:var(--serif);font-weight:600;font-size:1.04rem;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 20px;padding:0}
+li{margin:4px 0}
+.callout{border-radius:16px;padding:13px 16px;margin:14px 0;font-size:.97rem}
+.callout.warn{background:var(--badbg);border:1px solid var(--bad)}
+.callout.note{background:var(--surface2);border:1px solid var(--line)}
+.callout.good{background:var(--okbg);border:1px solid var(--ok)}
+.callout b.t{display:block;font-family:var(--sans);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-family:var(--sans);font-size:.82rem;font-weight:800}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em;background:var(--surface2);padding:1px 5px;border-radius:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}section.module{padding:22px 16px}}
+.mini-card{border:1px solid var(--line);border-top:4px solid var(--mc,var(--gold));border-radius:16px;padding:14px 16px;background:var(--surface);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.mini-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.mini-card h4{margin-top:0}
+/* FLOW */
+.flow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px;font-family:var(--sans)}
+.flow button{flex:1 1 140px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:16px;padding:11px 8px;cursor:pointer;font-size:.86rem;font-weight:700;text-align:center;font-family:var(--sans);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.flow button:hover{transform:translateY(-1px);border-color:var(--gold)}
+.flow button .ic{display:block;font-size:1.3rem;margin-bottom:4px}
+.flow button.active{border-color:var(--gold);background:var(--gold-soft)}
+.flow-detail{border:1.5px dashed var(--gold);border-radius:16px;padding:15px 17px;margin-top:10px;background:var(--surface)}
+.flow-detail h4{margin:0 0 6px}
+/* FLASHCARDS */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.flash{display:block;width:100%;perspective:700px;cursor:pointer;min-height:118px;background:none;border:none;padding:0;font-family:inherit;text-align:center;transition:transform .25s ease}
+.flash:hover{transform:translateY(-2px)}
+.flash-inner{display:block;position:relative;width:100%;height:100%;min-height:118px;transition:transform .45s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.flash-front{background:var(--surface2);font-weight:800;font-size:1.02rem}
+.flash-front small{font-weight:600;color:var(--muted);font-size:.72rem;font-family:var(--sans);margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+.flash-back{background:var(--gold-soft);transform:rotateY(180deg);font-size:.92rem;line-height:1.45}
+/* QUIZ */
+.quiz{border:1px solid var(--line);border-top:5px solid var(--mc,var(--gold));border-radius:var(--radius);padding:20px;margin:18px 0;background:var(--surface);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.quiz:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.quiz h4{margin:0 0 4px;font-family:var(--sans);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.q{margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:none;padding-top:4px}
+.q p.qq{font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 13px;text-align:left;cursor:pointer;font-size:.95rem;font-family:inherit;min-height:2.5rem;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.opts button:hover{border-color:var(--gold);transform:translateY(-1px)}
+.opts button.correct{border-color:var(--ok);background:var(--okbg);font-weight:700}
+.opts button.wrong{border-color:var(--bad);background:var(--badbg)}
+.opts button:disabled{cursor:default;opacity:.92}
+.opts button:disabled:hover{transform:none}
+.fb{display:none;margin-top:8px;border-radius:12px;padding:10px 13px;font-size:.92rem}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.quiz-score{font-family:var(--sans);font-size:.88rem;font-weight:800;margin-top:10px}
+/* SIM */
+.sim-steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;font-family:var(--sans)}
+.sim-steps span{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;background:var(--surface2);color:var(--muted)}
+.sim-steps span.cur{border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.sim-steps span.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.sim-panel{border:1px solid var(--line);border-top:5px solid var(--mc,var(--gold));border-radius:var(--radius);padding:20px;background:var(--surface);box-shadow:var(--shadow)}
+.sim-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--gold);background:var(--gold);color:#2b1c10;border-radius:999px;padding:9px 20px;font-weight:800;cursor:pointer;font-family:var(--sans);font-size:.9rem;min-height:2.5rem;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{transform:none;box-shadow:none}
+footer{color:var(--muted);font-size:.9rem;margin-top:34px}
+footer h3{color:var(--ink)}
+footer li{margin:3px 0}
+.tag{font-family:var(--sans);font-size:.72rem;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap;display:inline-block;margin:2px 0}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="lape-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fdf6f0;padding:24px;box-sizing:border-box">
+<form id="lape-gate-form" style="width:100%;max-width:320px;text-align:center;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<h1 style="font-family:'Lora',Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;margin:0 0 8px;color:#3d2b2b">Ruang Belajar</h1>
+<p style="color:#7a5f5c;font-size:.95rem;margin:0 0 20px">Masukkan PIN untuk masuk.</p>
+<input id="lape-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" style="width:100%;padding:12px 14px;font-size:1.2rem;text-align:center;letter-spacing:.35em;border:1px solid #eed9cf;border-radius:12px;box-sizing:border-box;background:#fffdfb;color:#3d2b2b" />
+<button type="submit" style="width:100%;margin-top:12px;padding:12px;font-size:1rem;font-weight:800;border:0;border-radius:12px;background:#0f4c5c;color:#fff;cursor:pointer">Masuk</button>
+<p id="lape-gate-err" style="color:#b23a48;font-size:.9rem;min-height:1.2em;margin:10px 0 0"></p>
+</form>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <h1>Ruang Belajar <mark>UPKP</mark></h1>
+  <p class="lead">Halo Faris — Ujian Penyesuaian Kenaikan Pangkat dari Penata Muda III/a ke Penata Muda Tingkat I III/b, berdasarkan ijazah S-2 Magister Kenotariatan. Ujian 14–17 Desember 2026 di Sentra Kejati Sumatera Utara. Tenggat dokumen 7 Desember, sosialisasi 3 Desember. Lima modul di bawah ini mengikuti empat komponen CAT BKN, ditambah simulasi dan checklist dokumen.</p>
+  <div class="hero-meta">
+    <span class="chip">UPKP 14–17 Des 2026</span>
+    <span class="chip">III/a → III/b · S-2 Kenotariatan</span>
+    <span class="chip">Sentra Kejati Sumut</span>
+    <span class="chip">50 soal kuis + simulasi 10 langkah</span>
+  </div>
+  <div class="progress-box" role="status" aria-live="polite">
+    <div class="row"><span><strong>Progres belajarmu</strong> <span style="color:var(--muted)">(tersimpan selama halaman ini terbuka)</span></span><span id="progText">0%</span></div>
+    <div class="pbar"><div id="progBar"></div></div>
+    <div class="pdots" id="progDots">
+      <span class="pdot" data-p="m1">Modul 1 · TWK</span>
+      <span class="pdot" data-p="m2">Modul 2 · Kompetensi Teknis</span>
+      <span class="pdot" data-p="m3">Modul 3 · Substansi Kejaksaan</span>
+      <span class="pdot" data-p="m4">Modul 4 · Kompetensi Penunjang</span>
+      <span class="pdot" data-p="m5">Modul 5 · Simulasi</span>
+    </div>
+  </div>
+</header>
+
+<nav class="modules" aria-label="Navigasi modul">
+  <div class="links">
+    <a href="#checklist"><span class="dot" style="background:var(--gold)"></span>Checklist Dokumen</a>
+    <a href="#modul1"><span class="dot" style="background:var(--m1)"></span>1 · TWK</a>
+    <a href="#modul2"><span class="dot" style="background:var(--m2)"></span>2 · Kompetensi Teknis</a>
+    <a href="#modul3"><span class="dot" style="background:var(--m3)"></span>3 · Substansi Kejaksaan</a>
+    <a href="#modul4"><span class="dot" style="background:var(--m4)"></span>4 · Kompetensi Penunjang</a>
+    <a href="#modul5"><span class="dot" style="background:var(--m5)"></span>5 · Simulasi</a>
+    <a href="#sumber">Sumber</a>
+  </div>
+</nav>
+
+<style>
+.check-sec{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);padding:26px 24px;margin:26px 0}
+.check-sec h2{font-family:var(--serif);font-size:1.5rem;margin:0 0 6px}
+.check-sec .sub{color:var(--muted);margin:0 0 16px}
+.check-sec table{margin-bottom:18px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer}
+.check-item input{flex:0 0 auto;width:22px;height:22px;margin-top:2px;accent-color:var(--teal);cursor:pointer}
+.check-item span b{display:block}
+.check-item span small{color:var(--muted)}
+.check-item.done span b{text-decoration:line-through;color:var(--muted)}
+.check-count{font-weight:800;color:var(--teal)}
+</style>
+<section class="check-sec" id="checklist">
+  <p class="kicker">Mulai dari sini — tenggat 7 Desember 2026</p>
+  <h2>Checklist Administrasi UPKP</h2>
+  <p class="sub">Centang yang sudah beres. Centang tersimpan di perangkat ini (localStorage). Dokumen di bawah mengikuti poin 4 Surat Biro Kepegawaian B-7349/C.4/Cp.2/12/2026.</p>
+  <table>
+    <tr><th style="width:34%">Tanggal kunci</th><th>Isi</th></tr>
+    <tr><td><strong>Kamis, 3 Des 2026 · 09.00 WIB</strong></td><td>Sosialisasi SE JAM Pembinaan 04/C/Chk.1/11/2026 + penjelasan teknis UPKP 2026, via Zoom — Meeting ID <strong>948 6843 2037</strong>, passcode <strong>Biropeg-3</strong>. Peserta dari Kejari: Kasubbag Pembinaan.</td></tr>
+    <tr><td><strong>Senin, 7 Des 2026</strong></td><td>Batas akhir pengusulan &amp; unggah dokumen pendukung lewat MySimkari, diverifikasi berjenjang oleh satuan kerja pengusul dan divalidasi Biro Kepegawaian.</td></tr>
+    <tr><td><strong>14–17 Des 2026</strong></td><td>Pelaksanaan UPKP — Faris di <strong>Sentra Kejati Sumatera Utara</strong> (wilayah Kejati Aceh, Sumut, Riau, Sumbar, Kepri). Sesi CAT persisnya (tanggal &amp; jam) <strong>belum terverifikasi</strong> — tanyakan di sosialisasi 3 Des.</td></tr>
+    <tr><td><strong>Kontak admin</strong></td><td>Bagian Pengembangan Pegawai, Biro Kepegawaian — WA <strong>0852-2095-2026</strong>.</td></tr>
+  </table>
+  <p><span class="check-count" id="checkCount">0 dari 13 selesai</span> &nbsp;·&nbsp; <button type="button" class="btn ghost" id="checkReset" style="padding:6px 12px;min-height:0;font-size:.85rem">Reset centang</button></p>
+  <h3>Dokumen pendukung — poin 4 surat</h3>
+  <label class="check-item"><input type="checkbox" data-ck="a"><span><b>a. Surat usulan dari Kepala Kejaksaan Tinggi</b><small>Diurus lewat Kejati Aceh — pastikan namamu masuk daftar usulan sebelum 7 Des.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="b"><span><b>b. Surat Rekomendasi dari Kepala Kejaksaan Tinggi (format terlampir di surat)</b><small>Formatnya ada di lampiran surat Biropeg (hlm. 4 PDF) — ditandatangani Kajati.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="c"><span><b>c. Surat Keputusan Pangkat Terakhir (Penata Muda III/a)</b><small>SK pangkat terakhirmu — cek nomor, tanggal, dan golongan ruangnya.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="d"><span><b>d. Ijazah &amp; transkrip nilai S-2 Magister Kenotariatan — IPK minimal 3,0</b><small>Syarat khusus S-2 (poin 4.d surat). IPK-mu 3,88 — di atas ambang 3,0, lolos.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="e"><span><b>e. Akreditasi Universitas &amp; Program Studi</b><small>Ijazah harus dari satuan pendidikan berizin dan memenuhi akreditasi paling rendah terakreditasi saat ijazah diterbitkan.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="f"><span><b>f. SKP Tahun 2025</b><small>Hasil penilaian kinerja harus memenuhi persyaratan kenaikan pangkat sesuai peraturan perundang-undangan.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="g"><span><b>g. Surat Keterangan Kepegawaian (Clearance)</b><small>Menyatakan tidak sedang menjalani hukuman disiplin dan tidak dalam proses pemeriksaan atas dugaan pelanggaran disiplin.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="h"><span><b>h. Surat Izin Belajar S-2 (sudah ada)</b><small>S-2-mu diperoleh sesudah diangkat CPNS, dengan Surat Izin Belajar — lampirkan surat itu. Poin 4.h surat (Surat Ijin Belajar/Surat Keterangan bagi ijazah yang diperoleh sebelum CPNS) tidak berlaku untukmu.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="i"><span><b>i. Screenshot verifikasi ijazah lewat SIVIL</b><small>Verifikasi nomor ijazah di https://ijazah.kemdikbud.go.id/ (SIVIL — Sistem Verifikasi Ijazah Secara Elektronik), lampirkan screenshot keterangannya.</small></span></label>
+  <h3>Syarat &amp; langkah lain</h3>
+  <label class="check-item"><input type="checkbox" data-ck="j"><span><b>j. Surat keterangan kompetensi dari Kepala Kejaksaan Tinggi</b><small>Poin 3.a.1 surat: bukti kamu memiliki kompetensi melaksanakan tugas sesuai ijazah S-2 — untuk PNS Kejari ditandatangani Kajati.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="k"><span><b>k. Unggah semua dokumen ke MySimkari</b><small>Pengusulan dan unggah lewat aplikasi kepegawaian (MySimkari) — paling lambat 7 Des 2026, lalu divalidasi Biro Kepegawaian.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="l"><span><b>l. Ikuti sosialisasi 3 Desember 2026, 09.00 WIB</b><small>Zoom ID 948 6843 2037, passcode Biropeg-3. Catat: passing grade, pemetaan Kanreg BKN untuk Sentra Sumut, dan isi SE JAM Pembinaan — ketiganya belum ada di surat ini.</small></span></label>
+  <label class="check-item"><input type="checkbox" data-ck="m"><span><b>m. Cek relevansi bidang ilmu S-2 dengan jabatan</b><small>Bidang ilmu/program studi harus masih relevan dengan kualifikasi pendidikan untuk jabatan yang diduduki, sesuai lampiran SE JAM Pembinaan 04/C/Chk.1/11/2026 — isi SE itu belum ada di tangan, jadi konfirmasi di sosialisasi.</small></span></label>
+  <div class="callout warn"><b class="t">Yang belum terverifikasi — jangan dihafal sebagai fakta</b>Passing grade tiap komponen CAT; tanggal &amp; jam sesi CAT Faris; Kanreg BKN mana yang dipakai Sentra Sumut (surat hanya menyebut 5 Kanreg: Medan, Palembang, Jakarta, Surabaya, Makassar — Medan paling masuk akal untuk Sumut, tapi belum dinyatakan eksplisit); dan isi SE JAM Pembinaan 04/C/Chk.1/11/2026. Semuanya ditanyakan di sosialisasi 3 Desember.</div>
+</section>
+<script>
+(function(){
+var KEY="upkp-checklist-v1";
+var boxes=Array.prototype.slice.call(document.querySelectorAll("#checklist input[data-ck]"));
+var count=document.getElementById("checkCount");
+var saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+function refresh(){
+  var done=0;
+  boxes.forEach(function(b){
+    var on=!!saved[b.getAttribute("data-ck")];
+    b.checked=on;
+    b.closest(".check-item").classList.toggle("done",on);
+    if(on)done++;
+  });
+  count.textContent=done+" dari "+boxes.length+" selesai";
+}
+boxes.forEach(function(b){
+  b.addEventListener("change",function(){
+    saved[b.getAttribute("data-ck")]=b.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+    refresh();
+  });
+});
+document.getElementById("checkReset").addEventListener("click",function(){
+  saved={};
+  try{localStorage.removeItem(KEY);}catch(e){}
+  refresh();
+});
+refresh();
+})();
+</script>
+
+<section class="module" id="modul1" style="--mc:var(--m1)" data-module="m1">
+  <p class="kicker">Modul 1 · 40 soal (per SE BKN 10/2024 — sumber sekunder)</p>
+  <h2>Tes Wawasan Kebangsaan (TWK)</h2>
+  <p class="sub">Empat rumpun: Pancasila, UUD 1945, sejarah Indonesia, dan Bahasa Indonesia. TWK menguji wawasan kebangsaan, bukan hafalan tanggal semata — pahami logika tiap pasal dan peristiwa, lalu latih lewat kuis.</p>
+
+  <h3>Pancasila — lima sila, satu tarikan napas</h3>
+  <table>
+    <tr><th style="width:22%">Sila</th><th>Bunyi &amp; nilai intinya</th></tr>
+    <tr><td><strong>1. Ketuhanan Yang Maha Esa</strong></td><td>Keyakinan kepada Tuhan, toleransi antarumat beragama, dan kebebasan beribadah sesuai agama masing-masing.</td></tr>
+    <tr><td><strong>2. Kemanusiaan yang adil dan beradab</strong></td><td>Menjunjung martabat manusia, berlaku adil, dan tidak semena-mena terhadap orang lain.</td></tr>
+    <tr><td><strong>3. Persatuan Indonesia</strong></td><td>Menempatkan persatuan, kesatuan, dan kepentingan bangsa di atas kepentingan pribadi atau golongan.</td></tr>
+    <tr><td><strong>4. Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</strong></td><td>Musyawarah untuk mufakat, menghormati pendapat, dan mengambil keputusan bersama.</td></tr>
+    <tr><td><strong>5. Keadilan sosial bagi seluruh rakyat Indonesia</strong></td><td>Perbuatan adil, keseimbangan hak dan kewajiban, dan tidak menggunakan hak milik untuk hal yang merugikan kepentingan umum.</td></tr>
+  </table>
+  <p>Pancasila ditetapkan sebagai dasar negara dalam Pembukaan UUD 1945 — sila-silanya dirumuskan dalam sidang BPUPKI (1 Juni 1945, pidato Soekarno), dimatangkan dalam Piagam Jakarta (22 Juni 1945), lalu ditetapkan PPKI pada 18 Agustus 1945.</p>
+  <div class="callout note"><b class="t">Jebakan yang sering keluar</b>Soal TWK sering memakai studi kasus perilaku sehari-hari dan menanyakan sila mana yang tercermin. Kuncinya: kenali kata kunci tiap sila — “toleransi/ibadah” = sila 1, “adil/martabat” = sila 2, “persatuan/gotong royong” = sila 3, “musyawarah/mufakat” = sila 4, “adil/sosial/keseimbangan hak-kewajiban” = sila 5.</div>
+
+  <h3>UUD 1945 — pasal yang paling sering diujikan</h3>
+  <table>
+    <tr><th style="width:30%">Pasal</th><th>Isi kunci</th></tr>
+    <tr><td><strong>Pasal 1 ayat (2)</strong></td><td>Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.</td></tr>
+    <tr><td><strong>Pasal 1 ayat (3)</strong></td><td>Negara Indonesia adalah negara hukum.</td></tr>
+    <tr><td><strong>Pasal 27 ayat (1)</strong></td><td>Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.</td></tr>
+    <tr><td><strong>Pasal 28A–28J</strong></td><td>Hak asasi manusia — hidup, berkeluarga, mengembangkan diri, keadilan, kebebasan beragama/berpendapat/berserikat, dan pembatasannya (Pasal 28J).</td></tr>
+    <tr><td><strong>Pasal 29</strong></td><td>Negara berdasar atas Ketuhanan Yang Maha Esa; negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya dan beribadat menurut agamanya.</td></tr>
+    <tr><td><strong>Pasal 31</strong></td><td>Hak mendapat pendidikan; negara mengusahakan dan menyelenggarakan satu sistem pendidikan nasional.</td></tr>
+    <tr><td><strong>Pasal 33</strong></td><td>Perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan; bumi, air, dan kekayaan alam dikuasai negara untuk kemakmuran rakyat.</td></tr>
+    <tr><td><strong>Pasal 34</strong></td><td>Fakir miskin dan anak-anak terlantar dipelihara oleh negara.</td></tr>
+  </table>
+  <p>UUD 1945 diamandemen <strong>4 kali</strong> (1999, 2000, 2001, 2002). Pembukaan UUD 1945 terdiri atas 4 alinea — alinea keempat memuat rumusan Pancasila dan tujuan negara: melindungi segenap bangsa, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.</p>
+
+  <h3>Sejarah Indonesia — garis waktu yang wajib hafal</h3>
+  <table>
+    <tr><th style="width:30%">Tanggal</th><th>Peristiwa</th></tr>
+    <tr><td><strong>20 Mei 1908</strong></td><td>Budi Utomo berdiri — tonggak kebangkitan nasional.</td></tr>
+    <tr><td><strong>28 Oktober 1928</strong></td><td>Sumpah Pemuda — satu tanah air, satu bangsa, satu bahasa: Indonesia.</td></tr>
+    <tr><td><strong>29 Mei – 1 Juni 1945</strong></td><td>Sidang BPUPKI membahas dasar negara; 1 Juni 1945 Soekarno menyampaikan Pancasila.</td></tr>
+    <tr><td><strong>22 Juni 1945</strong></td><td>Piagam Jakarta dirumuskan Panitia Sembilan.</td></tr>
+    <tr><td><strong>17 Agustus 1945</strong></td><td>Proklamasi Kemerdekaan Indonesia.</td></tr>
+    <tr><td><strong>18 Agustus 1945</strong></td><td>PPKI menetapkan UUD 1945 dan memilih Soekarno–Hatta sebagai Presiden dan Wakil Presiden.</td></tr>
+    <tr><td><strong>27 Desember 1949</strong></td><td>Penyerahan kedaulatan dari Belanda — pengakuan kemerdekaan secara de jure.</td></tr>
+    <tr><td><strong>Mei 1998</strong></td><td>Reformasi — berakhirnya Orde Baru, dimulainya era keterbukaan dan amandemen UUD 1945.</td></tr>
+  </table>
+
+  <h3>Bahasa Indonesia — yang paling sering menjebak</h3>
+  <ul>
+    <li><strong>Kata baku vs tidak baku:</strong> apotek (bukan apotik), atlet (bukan atlit), sistem (bukan sistim), kualitas (bukan kwalitas), objek (bukan obyek), subjek, aktif (bukan aktip), standar (bukan standart).</li>
+    <li><strong>Kalimat efektif:</strong> hemat kata, tidak bermakna ganda, subjek–predikat jelas, dan tidak ada pleonasme (“naik ke atas”, “turun ke bawah”, “saling berbalasan” — buang salah satunya).</li>
+    <li><strong>Imbuhan:</strong> me- + kata berawalan s menjadi meny- (sapu → menyapu), me- + k/p/t menjadi meng-/mem-/men- (kirim → mengirim, potong → memotong, tulis → menulis).</li>
+    <li><strong>Tanda baca:</strong> koma sebelum “dan” pada perincian tiga unsur atau lebih; titik dua setelah pernyataan lengkap; tanda petik untuk kutipan langsung.</li>
+    <li><strong>Pedoman ejaan terbaru:</strong> EYD Edisi V (2022) dari Badan Pengembangan dan Pembinaan Bahasa.</li>
+  </ul>
+
+  <h3>Alur seleksi UPKP — klik tiap tahap</h3>
+  <div class="flow" id="flow1" role="tablist" aria-label="Alur tahapan seleksi UPKP">
+    <button data-flow="0" class="active"><span class="ic">📋</span>Administrasi</button>
+    <button data-flow="1"><span class="ic">🩺</span>Kesehatan</button>
+    <button data-flow="2"><span class="ic">🧠</span>Psikologi</button>
+    <button data-flow="3"><span class="ic">💻</span>CAT BKN</button>
+    <button data-flow="4"><span class="ic">🎤</span>Wawancara</button>
+  </div>
+  <div class="flow-detail" id="flowDetail"></div>
+
+  <div class="quiz" data-quiz="m1">
+    <h4>Kuis Modul 1 · Cek Pemahaman</h4>
+    <div class="q" data-answer="3" data-explain="Sila ke-4 adalah kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan — kata kuncinya musyawarah dan mufakat.">
+      <p class="qq">1. Warga bermusyawarah menentukan jadwal ronda demi keamanan lingkungan. Sila Pancasila yang paling tercermin?</p>
+      <div class="opts"><button>Sila ke-1</button><button>Sila ke-2</button><button>Sila ke-3</button><button>Sila ke-4 — kerakyatan, musyawarah untuk mufakat</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="PPKI menetapkan UUD 1945 pada 18 Agustus 1945, sehari setelah Proklamasi. Piagam Jakarta dirumuskan 22 Juni 1945; pidato Soekarno 1 Juni 1945.">
+      <p class="qq">2. UUD 1945 ditetapkan sebagai konstitusi oleh PPKI pada tanggal?</p>
+      <div class="opts"><button>1 Juni 1945</button><button>22 Juni 1945</button><button>18 Agustus 1945</button><button>27 Desember 1949</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Pasal 1 ayat (2): kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar. Pasal 1 ayat (3) adalah negara hukum.">
+      <p class="qq">3. “Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.” Pasal berapa?</p>
+      <div class="opts"><button>Pasal 1 ayat (2) UUD 1945</button><button>Pasal 1 ayat (3) UUD 1945</button><button>Pasal 27 ayat (1) UUD 1945</button><button>Pasal 33 UUD 1945</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Sumpah Pemuda 28 Oktober 1928: bertanah air satu, berbangsa satu, dan berbahasa satu — Indonesia. Budi Utomo 20 Mei 1908.">
+      <p class="qq">4. Ikrar “satu tanah air, satu bangsa, satu bahasa Indonesia” diucapkan pada peristiwa?</p>
+      <div class="opts"><button>Budi Utomo, 20 Mei 1908</button><button>Sumpah Pemuda, 28 Oktober 1928</button><button>Proklamasi, 17 Agustus 1945</button><button>Piagam Jakarta, 22 Juni 1945</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Pasal 27 ayat (1): segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan. Ini dasar persamaan di hadapan hukum.">
+      <p class="qq">5. Seorang pejabat dan warga biasa diperlakukan sama di hadapan hukum. Dasar konstitusionalnya?</p>
+      <div class="opts"><button>Pasal 29 UUD 1945</button><button>Pasal 31 UUD 1945</button><button>Pasal 27 ayat (1) UUD 1945</button><button>Pasal 34 UUD 1945</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="UUD 1945 diamandemen empat kali: 1999, 2000, 2001, dan 2002 — semuanya pada masa Reformasi.">
+      <p class="qq">6. UUD 1945 telah diamandemen sebanyak?</p>
+      <div class="opts"><button>2 kali</button><button>4 kali (1999–2002)</button><button>5 kali</button><button>Belum pernah</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Bentuk baku: apotek, atlet, sistem, kualitas, objek. Bentuk “apotik”, “atlit”, “sistim” adalah tidak baku.">
+      <p class="qq">7. Pasangan kata baku yang benar?</p>
+      <div class="opts"><button>apotek, atlet, sistem</button><button>apotik, atlit, sistim</button><button>apotek, atlit, sistim</button><button>apotik, atlet, sistem</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="“Naik ke atas” adalah pleonasme — “naik” sudah mengandung arah ke atas. Kalimat efektif: “Ia naik ke lantai dua.”">
+      <p class="qq">8. Kalimat yang TIDAK efektif karena pleonasme?</p>
+      <div class="opts"><button>Ia naik ke lantai dua</button><button>Mereka berdiskusi tentang anggaran</button><button>Ia naik ke atas untuk mengambil berkas</button><button>Surat itu sudah ditandatangani</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="3" data-explain="Pasal 33: perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan; bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat.">
+      <p class="qq">9. “Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.” Pasal berapa?</p>
+      <div class="opts"><button>Pasal 27 UUD 1945</button><button>Pasal 29 UUD 1945</button><button>Pasal 31 UUD 1945</button><button>Pasal 33 UUD 1945</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Sila ke-2: kemanusiaan yang adil dan beradab — kata kunci martabat, adil, dan tidak semena-mena. Sila ke-5 menekankan keadilan sosial dan keseimbangan hak-kewajiban.">
+      <p class="qq">10. Seorang jaksa memperlakukan tersangka dengan bermartabat dan tidak semena-mena selama pemeriksaan. Sila yang paling tercermin?</p>
+      <div class="opts"><button>Sila ke-1</button><button>Sila ke-2 — kemanusiaan yang adil dan beradab</button><button>Sila ke-3</button><button>Sila ke-5</button></div>
+      <div class="fb"></div>
+    </div>
+    <p class="quiz-score" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="module" id="modul2" style="--mc:var(--m2)" data-module="m2">
+  <p class="kicker">Modul 2 · 30 soal (per SE BKN 10/2024 — sumber sekunder)</p>
+  <h2>Tes Kompetensi Teknis</h2>
+  <p class="sub">Perkantoran, peraturan kepegawaian, pelayanan publik, tata kelola pemerintahan, dan kebijakan publik. Ini modul yang paling “buku” — hafalkan angka dan pasalnya, lalu kaitkan dengan pekerjaan harianmu di Kejari.</p>
+
+  <h3>UU 20/2023 tentang ASN — peta besarnya</h3>
+  <ul>
+    <li><strong>ASN = PNS + PPPK</strong> (Pasal 1). Keduanya pegawai ASN; PNS berstatus tetap, PPPK berstatus perjanjian kerja.</li>
+    <li><strong>Nilai dasar (Pasal 4) — BerAKHLAK:</strong> Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.</li>
+    <li><strong>Kode etik dan kode perilaku</strong> mengikat seluruh pegawai ASN — pelanggaran kode etik ditindaklanjuti secara berjenjang.</li>
+    <li><strong>Sistem merit (Pasal 1 angka 15):</strong> pengelolaan ASN berdasarkan kualifikasi, kompetensi, dan kinerja secara adil dan wajar, tanpa diskriminasi.</li>
+    <li><strong>Manajemen ASN</strong> meliputi penyusunan dan penetapan kebutuhan, pengadaan, pengangkatan, pangkat, jabatan, pengembangan karier, pola karier, promosi, mutasi, penilaian kinerja, penggajian dan tunjangan, penghargaan, disiplin, pemberhentian, jaminan pensiun dan jaminan hari tua, serta perlindungan.</li>
+  </ul>
+
+  <h3>PP 11/2017 jo. PP 17/2020 — Manajemen PNS</h3>
+  <ul>
+    <li><strong>Kenaikan pangkat</strong> diberikan berdasarkan sistem prestasi kerja dan sistem kenaikan pangkat reguler. Kenaikan pangkat pilihan antara lain untuk menduduki jabatan struktural/fungsional tertentu, menunjukkan prestasi luar biasa, atau memperoleh ijazah baru — inilah jalur UPKP yang sedang kamu tempuh.</li>
+    <li><strong>Dasar UPKP:</strong> PP 99/2000 jo. PP 12/2002 tentang Kenaikan Pangkat PNS, dan Keputusan Kepala BKN Nomor 12 Tahun 2002 tentang ketentuan pelaksanaannya.</li>
+    <li><strong>Jabatan ASN</strong> terdiri atas Jabatan Administrasi, Jabatan Fungsional, dan Jabatan Pimpinan Tinggi.</li>
+    <li><strong>Pengembangan kompetensi</strong> dilakukan melalui pendidikan dan pelatihan, seminar, kursus, dan penataran — minimal 20 jam pelajaran per tahun untuk setiap PNS.</li>
+    <li><strong>Penilaian kinerja:</strong> SKP disusun setiap tahun dan menjadi dasar penilaian prestasi kerja serta pertimbangan karier.</li>
+  </ul>
+
+  <h3>PP 94/2021 — Disiplin PNS: kewajiban, larangan, hukuman</h3>
+  <p>Kewajiban pokok antara lain: setia dan taat kepada Pancasila, UUD 1945, NKRI, dan pemerintah; menaati peraturan perundang-undangan; melaksanakan tugas kedinasan dengan penuh tanggung jawab; menjaga rahasia jabatan; masuk kerja dan menaati ketentuan jam kerja; serta bersikap jujur dan tidak menyalahgunakan wewenang.</p>
+  <p>Larangan pokok antara lain: menyalahgunakan wewenang; menjadi perantara untuk mendapatkan keuntungan pribadi/orang lain dengan menggunakan wewenang; menerima hadiah atau pemberian yang berhubungan dengan jabatan; dan melakukan kegiatan yang merugikan negara.</p>
+  <table>
+    <tr><th style="width:22%">Tingkat hukuman</th><th>Jenis hukuman disiplin</th></tr>
+    <tr><td><strong>Ringan</strong></td><td>Teguran lisan; teguran tertulis; pernyataan tidak puas secara tertulis.</td></tr>
+    <tr><td><strong>Sedang</strong></td><td>Pemotongan tunjangan kinerja sebesar 25% selama 6 bulan; 9 bulan; atau 12 bulan.</td></tr>
+    <tr><td><strong>Berat</strong></td><td>Penurunan pangkat setingkat lebih rendah selama 12 bulan; pembebasan dari jabatan; pemberhentian dengan hormat tidak atas permintaan sendiri sebagai PNS; pemberhentian tidak dengan hormat sebagai PNS.</td></tr>
+  </table>
+  <p>Hukuman disiplin dijatuhkan oleh pejabat yang berwenang menghukum sesuai tingkat dan jenis pelanggarannya, setelah PNS yang bersangkutan diperiksa dan diberi kesempatan membela diri.</p>
+
+  <h3>UU 25/2009 — Pelayanan Publik</h3>
+  <p><strong>Asas pelayanan publik (Pasal 4):</strong> kepentingan umum; kepastian hukum; kesamaan hak; keseimbangan hak dan kewajiban; keprofesionalan; partisipatif; persamaan perlakuan/tidak diskriminatif; keterbukaan; akuntabilitas; fasilitas dan perlakuan khusus bagi kelompok rentan; ketepatan waktu; serta kecepatan, kemudahan, dan keterjangkauan.</p>
+  <p><strong>Standar pelayanan (Pasal 21)</strong> sekurang-kurangnya meliputi: persyaratan; sistem, mekanisme, dan prosedur; jangka waktu penyelesaian; biaya/tarif; produk pelayanan; sarana, prasarana, dan/atau fasilitas; kompetensi pelaksana; pengawasan internal; penanganan pengaduan, saran, dan masukan; jumlah pelaksana; jaminan pelayanan; jaminan keamanan dan keselamatan pelayanan; serta evaluasi kinerja pelaksana.</p>
+  <ul>
+    <li><strong>Maklumat pelayanan:</strong> pernyataan tertulis berisi kesanggupan dan kewajiban penyelenggara untuk melaksanakan pelayanan sesuai standar.</li>
+    <li><strong>Pengaduan:</strong> masyarakat berhak mengadu; penyelenggara wajib mengelola pengaduan dan menindaklanjutinya.</li>
+  </ul>
+
+  <h3>Perkantoran &amp; tata naskah dinas</h3>
+  <ul>
+    <li><strong>Tata naskah dinas</strong> mengatur jenis, format, dan tata cara pembuatan surat dinas — antara lain surat undangan, surat perintah, surat tugas, nota dinas, dan disposisi pimpinan.</li>
+    <li><strong>Disposisi:</strong> instruksi tertulis pimpinan pada surat masuk yang menunjukkan tindak lanjut, pejabat yang dituju, dan batas waktu.</li>
+    <li><strong>Kearsipan (UU 43/2009):</strong> arsip dinamis (aktif dan inaktif) dan arsip statis; arsip dijaga keautentikan, keutuhan, dan keamanannya; penyusutan arsip dilakukan lewat pemindahan, pemusnahan, atau penyerahan.</li>
+    <li><strong>Manajemen perkantoran yang baik:</strong> alur surat masuk–keluar terdokumentasi, register tertib, dan arsip mudah ditemukan kembali saat dibutuhkan (misalnya saat pemeriksaan atau persidangan).</li>
+  </ul>
+
+  <h3>Tata kelola pemerintahan &amp; kebijakan publik</h3>
+  <p><strong>Prinsip tata kelola pemerintahan yang baik (good governance, UNDP):</strong> partisipasi, supremasi hukum, transparansi, daya tanggap (responsif), berorientasi pada konsensus, kesetaraan, efektivitas dan efisiensi, akuntabilitas, serta visi strategis.</p>
+  <p><strong>Siklus kebijakan publik:</strong> penyusunan agenda → formulasi kebijakan → adopsi/legitimasi → implementasi → evaluasi. Evaluasi yang buruk membuat kebijakan yang sama gagal berulang — karena itu setiap kebijakan perlu indikator keberhasilan yang terukur sejak dirumuskan.</p>
+
+  <h3>Flashcard peraturan kunci — klik untuk membalik</h3>
+  <div class="flash-grid" id="flashTenggat"></div>
+
+  <div class="quiz" data-quiz="m2">
+    <h4>Kuis Modul 2 · Cek Pemahaman</h4>
+    <div class="q" data-answer="1" data-explain="UU 20/2023: ASN terdiri atas PNS dan PPPK. PNS berstatus tetap; PPPK diangkat berdasarkan perjanjian kerja.">
+      <p class="qq">1. Menurut UU 20/2023, Aparatur Sipil Negara terdiri atas?</p>
+      <div class="opts"><button>Hanya PNS</button><button>PNS dan PPPK</button><button>PNS, PPPK, dan honorer</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Pasal 4 UU 20/2023: nilai dasar BerAKHLAK — Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.">
+      <p class="qq">2. Yang termasuk nilai dasar ASN “BerAKHLAK” adalah?</p>
+      <div class="opts"><button>Berani, Akurat, Kreatif</button><button>Berorientasi Pelayanan, Akuntabel, Kompeten</button><button>Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Sistem merit: pengelolaan ASN berdasarkan kualifikasi, kompetensi, dan kinerja secara adil dan wajar tanpa diskriminasi (Pasal 1 angka 15 UU 20/2023).">
+      <p class="qq">3. Apa makna sistem merit dalam manajemen ASN?</p>
+      <div class="opts"><button>Promosi berdasarkan senioritas semata</button><button>Pengelolaan ASN berdasarkan kualifikasi, kompetensi, dan kinerja secara adil tanpa diskriminasi</button><button>Pengangkatan berdasarkan kedekatan dengan pimpinan</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="PP 94/2021: hukuman disiplin sedang berupa pemotongan tunjangan kinerja 25% selama 6, 9, atau 12 bulan. Teguran tertulis adalah hukuman ringan; penurunan pangkat adalah hukuman berat.">
+      <p class="qq">4. Seorang PNS dijatuhi pemotongan tunjangan kinerja 25% selama 9 bulan. Tingkat hukuman disiplinnya?</p>
+      <div class="opts"><button>Sedang</button><button>Ringan</button><button>Berat</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Hukuman disiplin berat antara lain penurunan pangkat setingkat lebih rendah selama 12 bulan, pembebasan dari jabatan, dan pemberhentian (dengan hormat tidak atas permintaan sendiri, atau tidak dengan hormat).">
+      <p class="qq">5. Yang termasuk hukuman disiplin BERAT menurut PP 94/2021?</p>
+      <div class="opts"><button>Teguran lisan</button><button>Pemotongan tunjangan kinerja 25% selama 6 bulan</button><button>Penurunan pangkat setingkat lebih rendah selama 12 bulan</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Dasar UPKP: PP 99/2000 jo. PP 12/2002 dan Keputusan Kepala BKN Nomor 12 Tahun 2002 — inilah yang dirujuk surat Biro Kepegawaian B-7349/2026.">
+      <p class="qq">6. Peraturan yang menjadi dasar kenaikan pangkat penyesuaian ijazah (UPKP)?</p>
+      <div class="opts"><button>PP 94/2021</button><button>PP 99/2000 jo. PP 12/2002 dan Keputusan Kepala BKN 12/2002</button><button>UU 25/2009</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Pasal 21 UU 25/2009: standar pelayanan antara lain jangka waktu penyelesaian dan biaya/tarif — keduanya wajib diumumkan agar masyarakat tahu haknya.">
+      <p class="qq">7. Menurut UU 25/2009, standar pelayanan wajib memuat antara lain?</p>
+      <div class="opts"><button>Jangka waktu penyelesaian dan biaya/tarif</button><button>Nama pejabat yang menandatangani saja</button><button>Jumlah ruangan kantor</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Maklumat pelayanan adalah pernyataan tertulis berisi kesanggupan dan kewajiban penyelenggara melaksanakan pelayanan sesuai standar. Bila dilanggar, masyarakat berhak mengadu dan menuntut ganti rugi.">
+      <p class="qq">8. Apa itu maklumat pelayanan?</p>
+      <div class="opts"><button>Daftar hadir pegawai</button><button>Surat perintah pimpinan</button><button>Pernyataan tertulis kesanggupan penyelenggara melaksanakan pelayanan sesuai standar</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="UU 43/2009: arsip dinamis adalah arsip yang digunakan secara langsung dalam kegiatan pencipta arsip; arsip statis sudah tidak digunakan langsung tetapi bernilai guna kesejarahan.">
+      <p class="qq">9. Arsip surat keputusan yang masih dipakai sehari-hari dalam kegiatan kantor termasuk arsip?</p>
+      <div class="opts"><button>Statis</button><button>Dinamis</button><button>Vitral</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Siklus kebijakan publik: agenda → formulasi → adopsi/legitimasi → implementasi → evaluasi. Implementasi tanpa evaluasi membuat kegagalan berulang tanpa diketahui penyebabnya.">
+      <p class="qq">10. Urutan siklus kebijakan publik yang benar?</p>
+      <div class="opts"><button>Agenda → formulasi → adopsi → implementasi → evaluasi</button><button>Formulasi → agenda → evaluasi → implementasi → adopsi</button><button>Implementasi → agenda → formulasi → evaluasi → adopsi</button></div>
+      <div class="fb"></div>
+    </div>
+    <p class="quiz-score" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="module" id="modul3" style="--mc:var(--m3)" data-module="m3">
+  <p class="kicker">Modul 3 · 30 soal (per SE BKN 10/2024 — sumber sekunder)</p>
+  <h2>Tes Substansi Instansi — Kejaksaan</h2>
+  <p class="sub">Kamu sudah kuat di sini dari modul Pidsus dan Pidum — modul ini dibuat ringkas tapi tajam: dasar hukum Kejaksaan, struktur organisasi, Renstra, dan alur prapenuntutan yang menjadi meja kerjamu setiap hari. <strong>Catatan jujur:</strong> kisi-kisi rinci TSI tidak ada di surat Biropeg — materi di bawah adalah peta substansi yang paling relevan, bukan bocoran soal.</p>
+
+  <h3>UU 16/2004 jo. UU 11/2021 — Kejaksaan RI</h3>
+  <ul>
+    <li><strong>Pasal 2:</strong> Kejaksaan adalah lembaga pemerintah yang melaksanakan kekuasaan negara di bidang penuntutan serta kewenangan lain berdasarkan undang-undang.</li>
+    <li><strong>Pasal 30 ayat (1) — tugas dan wewenang di bidang pidana:</strong> (a) melakukan penuntutan; (b) melaksanakan penetapan hakim dan putusan pengadilan yang telah memperoleh kekuatan hukum tetap; (c) pengawasan terhadap pelaksanaan putusan pidana bersyarat, pidana pengawasan, dan keputusan lepas bersyarat; (d) penyidikan terhadap tindak pidana tertentu; (e) melengkapi berkas perkara tertentu, dan untuk itu dapat melakukan pemeriksaan tambahan sebelum dilimpahkan ke pengadilan, yang pelaksanaannya dikoordinasikan dengan penyidik.</li>
+    <li><strong>Pasal 30 ayat (2):</strong> bidang perdata dan tata usaha negara — Kejaksaan dapat bertindak di dalam maupun di luar pengadilan untuk dan atas nama negara atau pemerintah.</li>
+    <li><strong>Pasal 30 ayat (3):</strong> bidang ketertiban dan ketenteraman umum — antara lain peningkatan kesadaran hukum masyarakat, pengamanan kebijakan penegakan hukum, pengawasan aliran kepercayaan yang dapat membahayakan masyarakat dan negara, serta pencegahan penyalahgunaan dan/atau penodaan agama.</li>
+  </ul>
+
+  <h3>Struktur organisasi — Perka 3/2024</h3>
+  <table>
+    <tr><th style="width:22%">Tingkat</th><th>Struktur</th></tr>
+    <tr><td><strong>Kejaksaan Agung</strong></td><td>Jaksa Agung; Wakil Jaksa Agung; Jaksa Agung Muda (Pembinaan, Intelijen, Pidum, Pidsus, Datun, Pengawasan); Badan Pendidikan dan Pelatihan; serta unsur pendukung lainnya.</td></tr>
+    <tr><td><strong>Kejaksaan Tinggi</strong></td><td>Kepala Kejaksaan Tinggi; Asisten (Asbin, Asintel, Aspidum, Aspidsus, Asdatun, Aswas); dan unsur pendukung.</td></tr>
+    <tr><td><strong>Kejaksaan Negeri</strong></td><td>Kepala Kejaksaan Negeri; Kepala Seksi (Pidum, Pidsus, Datun, Intel, Pembinaan, Pengawasan — sesuai tipologi); Kepala Subbagian Pembinaan; dan Cabang Kejaksaan Negeri.</td></tr>
+  </table>
+  <p>Seksi Pidum di Kejari hanya punya <strong>dua subseksi</strong> (Pasal 970 Perka 3/2024): Subseksi Prapenuntutan; dan Subseksi Penuntutan, Eksekusi, dan Eksaminasi.</p>
+
+  <h3>Renstra Kejaksaan — yang perlu kamu kuasai</h3>
+  <p>TSI lazim menanyakan Renstra instansi: visi, misi, tujuan, sasaran strategis, dan program prioritas Kejaksaan RI, serta kaitannya dengan RPJMN periode berjalan. <strong>Jangan hafal angka Renstra dari sumber sekunder di sini</strong> — pelajari dokumen Renstra Kejaksaan RI dan Renja Kejati/Kejari yang berlaku di satkermu, lalu catat 3–5 program prioritasnya. Bila sempat, tanyakan di sosialisasi 3 Desember apakah TSI UPKP 2026 memakai Renstra periode tertentu.</p>
+
+  <h3>UU 20/2025 (KUHAP baru) — angka yang harus di luar kepala</h3>
+  <table>
+    <tr><th style="width:30%">Tenggat / ketentuan</th><th>Isi &amp; dasar</th></tr>
+    <tr><td><strong>SPDP maks 7 hari</strong></td><td>Sejak penyidikan dimulai (Pasal 60 ayat (1)).</td></tr>
+    <tr><td><strong>Koordinasi awal maks 3 hari</strong></td><td>Sejak SPDP diterima kejaksaan (Pasal 60 ayat (2)).</td></tr>
+    <tr><td><strong>Penelitian berkas maks 7 hari</strong></td><td>Sejak berkas diterima (Pasal 61 ayat (1)).</td></tr>
+    <tr><td><strong>Melengkapi maks 14 hari</strong></td><td>Penyidikan tambahan oleh penyidik sejak pengembalian diterima (Pasal 61 ayat (3)).</td></tr>
+    <tr><td><strong>Penetapan tersangka</strong></td><td>Minimal 2 alat bukti dan didahului pemeriksaan calon tersangka; notifikasi maks 1 hari (Pasal 90).</td></tr>
+    <tr><td><strong>P-21</strong></td><td>Pemberitahuan berkas lengkap ditandatangani Kajari selaku penanggung jawab penuntutan (Pasal 59 ayat (7)).</td></tr>
+    <tr><td><strong>Dakwaan maks 7 hari; pelimpahan maks 14 hari</strong></td><td>Pasal 70 dan Pasal 75 ayat (1).</td></tr>
+    <tr><td><strong>Perlawanan — Pasal 206</strong></td><td>UU 20/2025 memakai istilah “perlawanan”, bukan “eksepsi”/“putusan sela” seperti KUHAP lama.</td></tr>
+    <tr><td><strong>Praperadilan — Pasal 158</strong></td><td>Objek diperluas: sah/tidaknya upaya paksa, penghentian penyidikan/penuntutan, ganti rugi/rehabilitasi, penyitaan benda tak terkait, penundaan penanganan tanpa alasan sah, dan penangguhan pembantaran.</td></tr>
+    <tr><td><strong>Keadilan restoratif — Pasal 79–88</strong></td><td>Penyelesaian perkara dengan syarat tertentu dan perkara yang dikecualikan.</td></tr>
+  </table>
+
+  <h3>Alur prapenuntutan — klik tahapnya</h3>
+  <div class="flow" id="flowAdm">
+    <button data-adm="0" class="active">SPDP</button>
+    <button data-adm="1">Penelitian</button>
+    <button data-adm="2">Tahap II</button>
+    <button data-adm="3">Penuntutan</button>
+    <button data-adm="4">Eksekusi</button>
+  </div>
+  <div class="flow-detail" id="admDetail"></div>
+
+  <h3>Flashcard formulir — klik untuk membalik</h3>
+  <div class="flash-grid" id="flashForm"></div>
+
+  <div class="quiz" data-quiz="m3">
+    <h4>Kuis Modul 3 · Cek Pemahaman</h4>
+    <div class="q" data-answer="1" data-explain="Pasal 2 UU 16/2004 jo. UU 11/2021: Kejaksaan adalah lembaga pemerintah yang melaksanakan kekuasaan negara di bidang penuntutan serta kewenangan lain berdasarkan undang-undang.">
+      <p class="qq">1. Kedudukan Kejaksaan menurut Pasal 2 UU 16/2004 jo. UU 11/2021?</p>
+      <div class="opts"><button>Lembaga peradilan yang mengadili perkara</button><button>Lembaga pemerintah yang melaksanakan kekuasaan negara di bidang penuntutan</button><button>Bagian dari Kepolisian RI</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Pasal 30 ayat (1) huruf e: melengkapi berkas perkara tertentu dan melakukan pemeriksaan tambahan sebelum dilimpahkan ke pengadilan, dikoordinasikan dengan penyidik.">
+      <p class="qq">2. Dasar hukum JPU melakukan pemeriksaan tambahan di prapenuntutan?</p>
+      <div class="opts"><button>Pasal 30 ayat (1) huruf e UU 16/2004</button><button>Pasal 30 ayat (1) huruf d UU 16/2004</button><button>Pasal 206 UU 20/2025</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="SPDP maks 7 hari sejak penyidikan dimulai dan koordinasi awal maks 3 hari sejak SPDP diterima (Pasal 60). Penelitian berkas sendiri maks 7 hari (Pasal 61 ayat (1)).">
+      <p class="qq">3. SPDP diterima Kejari tanggal 2 Desember. Batas koordinasi awal dan batas penelitian berkas?</p>
+      <div class="opts"><button>Koordinasi 7 hari, penelitian 14 hari</button><button>Koordinasi 14 hari, penelitian 7 hari</button><button>Koordinasi 3 hari (Pasal 60 ayat (2)), penelitian 7 hari (Pasal 61 ayat (1))</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Pasal 90 UU 20/2025: penetapan tersangka mensyaratkan minimal 2 alat bukti dan notifikasi maks 1 hari. Satu alat bukti = syarat formil belum terpenuhi.">
+      <p class="qq">4. Calon tersangka hanya didukung satu alat bukti. Apa risikonya bila tetap ditetapkan?</p>
+      <div class="opts"><button>Tidak ada risiko, satu alat bukti cukup</button><button>Rawan praperadilan — Pasal 90 mensyaratkan minimal 2 alat bukti</button><button>Hanya risiko administratif di register</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="UU 20/2025 memakai istilah “perlawanan” (Pasal 206). Istilah “eksepsi” dan “putusan sela” berasal dari KUHAP lama (Pasal 156 UU 8/1981).">
+      <p class="qq">5. Dalam UU 20/2025, keberatan terdakwa terhadap dakwaan disebut?</p>
+      <div class="opts"><button>Perlawanan (Pasal 206)</button><button>Eksepsi (Pasal 156)</button><button>Putusan sela</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="P-21 adalah pemberitahuan berkas perkara lengkap, ditandatangani Kajari selaku penanggung jawab penuntutan (Pasal 59 ayat (7) UU 20/2025). Tanpa P-21 tidak ada Tahap II.">
+      <p class="qq">6. Berkas dinyatakan lengkap. Dokumen yang diterbitkan dan siapa penandatangannya?</p>
+      <div class="opts"><button>P-19, ditandatangani JPU peneliti</button><button>P-21, ditandatangani Kajari selaku penanggung jawab penuntutan</button><button>P-22, ditandatangani penyidik</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="BA-15 dibuat saat Tahap II untuk meneliti tersangka — tujuan utamanya mencegah error in persona — dan menjadi bahan pertimbangan penahanan. BA-18 pasangannya untuk barang bukti.">
+      <p class="qq">7. Saat Tahap II, JPU menerima tersangka dan meneliti identitasnya. Dokumen yang dibuat?</p>
+      <div class="opts"><button>P-48</button><button>BA-15 — Berita Acara Penerimaan dan Penelitian Tersangka</button><button>P-33</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Pasal 970 Perka 3/2024: Seksi Pidum di Kejari hanya punya dua subseksi — Prapenuntutan; dan Penuntutan, Eksekusi, dan Eksaminasi.">
+      <p class="qq">8. Seksi Pidum di Kejari terdiri atas subseksi apa saja?</p>
+      <div class="opts"><button>Prapenuntutan; Penuntutan, Eksekusi, dan Eksaminasi</button><button>Penyidikan; Penuntutan, ULB &amp; Eksekusi</button><button>Prapenuntutan; Penyidikan</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Pasal 30 ayat (2) UU 16/2004: di bidang perdata dan tata usaha negara, Kejaksaan dapat bertindak di dalam maupun di luar pengadilan untuk dan atas nama negara atau pemerintah — inilah dasar peran Jaksa Pengacara Negara.">
+      <p class="qq">9. Dasar peran Kejaksaan sebagai Jaksa Pengacara Negara di bidang perdata dan TUN?</p>
+      <div class="opts"><button>Pasal 30 ayat (1) huruf d</button><button>Pasal 30 ayat (3)</button><button>Pasal 30 ayat (2) UU 16/2004</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Pasal 158 UU 20/2025 memperluas objek praperadilan, termasuk penundaan penanganan perkara tanpa alasan sah. Pasal 90 mengatur penetapan tersangka; Pasal 206 mengatur perlawanan atas dakwaan.">
+      <p class="qq">10. Penundaan penanganan perkara tanpa alasan sah dapat diuji lewat praperadilan berdasarkan?</p>
+      <div class="opts"><button>Pasal 90 UU 20/2025</button><button>Pasal 158 UU 20/2025</button><button>Pasal 206 UU 20/2025</button></div>
+      <div class="fb"></div>
+    </div>
+    <p class="quiz-score" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="module" id="modul4" style="--mc:var(--m4)" data-module="m4">
+  <p class="kicker">Modul 4 · 15 soal (per SE BKN 10/2024 — sumber sekunder)</p>
+  <h2>Tes Kompetensi Penunjang</h2>
+  <p class="sub">10 soal Bahasa Inggris + 5 soal Literasi Digital. Bagian ini sering dianggap pelengkap, padahal 15 soal bisa menentukan lolos tidaknya — apalagi Bahasa Inggris hukum punya kosakata yang berulang dan mudah dipelajari.</p>
+
+  <h3>Bahasa Inggris — bacaan latihan</h3>
+  <p>Baca teks berikut dengan saksama — tiga soal pertama merujuk ke teks ini.</p>
+  <div class="callout note"><b class="t">Reading passage</b>“The public prosecutor plays a central role in the criminal justice system. After the police submit the case file, the prosecutor examines whether the evidence is sufficient to bring the case to court. If the file is incomplete, it is returned to the investigator with written instructions. Once the file is declared complete, the suspect and the evidence are handed over to the prosecution. The prosecutor then prepares the indictment and presents the case before the court. Throughout the trial, the prosecutor must prove the charges beyond reasonable doubt, while respecting the rights of the defendant.”</div>
+  <p><strong>Kosakata kunci:</strong> <span class="tag">public prosecutor — jaksa penuntut umum</span> <span class="tag">case file — berkas perkara</span> <span class="tag">evidence — alat bukti</span> <span class="tag">investigator — penyidik</span> <span class="tag">indictment — surat dakwaan</span> <span class="tag">defendant — terdakwa</span> <span class="tag">verdict — putusan</span> <span class="tag">appeal — upaya hukum (banding)</span> <span class="tag">custody — penahanan</span> <span class="tag">subpoena — panggilan paksa</span></p>
+
+  <h3>Bahasa Inggris — pola soal yang berulang</h3>
+  <ul>
+    <li><strong>Reading comprehension:</strong> jawab hanya dari teks — jangan tambah pengetahuan di luar teks.</li>
+    <li><strong>Vocabulary in context:</strong> cari kata yang maknanya paling dekat dengan kata yang digarisbawahi.</li>
+    <li><strong>Grammar:</strong> passive voice (“The file <em>was returned</em> by the prosecutor”), conditional type 1 (“If the evidence is sufficient, the prosecutor <em>will proceed</em>”), dan subject-verb agreement (“The prosecutor <em>examines</em> the file”).</li>
+    <li><strong>Sinonim kepegawaian:</strong> civil servant (PNS), merit system (sistem merit), public service (pelayanan publik), code of conduct (kode etik), disciplinary sanction (hukuman disiplin).</li>
+  </ul>
+
+  <h3>Literasi digital — lima hal yang wajib dikuasai</h3>
+  <ul>
+    <li><strong>Keamanan akun:</strong> kata sandi kuat dan unik per layanan, aktifkan autentikasi dua faktor (2FA), jangan klik tautan dari pesan yang mencurigakan (phishing).</li>
+    <li><strong>Phishing:</strong> pesan yang menyamar sebagai instansi resmi dan meminta data login atau uang — ciri khasnya: rasa mendesak, alamat pengirim aneh, dan tautan yang tidak sesuai nama instansi.</li>
+    <li><strong>UU ITE (UU 11/2008 jo. UU 19/2016 jo. UU 1/2024):</strong> antara lain larangan menyebarkan informasi elektronik yang bermuatan penghinaan/pencemaran nama baik, pemerasan, pengancaman, dan berita bohong yang menimbulkan kerusuhan.</li>
+    <li><strong>Perlindungan data pribadi (UU 27/2022):</strong> data pribadi hanya diproses dengan dasar hukum yang sah; pemilik data berhak atas perlindungan dan ganti rugi bila datanya disalahgunakan.</li>
+    <li><strong>Pemerintahan digital (SPBE, Perpres 95/2018):</strong> Sistem Pemerintahan Berbasis Elektronik — layanan publik yang terpadu, efisien, dan aman; contohnya MySimkari yang kamu pakai untuk UPKP ini.</li>
+  </ul>
+
+  <h3>Flashcard kosakata Inggris — klik untuk membalik</h3>
+  <div class="flash-grid" id="flashInggris"></div>
+
+  <div class="quiz" data-quiz="m4">
+    <h4>Kuis Modul 4 · Cek Pemahaman</h4>
+    <div class="q" data-answer="1" data-explain="Teks: “the prosecutor examines whether the evidence is sufficient to bring the case to court.” Jadi tugas pertama setelah berkas diterima adalah memeriksa kecukupan alat bukti.">
+      <p class="qq">1. (Reading) According to the passage, what does the prosecutor do first after receiving the case file?</p>
+      <div class="opts"><button>Immediately arrests the suspect</button><button>Examines whether the evidence is sufficient to bring the case to court</button><button>Writes the verdict</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Teks: “If the file is incomplete, it is returned to the investigator with written instructions.” — persis P-19 dalam praktikmu.">
+      <p class="qq">2. (Reading) What happens if the case file is incomplete?</p>
+      <div class="opts"><button>It is returned to the investigator with written instructions</button><button>It is destroyed immediately</button><button>The trial starts anyway</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="“Beyond reasonable doubt” berarti terbukti tanpa keraguan yang beralasan — standar pembuktian dalam perkara pidana.">
+      <p class="qq">3. (Reading) “The prosecutor must prove the charges beyond reasonable doubt.” The phrase “beyond reasonable doubt” means the charges must be proven…</p>
+      <div class="opts"><button>Quickly, without evidence</button><button>Only if the defendant confesses</button><button>To a standard that leaves no reasonable uncertainty</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Indictment = surat dakwaan. Verdict = putusan; appeal = upaya hukum/banding; subpoena = panggilan paksa.">
+      <p class="qq">4. (Vocabulary) The document prepared by the prosecutor that formally charges the defendant is called the…</p>
+      <div class="opts"><button>indictment</button><button>verdict</button><button>appeal</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Passive voice: subject + to be + past participle. “The file was returned by the prosecutor” — was + returned.">
+      <p class="qq">5. (Grammar) Choose the correct passive sentence.</p>
+      <div class="opts"><button>The prosecutor was return the file</button><button>The file was returned by the prosecutor</button><button>The file is return by the prosecutor</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Conditional type 1: If + present simple, will + verb. “If the evidence is sufficient, the prosecutor will proceed to court.”">
+      <p class="qq">6. (Grammar) Choose the correct conditional sentence.</p>
+      <div class="opts"><button>If the evidence is sufficient, the prosecutor would proceed to court</button><button>If the evidence was sufficient, the prosecutor will proceed to court</button><button>If the evidence is sufficient, the prosecutor will proceed to court</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Phishing: pesan menyamar sebagai instansi resmi, mendesak, dan meminta data login/uang lewat tautan palsu. Jangan klik — verifikasi lewat kanal resmi.">
+      <p class="qq">7. (Literasi digital) Kamu menerima SMS mengatasnamakan Kejaksaan yang meminta klik tautan untuk “verifikasi data kepegawaian” hari itu juga. Tindakan yang benar?</p>
+      <div class="opts"><button>Langsung klik dan isi data login</button><button>Abaikan tautannya dan verifikasi lewat kanal resmi (Kejari/Biropeg)</button><button>Teruskan SMS itu ke semua rekan kerja</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="UU 27/2022 tentang Pelindungan Data Pribadi: data pribadi hanya diproses dengan dasar hukum yang sah, dan pemilik data berhak atas perlindungan.">
+      <p class="qq">8. (Literasi digital) Undang-undang yang mengatur pelindungan data pribadi di Indonesia adalah?</p>
+      <div class="opts"><button>UU 27/2022 tentang Pelindungan Data Pribadi</button><button>UU 43/2009 tentang Kearsipan</button><button>UU 25/2009 tentang Pelayanan Publik</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="2FA menambah lapisan keamanan: selain kata sandi, dibutuhkan kode dari perangkat lain. Kata sandi yang sama di semua layanan justru paling berbahaya.">
+      <p class="qq">9. (Literasi digital) Praktik keamanan akun yang paling tepat?</p>
+      <div class="opts"><button>Memakai satu kata sandi yang sama untuk semua akun agar mudah diingat</button><button>Membagikan kode OTP ke rekan yang mengaku dari IT</button><button>Kata sandi unik per layanan + autentikasi dua faktor (2FA)</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="SPBE diatur Perpres 95/2018 tentang Sistem Pemerintahan Berbasis Elektronik — layanan publik terpadu dan efisien, seperti MySimkari untuk urusan kepegawaian.">
+      <p class="qq">10. (Literasi digital) Sistem Pemerintahan Berbasis Elektronik (SPBE) diatur dalam?</p>
+      <div class="opts"><button>UU 11/2008</button><button>Perpres 95/2018</button><button>PP 94/2021</button></div>
+      <div class="fb"></div>
+    </div>
+    <p class="quiz-score" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="module" id="modul5" style="--mc:var(--m5)" data-module="m5">
+  <p class="kicker">Modul 5 · Simulasi</p>
+  <h2>Simulasi End-to-End: 3 Desember → Hari Ujian</h2>
+  <p class="sub">Bukan simulasi soal semata — ini gladi resik seluruh rangkaian UPKP-mu, dari sosialisasi sampai wawancara. Jalani 10 langkahnya; di titik keputusan, pilih tindakanmu dan lihat umpan baliknya.</p>
+
+  <div class="sim-steps" id="simDots" aria-hidden="true"></div>
+  <div class="sim-panel" id="simPanel"></div>
+  <div class="sim-nav">
+    <button class="btn ghost" id="simPrev">← Langkah sebelumnya</button>
+    <button class="btn" id="simNext">Langkah berikutnya →</button>
+  </div>
+
+  <h3>Persiapan psikotes, wawancara &amp; kesehatan</h3>
+  <ul>
+    <li><strong>Psikotes:</strong> umumnya mengukur penalaran logis, numerik, verbal, dan kepribadian — latih kecepatan mengerjakan soal pola dan hitung cepat; pada tes kepribadian, jawab konsisten dan jujur, jangan menebak “jawaban ideal”.</li>
+    <li><strong>Wawancara psikologi:</strong> gali motivasi, integritas, dan kestabilan emosi — siapkan cerita konkret dari pekerjaanmu (misalnya satu berkas sulit yang kamu telaah sampai tuntas).</li>
+    <li><strong>Wawancara Administrator:</strong> pejabat Administrator menilai kesesuaianmu dengan jabatan dan organisasi — kuasai tupoksi jabatanmu, Renstra Kejaksaan, dan alasanmu mengikuti UPKP (S-2 Kenotariatan untuk memperkuat penuntutan).</li>
+    <li><strong>Tes kesehatan:</strong> di RS Pemerintah yang ditunjuk — tidur cukup semalam sebelumnya, bawa dokumen identitas dan surat pengantar bila diminta, dan sampaikan riwayat kesehatan dengan jujur.</li>
+    <li><strong>Logistik CAT:</strong> datang lebih awal, bawa KTP dan kartu peserta (bila diterbitkan), dan kenali lokasi Kanreg BKN sehari sebelumnya bila memungkinkan. <strong>Sesi CAT persisnya belum terverifikasi</strong> — pastikan di sosialisasi 3 Desember.</li>
+  </ul>
+
+  <div class="quiz" data-quiz="final">
+    <h4>Self-Check Akhir · 10 Soal Campuran</h4>
+    <div class="q" data-answer="1" data-explain="Surat Biropeg: UPKP dilaksanakan 14–17 Desember 2026; Faris di Sentra Kejati Sumatera Utara (wilayah Kejati Aceh, Sumut, Riau, Sumbar, Kepri).">
+      <p class="qq">1. UPKP 2026 dilaksanakan tanggal berapa, dan di sentra mana Faris?</p>
+      <div class="opts"><button>7 Desember 2026, Sentra Kejagung</button><button>14–17 Desember 2026, Sentra Kejati Sumatera Utara</button><button>3 Desember 2026, Sentra Kejati Jawa Timur</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Poin 5 surat: pengusulan dan unggah dokumen lewat MySimkari, divalidasi Biro Kepegawaian paling lambat 7 Desember 2026.">
+      <p class="qq">2. Batas akhir unggah dokumen MySimkari dan validasi Biro Kepegawaian?</p>
+      <div class="opts"><button>7 Desember 2026</button><button>14 Desember 2026</button><button>3 Desember 2026</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Syarat khusus S-2: pangkat paling rendah Penata Muda III/a (poin 3.b.5 surat) dan IPK minimal 3,0 (poin 4.d). IPK Faris 3,88 — lolos.">
+      <p class="qq">3. Syarat mengikuti UPKP berdasarkan ijazah S-2?</p>
+      <div class="opts"><button>Pangkat paling rendah II/d dan IPK minimal 2,75</button><button>Pangkat paling rendah III/b dan IPK minimal 3,5</button><button>Pangkat paling rendah III/a dan IPK minimal 3,0</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Sosialisasi Kamis 3 Desember 2026 pukul 09.00 WIB via Zoom, Meeting ID 948 6843 2037, passcode Biropeg-3.">
+      <p class="qq">4. Sosialisasi SE JAM Pembinaan dilaksanakan kapan dan di mana?</p>
+      <div class="opts"><button>Senin 7 Desember 2026 di Kejari</button><button>Kamis 3 Desember 2026 pukul 09.00 WIB via Zoom (ID 948 6843 2037)</button><button>14 Desember 2026 di Kanreg BKN Medan</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Sila ke-4: kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan.">
+      <p class="qq">5. Musyawarah untuk mufakat adalah cerminan sila Pancasila ke-?</p>
+      <div class="opts"><button>4</button><button>2</button><button>5</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="PP 94/2021: pemotongan tunjangan kinerja 25% selama 6/9/12 bulan adalah hukuman disiplin sedang.">
+      <p class="qq">6. Pemotongan tunjangan kinerja 25% selama 12 bulan termasuk hukuman disiplin tingkat?</p>
+      <div class="opts"><button>Ringan</button><button>Sedang</button><button>Berat</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="2" data-explain="Pasal 60: SPDP maks 7 hari sejak penyidikan dimulai; koordinasi awal maks 3 hari sejak SPDP diterima; Pasal 61 ayat (1): penelitian berkas maks 7 hari.">
+      <p class="qq">7. SPDP maks 7 hari, koordinasi awal maks 3 hari, penelitian berkas maks 7 hari. Dasar pasalnya?</p>
+      <div class="opts"><button>Pasal 90 UU 20/2025</button><button>Pasal 206 UU 20/2025</button><button>Pasal 60–61 UU 20/2025</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Pasal 206 UU 20/2025 memakai istilah “perlawanan” — bukan eksepsi/putusan sela (KUHAP lama).">
+      <p class="qq">8. Dalam UU 20/2025, keberatan terdakwa terhadap dakwaan disebut?</p>
+      <div class="opts"><button>Perlawanan (Pasal 206)</button><button>Eksepsi</button><button>Putusan sela</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="1" data-explain="Indictment = surat dakwaan. Verdict = putusan; appeal = upaya hukum.">
+      <p class="qq">9. “The prosecutor prepares the indictment.” Kata “indictment” berarti?</p>
+      <div class="opts"><button>Putusan</button><button>Surat dakwaan</button><button>Banding</button></div>
+      <div class="fb"></div>
+    </div>
+    <div class="q" data-answer="0" data-explain="Verifikasi nomor ijazah lewat SIVIL di https://ijazah.kemdikbud.go.id/, lalu lampirkan screenshot keterangannya (poin 3.12 dan 4.i surat).">
+      <p class="qq">10. Keabsahan ijazah S-2 dibuktikan lewat apa?</p>
+      <div class="opts"><button>Verifikasi SIVIL di https://ijazah.kemdikbud.go.id/ + screenshot</button><button>Surat keterangan dari universitas saja</button><button>Fotokopi ijazah tanpa verifikasi</button></div>
+      <div class="fb"></div>
+    </div>
+    <p class="quiz-score" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer id="sumber">
+  <h3>Sumber</h3>
+  <ul>
+    <li>Surat Kepala Biro Kepegawaian Kejagung B-7349/C.4/Cp.2/12/2026 (1 Des 2026) — sumber fakta jadwal, syarat, dan dokumen UPKP di ruang ini (dibaca dari PDF suratnya langsung)</li>
+    <li>Surat Edaran JAM Pembinaan 04/C/Chk.1/11/2026 (30 Nov 2026) — dirujuk surat Biropeg; teks lengkapnya belum ada di tangan, jangan jadikan rujukan hafalan sebelum sosialisasi 3 Des</li>
+    <li>Surat Edaran Kepala BKN Nomor 10 Tahun 2024 — komposisi soal UPKP (TWK 40, TKT 30, TSI 30, TKP 15) — <strong>sumber sekunder</strong>, konfirmasi di sosialisasi</li>
+    <li>UU 20/2023 tentang ASN; PP 11/2017 jo. PP 17/2020 (Manajemen PNS); PP 99/2000 jo. PP 12/2002 (Kenaikan Pangkat PNS); Keputusan Kepala BKN Nomor 12 Tahun 2002</li>
+    <li>PP 94/2021 (Disiplin PNS); UU 25/2009 (Pelayanan Publik); UU 43/2009 (Kearsipan)</li>
+    <li>UU 16/2004 jo. UU 11/2021 tentang Kejaksaan RI — Pasal 2, Pasal 30</li>
+    <li>UU 20/2025 (KUHAP baru) — Pasal 59–62, 70, 75, 79–88, 90, 158, 206</li>
+    <li>Peraturan Kejaksaan 3/2024 (organisasi &amp; tata kerja) — Pasal 970</li>
+    <li>UU 11/2008 jo. UU 19/2016 jo. UU 1/2024 (ITE); UU 27/2022 (Pelindungan Data Pribadi); Perpres 95/2018 (SPBE)</li>
+  </ul>
+  <p>Catatan: ruang ini adalah bahan belajar pribadi. <strong>Belum terverifikasi dan jangan dihafal sebagai fakta:</strong> passing grade tiap komponen CAT; tanggal &amp; jam sesi CAT Faris; Kanreg BKN yang dipakai Sentra Sumut; isi SE JAM Pembinaan 04/C/Chk.1/11/2026; dan kisi-kisi rinci TSI. Konfirmasi semuanya di sosialisasi Kamis 3 Desember 2026, 09.00 WIB (Zoom ID 948 6843 2037, passcode Biropeg-3) atau ke admin Biro Kepegawaian (WA 0852-2095-2026). Untuk pemakaian resmi, selalu verifikasi ke teks peraturan versi terbaru.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- PROGRESS ---------- */
+var opened={}, quizDone={};
+function refreshProgress(){
+  var total=10, done=0;
+  ["m1","m2","m3","m4","m5"].forEach(function(k){ if(opened[k]) done++; });
+  ["m1","m2","m3","m4","final"].forEach(function(k){ if(quizDone[k]) done++; });
+  var pct=Math.round(done/total*100);
+  document.getElementById("progBar").style.width=pct+"%";
+  document.getElementById("progText").textContent=pct+"% · "+done+" dari "+total+" aktivitas";
+  var map={m1:"m1",m2:"m2",m3:"m3",m4:"m4",m5:"m5"};
+  document.querySelectorAll(".pdot").forEach(function(d){
+    var k=d.getAttribute("data-p");
+    var quizKey = (k==="m5") ? "final" : k;
+    if(opened[k] && quizDone[quizKey]) d.classList.add("done");
+  });
+}
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ opened[e.target.getAttribute("data-module")]=true; refreshProgress(); } });
+},{threshold:0.15});
+document.querySelectorAll("section.module").forEach(function(s){ io.observe(s); });
+
+/* ---------- FLOW MODUL 1 ---------- */
+var flowData=[
+ {t:"a · Seleksi Administrasi", d:"<strong>Produk:</strong> nama peserta diusulkan dan dokumen dinyatakan lengkap.<br><strong>Isi:</strong> pemeriksaan kelengkapan persyaratan administrasi kepegawaian (poin 4 surat: surat usulan Kajati, surat rekomendasi, SK pangkat terakhir, ijazah + transkrip S-2 IPK min 3,0, akreditasi, SKP 2025, Clearance, Surat Izin Belajar, screenshot SIVIL).<br><strong>Tenggat:</strong> unggah MySimkari + validasi Biro Kepegawaian paling lambat <strong>7 Desember 2026</strong>."},
+ {t:"b · Tes Kesehatan", d:"<strong>Produk:</strong> keterangan sehat dari RS Pemerintah yang ditunjuk.<br><strong>Catatan:</strong> surat tidak menyebut nama RS-nya — tanyakan di sosialisasi 3 Des. Tidur cukup semalam sebelumnya dan bawa identitas serta surat pengantar bila diminta."},
+ {t:"c · Tes Psikologi + Wawancara Psikologi", d:"<strong>Produk:</strong> hasil tes psikologi dan wawancara psikologi.<br><strong>Catatan:</strong> umumnya mengukur penalaran (logis, numerik, verbal) dan kepribadian. Jawab konsisten dan jujur; pada wawancara, siapkan cerita konkret dari pekerjaanmu."},
+ {t:"d · Ujian Akademik CAT BKN", d:"<strong>Produk:</strong> nilai CAT empat komponen.<br><strong>Komposisi (SE BKN 10/2024, sumber sekunder):</strong> TWK 40 soal, Kompetensi Teknis 30 soal, Substansi Instansi 30 soal, Kompetensi Penunjang 15 soal (10 Bahasa Inggris + 5 Literasi Digital).<br><strong>Lokasi:</strong> Kanreg BKN Medan, Palembang, Jakarta, Surabaya, Makassar — pemetaan Kanreg untuk Sentra Sumut <strong>belum terverifikasi</strong>."},
+ {t:"e · Wawancara Pejabat Administrator", d:"<strong>Produk:</strong> penilaian akhir oleh pejabat Administrator yang ditunjuk.<br><strong>Catatan:</strong> kuasai tupoksi jabatanmu, Renstra Kejaksaan, dan alasanmu mengikuti UPKP — S-2 Kenotariatan untuk memperkuat penuntutan."}
+];
+var fd=document.getElementById("flowDetail");
+function setFlow(i){
+  fd.innerHTML="<h4>"+flowData[i].t+"</h4><p>"+flowData[i].d+"</p>";
+  document.querySelectorAll("#flow1 button").forEach(function(b,bi){ b.classList.toggle("active", bi===i); });
+}
+document.querySelectorAll("#flow1 button").forEach(function(b){
+  b.addEventListener("click", function(){ setFlow(parseInt(b.getAttribute("data-flow"),10)); });
+});
+setFlow(0);
+
+/* ---------- FLOW ADM MODUL 3 ---------- */
+var admData=[
+ "<strong>SPDP:</strong> SPDP maks 7 hari sejak penyidikan dimulai → register → disposisi Kajari → P-16 (JPU peneliti) → koordinasi awal maks 3 hari &amp; berita acara koordinasi.",
+ "<strong>Penelitian:</strong> berkas tahap pertama → penelitian JPU maks 7 hari → P-18/P-19 (belum lengkap + petunjuk) atau P-21 (lengkap, ditandatangani Kajari). Penyidik melengkapi maks 14 hari; bila masih belum lengkap → gelar perkara Pasal 62.",
+ "<strong>Tahap II:</strong> P-22 penyerahan tersangka &amp; barang bukti → BA-15 (penelitian tersangka) → BA-18 (penelitian barang bukti) → P-16A (JPU penyelesaian perkara).",
+ "<strong>Penuntutan:</strong> dakwaan maks 7 hari (Pasal 70) → P-29 → pelimpahan maks 14 hari (Pasal 75 ayat (1)) → P-31 → sidang → rencana tuntutan (P-33) → putusan.",
+ "<strong>Eksekusi:</strong> P-48 perintah pelaksanaan putusan → P-44 BA pelaksanaan putusan → sita eksekusi bila denda tak dibayar (Pasal 346 UU 20/2025) → kartu perkara P-53 ditutup."
+];
+var ad=document.getElementById("admDetail");
+function setAdm(i){
+  ad.innerHTML="<p>"+admData[i]+"</p>";
+  document.querySelectorAll("#flowAdm button").forEach(function(b,bi){ b.classList.toggle("active", bi===i); });
+}
+document.querySelectorAll("#flowAdm button").forEach(function(b){
+  b.addEventListener("click", function(){ setAdm(parseInt(b.getAttribute("data-adm"),10)); });
+});
+setAdm(0);
+
+/* ---------- FLASHCARDS ---------- */
+function buildFlash(id, cards){
+  var el=document.getElementById(id); if(!el) return;
+  cards.forEach(function(c){
+    var b=document.createElement("button");
+    b.className="flash"; b.type="button";
+    b.setAttribute("aria-label","Flashcard: "+c[0]);
+    b.innerHTML='<span class="flash-inner"><span class="flash-face flash-front">'+c[0]+'<small>klik · balik</small></span><span class="flash-face flash-back">'+c[1]+'</span></span>';
+    b.addEventListener("click", function(){ b.classList.toggle("flipped"); });
+    el.appendChild(b);
+  });
+}
+buildFlash("flashTenggat",[
+ ["UU 20/2023","ASN = PNS + PPPK; nilai dasar BerAKHLAK (Pasal 4); sistem merit"],
+ ["PP 11/2017 jo. PP 17/2020","Manajemen PNS: pangkat, jabatan, pengembangan kompetensi, penilaian kinerja"],
+ ["PP 99/2000 jo. PP 12/2002","Kenaikan Pangkat PNS — dasar UPKP, bersama Kep Ka BKN 12/2002"],
+ ["PP 94/2021","Disiplin PNS: ringan = teguran; sedang = potong tukin 25% (6/9/12 bln); berat = turun pangkat / bebas jabatan / berhenti"],
+ ["UU 25/2009","Pelayanan Publik: 12 asas (Pasal 4) dan standar pelayanan (Pasal 21)"],
+ ["UU 43/2009","Kearsipan: arsip dinamis vs statis; pemeliharaan & penyusutan arsip"],
+ ["20 jam","Pengembangan kompetensi minimal 20 jam pelajaran per tahun per PNS"],
+ ["BerAKHLAK","Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif"],
+ ["Good governance","Partisipasi, supremasi hukum, transparansi, responsif, konsensus, kesetaraan, efektivitas-efisiensi, akuntabilitas, visi strategis"],
+ ["Siklus kebijakan","Agenda → formulasi → adopsi → implementasi → evaluasi"]
+]);
+buildFlash("flashForm",[
+ ["P-16","Penunjukan JPU mengikuti perkembangan penyidikan"],
+ ["P-18","Pemberitahuan hasil penyidikan belum lengkap"],
+ ["P-19","Pengembalian berkas + petunjuk (belum lengkap)"],
+ ["P-21","Pemberitahuan berkas lengkap — ditandatangani Kajari"],
+ ["P-22","Penyerahan tersangka & barang bukti (Tahap II)"],
+ ["P-29","Surat dakwaan"],
+ ["P-31","Surat pelimpahan perkara ke pengadilan"],
+ ["P-33","Rencana tuntutan"],
+ ["P-48","Surat perintah pelaksanaan putusan"],
+ ["P-53","Kartu perkara — ditutup saat perkara selesai"],
+ ["BA-15","BA Penerimaan dan Penelitian Tersangka (Tahap II)"],
+ ["BA-18","BA Penerimaan dan Penelitian Barang Bukti (Tahap II)"]
+]);
+buildFlash("flashInggris",[
+ ["public prosecutor","jaksa penuntut umum"],
+ ["indictment","surat dakwaan"],
+ ["verdict","putusan"],
+ ["appeal","upaya hukum (banding)"],
+ ["custody","penahanan"],
+ ["subpoena","panggilan paksa"],
+ ["defendant","terdakwa"],
+ ["evidence","alat bukti"],
+ ["civil servant","pegawai negeri sipil (PNS)"],
+ ["merit system","sistem merit"],
+ ["code of conduct","kode etik / kode perilaku"],
+ ["disciplinary sanction","hukuman disiplin"]
+]);
+
+/* ---------- QUIZZES ---------- */
+document.querySelectorAll(".quiz").forEach(function(quiz){
+  var key=quiz.getAttribute("data-quiz");
+  var qs=quiz.querySelectorAll(".q");
+  var answered=0, correct=0;
+  qs.forEach(function(q){
+    var ans=parseInt(q.getAttribute("data-answer"),10);
+    var explain=q.getAttribute("data-explain");
+    var fb=q.querySelector(".fb");
+    var btns=q.querySelectorAll(".opts button");
+    btns.forEach(function(btn, bi){
+      btn.addEventListener("click", function(){
+        btns.forEach(function(x){ x.disabled=true; });
+        btns[ans].classList.add("correct");
+        if(bi===ans){ correct++; fb.className="fb show ok"; fb.innerHTML="<strong>Benar.</strong> "+explain; }
+        else{ btn.classList.add("wrong"); fb.className="fb show no"; fb.innerHTML="<strong>Belum tepat.</strong> "+explain; }
+        answered++;
+        var score=quiz.querySelector(".quiz-score");
+        score.textContent="Skor sementara: "+correct+" dari "+answered+" terjawab (total "+qs.length+" soal)";
+        if(answered===qs.length){
+          quizDone[key]=true;
+          score.textContent="Selesai — skor akhir: "+correct+" dari "+qs.length+". "+(correct===qs.length?"Sempurna.":correct>=qs.length-1?"Nyaris sempurna, mantap.":"Tidak apa-apa — baca lagi penjelasan tiap soal, itu inti materinya.");
+          refreshProgress();
+        }
+      });
+    });
+  });
+});
+
+/* ---------- SIMULASI ---------- */
+var simSteps=[
+ {t:"Langkah 1 · Sosialisasi 3 Desember", body:"Kamis 3 Desember 2026, 09.00 WIB, via Zoom (ID 948 6843 2037, passcode Biropeg-3). Sosialisasi SE JAM Pembinaan 04/C/Chk.1/11/2026 + penjelasan teknis UPKP 2026. Peserta dari Kejari: Kasubbag Pembinaan — minta ia mencatat dan meneruskan hasilnya kepadamu.", q:"Keputusan: tiga hal yang wajib ditanyakan di sosialisasi?", opts:["Passing grade, pemetaan Kanreg BKN untuk Sentra Sumut, dan isi SE JAM Pembinaan","Warna seragam saat ujian dan menu makan siang","Nama peserta lain dari Kejati Aceh"], ans:0, why:"<strong>Tepat:</strong> ketiganya belum ada di surat Biropeg — passing grade, Kanreg BKN mana untuk Sentra Sumut, dan isi SE JAM Pembinaan. Tanpa itu, persiapanmu menebak-nebak."},
+ {t:"Langkah 2 · Berkas lengkap sebelum 7 Desember", body:"Sembilan dokumen poin 4 surat + surat keterangan kompetensi dari Kajati. IPK S-2-mu 3,88 (ambang 3,0) dan S-2 diperoleh setelah CPNS dengan Surat Izin Belajar — dua syarat rawan itu sudah aman.", q:"Keputusan: dokumen mana yang paling sering jadi penghambat di menit akhir?", opts:["Akreditasi universitas & prodi dan screenshot verifikasi SIVIL — keduanya butuh waktu mengurus","SK pangkat terakhir — tinggal fotokopi","Surat usulan Kajati — otomatis terbit"], ans:0, why:"<strong>Benar:</strong> akreditasi dan verifikasi SIVIL (ijazah.kemdikbud.go.id) butuh waktu dan bisa bermasalah teknis. Urus keduanya paling dulu, jangan menunggu 6 Desember."},
+ {t:"Langkah 3 · Unggah MySimkari", body:"Pengusulan dan unggah dokumen lewat MySimkari, diverifikasi berjenjang oleh satuan kerja pengusul, divalidasi Biro Kepegawaian paling lambat 7 Desember 2026.", q:"Keputusan: unggahan ditolak verifikator karena satu berkas buram. Sikap yang benar?", opts:["Biarkan — nanti diperbaiki saat ujian","Unggah ulang berkas yang jelas sebelum 7 Desember dan pastikan statusnya tervalidasi","Minta pengecualian langsung ke panitia ujian"], ans:1, why:"<strong>Benar:</strong> validasi Biropeg adalah gerbang — tanpa status tervalidasi, namamu tidak masuk daftar peserta. Perbaiki dan cek statusnya, jangan berasumsi sudah beres."},
+ {t:"Langkah 4 · Tes kesehatan", body:"Tes kesehatan dilaksanakan di Rumah Sakit Pemerintah yang ditunjuk. Nama RS-nya tidak ada di surat — tanyakan di sosialisasi.", q:"Keputusan: sehari sebelum tes kesehatan, apa yang paling masuk akal dilakukan?", opts:["Begadang belajar TWK sampai pagi","Tidur cukup, bawa identitas dan surat pengantar bila diminta, sampaikan riwayat kesehatan dengan jujur","Minum suplemen penambah stamina dosis besar"], ans:1, why:"<strong>Benar:</strong> tes kesehatan mengukur kondisi apa adanya — begadang justru merusak hasilnya. Jujur soal riwayat kesehatan lebih aman daripada menyembunyikannya."},
+ {t:"Langkah 5 · Tes psikologi", body:"Tes psikologi dan wawancara psikologi. Umumnya: penalaran logis, numerik, verbal, dan inventori kepribadian.", q:"Keputusan: pada tes kepribadian, strategi menjawab yang benar?", opts:["Menebak jawaban yang terdengar paling ideal","Menjawab konsisten dan jujur sesuai diri sendiri","Menjawab secepat mungkin tanpa membaca soal"], ans:1, why:"<strong>Benar:</strong> inventori kepribadian punya skala konsistensi — jawaban yang dibuat-buat terdeteksi sebagai tidak konsisten dan justru merugikan."},
+ {t:"Langkah 6 · CAT: strategi TWK", body:"Hari ujian 14–17 Desember, Sentra Kejati Sumut. TWK 40 soal: Pancasila, UUD 1945, sejarah, Bahasa Indonesia.", q:"Keputusan: soal TWK berupa studi kasus perilaku sehari-hari. Cara menjawab tercepat?", opts:["Cari kata kunci perilakunya (toleransi, musyawarah, adil) lalu petakan ke sila","Hafalkan nomor pasal UUD 1945 dulu","Pilih jawaban terpanjang"], ans:0, why:"<strong>Benar:</strong> soal TWK modern berbentuk kasus — kata kuncinya menunjuk sila: toleransi/ibadah = sila 1, adil/martabat = sila 2, persatuan = sila 3, musyawarah = sila 4, keadilan sosial = sila 5."},
+ {t:"Langkah 7 · CAT: strategi Kompetensi Teknis", body:"TKT 30 soal: perkantoran, peraturan kepegawaian, pelayanan publik, tata kelola, kebijakan publik.", q:"Keputusan: soal menanyakan hukuman disiplin sedang menurut PP 94/2021. Jawabannya?", opts:["Teguran tertulis","Pemotongan tunjangan kinerja 25% selama 6/9/12 bulan","Penurunan pangkat setingkat lebih rendah selama 12 bulan"], ans:1, why:"<strong>Benar:</strong> sedang = pemotongan tukin 25% (6, 9, atau 12 bulan). Teguran tertulis itu ringan; penurunan pangkat itu berat."},
+ {t:"Langkah 8 · CAT: strategi Substansi Instansi", body:"TSI 30 soal: Renstra dan substansi Kejaksaan. Ini kandangmu — SPDP 7 hari, penelitian 7 hari, P-21, perlawanan Pasal 206.", q:"Keputusan: soal menanyakan istilah UU 20/2025 untuk keberatan terdakwa atas dakwaan. Jawabannya?", opts:["Eksepsi","Perlawanan (Pasal 206)","Putusan sela"], ans:1, why:"<strong>Benar:</strong> UU 20/2025 memakai “perlawanan” (Pasal 206). “Eksepsi” dan “putusan sela” adalah istilah KUHAP lama — jebakan klasik bagi yang belajar dari sumber lama."},
+ {t:"Langkah 9 · CAT: strategi Kompetensi Penunjang", body:"TKP 15 soal: 10 Bahasa Inggris + 5 Literasi Digital.", q:"Keputusan: soal reading Bahasa Inggris tentang prosecutor dan case file. Strategi terbaik?", opts:["Baca soal dulu, lalu cari jawabannya di teks — jawab hanya dari teks","Terjemahkan seluruh teks kata per kata","Pilih jawaban yang mengandung kata tersulit"], ans:0, why:"<strong>Benar:</strong> baca soal dulu, lalu pindai teks untuk jawabannya. Jangan tambah pengetahuan di luar teks — pengecohnya biasanya “benar secara umum, tapi tidak ada di teks”."},
+ {t:"Langkah 10 · Wawancara Administrator & penutup", body:"Tahap terakhir: wawancara oleh pejabat Administrator yang ditunjuk. Setelah itu, tunggu pengumuman kelulusan dari Biro Kepegawaian.", q:"Keputusan terakhir: pertanyaan wawancara yang paling mungkin muncul?", opts:["Berapa hafalan pasal yang kamu kuasai?","Mengapa S-2 Kenotariatan relevan dengan jabatan Penelaah Penuntutan dan apa kontribusimu ke Kejaksaan?","Siapa nama lengkap seluruh pejabat Kejagung?"], ans:1, why:"<strong>Benar:</strong> wawancara Administrator menilai kesesuaianmu dengan jabatan dan organisasi — kaitan S-2 Kenotariatan dengan penuntutan (misalnya ketelitian telaah akta dan berkas) adalah jawaban yang paling berbobot. Simulasi selesai — kerja bagus, Faris!"}
+];
+var simIdx=0, simAnswered={};
+var dotsEl=document.getElementById("simDots");
+simSteps.forEach(function(_,i){ var s=document.createElement("span"); s.textContent=(i+1); dotsEl.appendChild(s); });
+var panel=document.getElementById("simPanel");
+function renderSim(){
+  var st=simSteps[simIdx];
+  var html="<h4 style='margin-top:0'>"+st.t+"</h4><p>"+st.body+"</p><p class='qq' style='font-weight:700'>"+st.q+"</p><div class='opts'>";
+  st.opts.forEach(function(o,i){ html+="<button data-sim-opt='"+i+"'>"+o+"</button>"; });
+  html+="</div><div class='fb' id='simFb'></div>";
+  panel.innerHTML=html;
+  document.querySelectorAll("#simDots span").forEach(function(d,i){
+    d.className = simAnswered[i] ? "done" : (i===simIdx ? "cur" : "");
+  });
+  document.getElementById("simPrev").disabled = simIdx===0;
+  document.getElementById("simNext").disabled = simIdx===simSteps.length-1 && !simAnswered[simIdx];
+  document.getElementById("simNext").textContent = simIdx===simSteps.length-1 ? "Langkah terakhir" : "Langkah berikutnya →";
+  panel.querySelectorAll("[data-sim-opt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pick=parseInt(btn.getAttribute("data-sim-opt"),10);
+      var fb=document.getElementById("simFb");
+      panel.querySelectorAll("[data-sim-opt]").forEach(function(x){ x.disabled=true; });
+      panel.querySelectorAll("[data-sim-opt]")[st.ans].classList.add("correct");
+      if(pick===st.ans){ fb.className="fb show ok"; fb.innerHTML=st.why; }
+      else{ btn.classList.add("wrong"); fb.className="fb show no"; fb.innerHTML="<strong>Kurang tepat.</strong> "+st.why; }
+      simAnswered[simIdx]=true;
+      document.querySelectorAll("#simDots span")[simIdx].className="done";
+      if(simIdx<simSteps.length-1) document.getElementById("simNext").disabled=false;
+      var allDone=Object.keys(simAnswered).length===simSteps.length;
+      if(allDone){ opened["m5"]=true; refreshProgress(); }
+    });
+  });
+  if(simAnswered[simIdx]){
+    panel.querySelectorAll("[data-sim-opt]").forEach(function(x){ x.disabled=true; });
+    panel.querySelectorAll("[data-sim-opt]")[st.ans].classList.add("correct");
+    var fb2=document.getElementById("simFb"); fb2.className="fb show ok"; fb2.innerHTML=st.why;
+  }
+}
+document.getElementById("simPrev").addEventListener("click", function(){ if(simIdx>0){ simIdx--; renderSim(); } });
+document.getElementById("simNext").addEventListener("click", function(){ if(simIdx<simSteps.length-1){ simIdx++; renderSim(); } });
+renderSim();
+refreshProgress();
+})();
+</script>
+
+<script>
+(function(){
+var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';
+var gate=document.getElementById('lape-gate');
+function unlock(){try{sessionStorage.setItem('lape-unlocked','1');}catch(e){}if(gate)gate.remove();}
+try{if(sessionStorage.getItem('lape-unlocked')==='1'){unlock();return;}}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){
+gate.style.background='#1d1416';
+var h=gate.querySelector('h1');if(h)h.style.color='#f3e4de';
+var ps=gate.querySelectorAll('p');for(var i=0;i<ps.length;i++){if(ps[i].id!=='lape-gate-err')ps[i].style.color='#c4a49c';}
+var inp=document.getElementById('lape-pin');if(inp){inp.style.background='#2b1d20';inp.style.color='#f3e4de';inp.style.borderColor='#4a3236';}
+var btn=gate.querySelector('button');if(btn){btn.style.background='#4fa3b8';btn.style.color='#17181c';}
+}
+var form=document.getElementById('lape-gate-form');
+var input=document.getElementById('lape-pin');
+var err=document.getElementById('lape-gate-err');
+if(input)input.focus();
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+var v=(input.value||'').trim();
+if(!v)return;
+function fail(){err.textContent='PIN salah, coba lagi.';input.value='';input.focus();}
+if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return('00'+b.toString(16)).slice(-2);}).join('');
+if(hex===HASH){unlock();}else{fail();}
+}).catch(fail);
+}else{fail();}
+});
+})();
+</script>
+</body>
+</html>
