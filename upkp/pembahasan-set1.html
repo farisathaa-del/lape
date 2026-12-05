@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembahasan Soal Salah — Simulasi CAT UPKP Set 1</title>
+<style>
+:root{--teal:#0f4c5c;--teal-dark:#0a3542;--gold:#c19a2e;--gold-soft:#f3e8c8;
+--bg:#f7f4ee;--surface:#fff;--ink:#1f2a2e;--muted:#5c6b70;--line:#e3ddd2;
+--ok:#1e7d4f;--ok-bg:#e6f4ec;--bad:#b23a48;--bad-bg:#fbecee;--radius:14px;
+--shadow:0 2px 10px rgba(15,76,92,.08);
+--serif:Georgia,'Times New Roman',serif;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--teal)}
+.topbar{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+.topbar .back{font-weight:700;text-decoration:none}
+.topbar h1{font-family:var(--serif);font-size:1.6rem;margin:0;color:var(--teal-dark)}
+.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 6px;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 18px}
+.card h2{font-family:var(--serif);margin:0 0 8px;color:var(--teal-dark)}
+.sub{color:var(--muted);margin:0 0 14px}
+.score-big{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--teal-dark);line-height:1.1}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f1ece1}
+.qtag{display:inline-block;background:var(--gold-soft);color:#6b5205;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.qstem{font-size:1.05rem;margin:0 0 14px;white-space:pre-wrap}
+.opt{padding:9px 12px;border-radius:10px;margin:6px 0;border:1px solid var(--line)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.explain{background:#f7f4ee;border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.key{margin-top:10px;font-weight:700;color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--sans)}
+.btn.gold{background:var(--gold);color:#241a02}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="lape-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fdf6f0;padding:24px;box-sizing:border-box">
+<form id="lape-gate-form" style="width:100%;max-width:320px;text-align:center;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<h1 style="font-family:'Lora',Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;margin:0 0 8px;color:#3d2b2b">Ruang Belajar</h1>
+<p style="color:#7a5f5c;font-size:.95rem;margin:0 0 20px">Masukkan PIN untuk masuk.</p>
+<input id="lape-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" style="width:100%;padding:12px 14px;font-size:1.2rem;text-align:center;letter-spacing:.35em;border:1px solid #eed9cf;border-radius:12px;box-sizing:border-box;background:#fffdfb;color:#3d2b2b" />
+<button type="submit" style="width:100%;margin-top:12px;padding:12px;font-size:1rem;font-weight:800;border:0;border-radius:12px;background:#0f4c5c;color:#fff;cursor:pointer">Masuk</button>
+<p id="lape-gate-err" style="color:#b23a48;font-size:.9rem;min-height:1.2em;margin:10px 0 0"></p>
+</form>
+</div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Ruang Belajar UPKP</a>
+    <h1>Pembahasan <mark>Set 1</mark></h1>
+  </div>
+
+  <div class="card">
+    <h2>11 soal yang salah — dan polanya</h2>
+    <div class="score-big">445 / 500</div>
+    <p class="sub">Benar 89 dari 100 soal · nilai ternormalisasi 89 dari 100 · waktu terpakai 33 menit 16 detik (5 Desember 2026).</p>
+    <table>
+      <tr><th>Komponen</th><th>Skor</th><th>Salah</th></tr>
+      <tr><td>TWK · Wawasan Kebangsaan</td><td>115/150 · 77%</td><td>7 soal</td></tr>
+      <tr><td>TKT · Kompetensi Teknis</td><td>115/125 · 92%</td><td>2 soal</td></tr>
+      <tr><td>TSI · Substansi Kejaksaan</td><td>145/150 · 97%</td><td>1 soal</td></tr>
+      <tr><td>TKP · Kompetensi Penunjang</td><td>70/75 · 93%</td><td>1 soal</td></tr>
+    </table>
+    <p>Tiga pola kesalahan:</p>
+    <ol>
+      <li><strong>Jebakan konsep tetangga</strong> (soal 8, 9, 16) — jawabanmu benar sebagai konsep, tetapi bukan yang ditanyakan soal.</li>
+      <li><strong>Hafalan angka/nama yang tertukar</strong> (soal 10, 19, 71, 100) — paling mungkin korban tempo 33 menit.</li>
+      <li><strong>Satu miskonsepsi kena dua soal</strong> (soal 51, 52) — urutan siklus kebijakan publik.</li>
+    </ol>
+    <p>Sisanya satu soal ketelitian eliminasi (soal 26). Kabar baiknya: tidak ada yang salah di penerapan sila Pancasila, sejarah, peraturan kepegawaian, pelayanan publik, good governance, Renstra, dan Bahasa Inggris.</p>
+    <div class="links">
+      <a class="btn ghost" href="simulasi.html">Simulasi Set 1</a>
+      <a class="btn gold" href="simulasi-2.html">Simulasi Set 2 (lebih sulit) →</a>
+    </div>
+  </div>
+
+  <div class="card">
+  <span class="qtag">Soal 8 · TWK · Pancasila</span>
+  <p class="qstem">Rumusan Pancasila yang sah dan resmi sebagai dasar negara terdapat dalam…</p>
+  <div class="opt wrong"><strong>A.</strong> Batang Tubuh UUD 1945 ✗ jawabanmu</div><div class="opt"><strong>B.</strong> Piagam Jakarta</div><div class="opt"><strong>C.</strong> pidato 1 Juni 1945</div><div class="opt correct"><strong>D.</strong> Pembukaan UUD 1945 alinea keempat ✓ jawaban benar</div><div class="opt"><strong>E.</strong> Dekrit Presiden 5 Juli 1959</div>
+  <div class="explain">Rumusan Pancasila yang sah dan resmi terdapat dalam <strong>Pembukaan UUD 1945 alinea keempat</strong>. Pilihanmu, Batang Tubuh UUD 1945, memang bagian dari UUD 1945 juga — tetapi Batang Tubuh berisi pasal-pasal, sedangkan dasar negara dirumuskan dalam Pembukaan. Ini jebakan konsep tetangga: sama-sama “di dalam UUD 1945”, tetapi letaknya berbeda.
+    <div class="key">Kunci mengingat: Pancasila = Pembukaan alinea keempat.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 9 · TWK · Pancasila</span>
+  <p class="qstem">Pancasila sebagai dasar negara berarti Pancasila menjadi…</p>
+  <div class="opt wrong"><strong>A.</strong> pandangan hidup bangsa Indonesia ✗ jawabanmu</div><div class="opt correct"><strong>B.</strong> landasan penyelenggaraan negara dan sumber dari segala sumber hukum ✓ jawaban benar</div><div class="opt"><strong>C.</strong> simbol negara Indonesia</div><div class="opt"><strong>D.</strong> semboyan bangsa Indonesia</div><div class="opt"><strong>E.</strong> dasar pergaulan antarbangsa</div>
+  <div class="explain">Pola yang sama dengan soal integritas: <em>pandangan hidup bangsa</em> memang salah satu fungsi Pancasila, tetapi soal menanyakan <strong>“sebagai dasar negara”</strong>. Sebagai dasar negara, Pancasila adalah landasan penyelenggaraan negara dan sumber dari segala sumber hukum. Jangan sekadar mencari pernyataan yang benar — cari yang menjawab kata kunci soalnya.
+    <div class="key">Kunci mengingat: Dasar negara → landasan penyelenggaraan negara dan sumber segala sumber hukum. Pandangan hidup → pedoman hidup sehari-hari.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 10 · TWK · Pancasila</span>
+  <p class="qstem">BPUPKI (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia) dibentuk pada 29 April 1945 dan diketuai oleh…</p>
+  <div class="opt"><strong>A.</strong> Ir. Soekarno</div><div class="opt"><strong>B.</strong> Drs. Moh. Hatta</div><div class="opt wrong"><strong>C.</strong> Mr. Soepomo ✗ jawabanmu</div><div class="opt"><strong>D.</strong> Ki Bagus Hadikusumo</div><div class="opt correct"><strong>E.</strong> Dr. K.R.T. Radjiman Wedyodiningrat ✓ jawaban benar</div>
+  <div class="explain">Ketua BPUPKI adalah <strong>Dr. K.R.T. Radjiman Wedyodiningrat</strong>. Pilihanmu, Mr. Soepomo, memang tokoh BPUPKI — ia menyampaikan usulan dasar negara pada 31 Mei 1945 — tetapi bukan ketuanya. Ir. Soekarno dan Drs. Moh. Hatta memimpin PPKI, bukan BPUPKI.
+    <div class="key">Kunci mengingat: BPUPKI diketuai Radjiman; PPKI dipimpin Soekarno-Hatta. Pidato dasar negara: Yamin 29 Mei, Soepomo 31 Mei, Soekarno 1 Juni.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 12 · TWK · UUD 1945</span>
+  <p class="qstem">Salah satu wewenang Majelis Permusyawaratan Rakyat (MPR) menurut UUD 1945 adalah…</p>
+  <div class="opt"><strong>A.</strong> menguji undang-undang terhadap UUD 1945</div><div class="opt correct"><strong>B.</strong> mengubah dan menetapkan Undang-Undang Dasar ✓ jawaban benar</div><div class="opt"><strong>C.</strong> mengangkat dan memberhentikan menteri</div><div class="opt"><strong>D.</strong> memberi grasi dan rehabilitasi</div><div class="opt wrong"><strong>E.</strong> menetapkan APBN ✗ jawabanmu</div>
+  <div class="explain">Menetapkan APBN bukan wewenang MPR — APBN dibahas dan ditetapkan <strong>DPR bersama Presiden</strong> dalam bentuk undang-undang. Wewenang MPR menurut Pasal 3 UUD 1945 adalah mengubah dan menetapkan Undang-Undang Dasar, melantik Presiden dan Wakil Presiden, serta memberhentikan Presiden dan/atau Wakil Presiden dalam masa jabatannya.
+    <div class="key">Kunci mengingat: MPR = UUD dan pelantikan/pemberhentian Presiden-Wapres. APBN = DPR + Presiden. Menguji UU = MK. Grasi = Presiden.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 16 · TWK · UUD 1945</span>
+  <p class="qstem">“Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.” Ketentuan ini terdapat dalam UUD 1945…</p>
+  <div class="opt"><strong>A.</strong> Pasal 28A</div><div class="opt"><strong>B.</strong> Pasal 31 ayat (1)</div><div class="opt wrong"><strong>C.</strong> Pasal 34 ayat (1) ✗ jawabanmu</div><div class="opt"><strong>D.</strong> Pasal 27 ayat (1)</div><div class="opt correct"><strong>E.</strong> Pasal 27 ayat (2) ✓ jawaban benar</div>
+  <div class="explain">“Berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan” adalah <strong>Pasal 27 ayat (2)</strong>. Pilihanmu, Pasal 34 ayat (1), berbunyi “Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara.” Keduanya soal kesejahteraan sehingga mudah tertukar — bedakan subjeknya: Pasal 27 adalah hak warga negara, Pasal 34 adalah kewajiban negara memelihara yang lemah. Pasal 27 ayat (1) adalah persamaan kedudukan di dalam hukum dan pemerintahan.
+    <div class="key">Kunci mengingat: 27 ayat (2) = pekerjaan layak. 27 ayat (1) = sama di hadapan hukum. 34 ayat (1) = fakir miskin dipelihara negara.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 19 · TWK · UUD 1945</span>
+  <p class="qstem">Menurut Pasal 31 ayat (4) UUD 1945, negara memprioritaskan anggaran pendidikan sekurang-kurangnya… dari APBN dan APBD.</p>
+  <div class="opt"><strong>A.</strong> 15%</div><div class="opt"><strong>B.</strong> 25%</div><div class="opt"><strong>C.</strong> 10%</div><div class="opt wrong"><strong>D.</strong> 30% ✗ jawabanmu</div><div class="opt correct"><strong>E.</strong> 20% ✓ jawaban benar</div>
+  <div class="explain">Anggaran pendidikan sekurang-kurangnya <strong>20%</strong> dari APBN dan APBD (Pasal 31 ayat (4) UUD 1945). Ini angka paling terkenal dari pasal itu — kesalahan ini hampir pasti kepleset tempo, bukan tidak tahu.
+    <div class="key">Kunci mengingat: Pendidikan = 20%. Pelankan tempo khusus untuk soal angka.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 26 · TWK · Bahasa Indonesia</span>
+  <p class="qstem">Kelompok kata baku yang benar adalah…</p>
+  <div class="opt"><strong>A.</strong> ijin, praktek, resiko, jadual, antri</div><div class="opt correct"><strong>B.</strong> izin, praktik, risiko, jadwal, antre ✓ jawaban benar</div><div class="opt wrong"><strong>C.</strong> izin, praktek, risiko, jadwal, antri ✗ jawabanmu</div><div class="opt"><strong>D.</strong> ijin, praktik, resiko, jadwal, antre</div><div class="opt"><strong>E.</strong> izin, praktik, resiko, jadual, antre</div>
+  <div class="explain">Pilihanmu masih mengandung dua kata tidak baku: <em>praktek</em> (baku: praktik) dan <em>antri</em> (baku: antre). Di soal kelompok kata, periksa <strong>semua</strong> kata dalam opsi — satu saja tidak baku, opsi itu gugur. Bentuk baku lengkapnya: izin, praktik, risiko, jadwal, antre.
+    <div class="key">Kunci mengingat: Soal kelompok kata = eliminasi per kata, jangan berhenti di kata pertama yang terlihat benar.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 51 · TKT · Kebijakan Publik</span>
+  <p class="qstem">Urutan siklus kebijakan publik yang benar adalah…</p>
+  <div class="opt correct"><strong>A.</strong> penyusunan agenda → formulasi → adopsi → implementasi → evaluasi ✓ jawaban benar</div><div class="opt wrong"><strong>B.</strong> formulasi → penyusunan agenda → implementasi → adopsi → evaluasi ✗ jawabanmu</div><div class="opt"><strong>C.</strong> penyusunan agenda → implementasi → formulasi → evaluasi → adopsi</div><div class="opt"><strong>D.</strong> adopsi → penyusunan agenda → formulasi → implementasi → evaluasi</div><div class="opt"><strong>E.</strong> penyusunan agenda → formulasi → implementasi → adopsi → evaluasi</div>
+  <div class="explain">Urutan siklus kebijakan publik yang benar: <strong>penyusunan agenda → formulasi → adopsi → implementasi → evaluasi</strong>. Pilihanmu menaruh formulasi di depan dan menukar adopsi dengan implementasi. Logikanya berurutan: masalah diidentifikasi dulu (agenda), baru dirumuskan solusinya (formulasi), disahkan (adopsi), dijalankan (implementasi), lalu dinilai (evaluasi).
+    <div class="key">Kunci mengingat: Masalah → rumusan → sahkan → jalankan → nilai.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 52 · TKT · Kebijakan Publik</span>
+  <p class="qstem">Tahap pertama dalam siklus kebijakan publik adalah…</p>
+  <div class="opt correct"><strong>A.</strong> penyusunan agenda ✓ jawaban benar</div><div class="opt wrong"><strong>B.</strong> formulasi kebijakan ✗ jawabanmu</div><div class="opt"><strong>C.</strong> implementasi kebijakan</div><div class="opt"><strong>D.</strong> evaluasi kebijakan</div><div class="opt"><strong>E.</strong> adopsi kebijakan</div>
+  <div class="explain">Tahap pertama siklus kebijakan publik adalah <strong>penyusunan agenda</strong>: mengidentifikasi masalah publik yang perlu ditangani pemerintah. Formulasi adalah tahap kedua. Kalau masalahnya belum ditetapkan, belum ada yang bisa dirumuskan — ini miskonsepsi yang sama dengan soal 51; perbaiki satu konsep ini, dua soal langsung aman.
+    <div class="key">Kunci mengingat: Agenda dulu, formulasi kemudian.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 71 · TSI · SOTK Kejaksaan</span>
+  <p class="qstem">Organisasi dan Tata Kerja Kejaksaan RI diatur dalam Perpres 38/2010 yang terakhir diubah dengan…</p>
+  <div class="opt correct"><strong>A.</strong> Perpres 45/2026 ✓ jawaban benar</div><div class="opt wrong"><strong>B.</strong> Perpres 15/2024 ✗ jawabanmu</div><div class="opt"><strong>C.</strong> Perpres 95/2018</div><div class="opt"><strong>D.</strong> Perpres 38/2024</div><div class="opt"><strong>E.</strong> Perpres 20/2023</div>
+  <div class="explain">Perpres 15/2024 memang pernah menjadi perubahan terakhir (Perubahan Ketiga) atas Perpres 38/2010, tetapi sudah diganti <strong>Perpres 45/2026</strong> (Perubahan Keempat). Ini persis aturanmu sendiri dalam riset hukum: selalu cek versi peraturan terbaru, bukan teks yang pernah berlaku.
+    <div class="key">Kunci mengingat: SOTK Kejaksaan: Perpres 38/2010 jo. Perpres 45/2026. Penjabarannya: PER-006/A/JA/07/2017 jo. Peraturan Kejaksaan 3/2024.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 100 · TKP · Literasi Digital</span>
+  <p class="qstem">Sistem Pemerintahan Berbasis Elektronik (SPBE) diatur dalam…</p>
+  <div class="opt wrong"><strong>A.</strong> UU 20/2023 ✗ jawabanmu</div><div class="opt"><strong>B.</strong> PP 11/2017</div><div class="opt correct"><strong>C.</strong> Perpres 95/2018 ✓ jawaban benar</div><div class="opt"><strong>D.</strong> UU 25/2009</div><div class="opt"><strong>E.</strong> Perpres 38/2010</div>
+  <div class="explain">SPBE (Sistem Pemerintahan Berbasis Elektronik) diatur dalam <strong>Perpres 95/2018</strong>. Pilihanmu, UU 20/2023, adalah undang-undang tentang ASN.
+    <div class="key">Kunci mengingat: Pasangan angka wajib hafal: SPBE 95/2018 · Pelindungan Data Pribadi 27/2022 · perubahan terakhir UU ITE 1/2024 · ASN 20/2023.</div>
+  </div>
+</div>
+
+  <div class="card">
+    <h2>Perbaikan tercepat</h2>
+    <ol>
+      <li><strong>Waspadai konsep tetangga.</strong> Baca kata kunci soal (“sebagai dasar negara”, “dalam Pembukaan”) sebelum memilih — opsi yang benar sebagai pernyataan belum tentu menjawab soalnya.</li>
+      <li><strong>Pelankan tempo untuk soal angka.</strong> 33 menit untuk 100 soal menyisakan banyak waktu; pakai untuk memeriksa ulang soal hafalan dan yang ditandai ragu.</li>
+      <li><strong>Kunci satu siklus kebijakan publik:</strong> agenda → formulasi → adopsi → implementasi → evaluasi.</li>
+    </ol>
+    <div class="links">
+      <a class="btn gold" href="simulasi-2.html">Kerjakan Set 2 →</a>
+      <a class="btn ghost" href="index.html">Kembali ke modul</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';
+var gate=document.getElementById('lape-gate');
+function unlock(){try{sessionStorage.setItem('lape-unlocked','1');}catch(e){}if(gate)gate.remove();}
+try{if(sessionStorage.getItem('lape-unlocked')==='1'){unlock();return;}}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){
+gate.style.background='#1d1416';
+var h=gate.querySelector('h1');if(h)h.style.color='#f3e4de';
+var ps=gate.querySelectorAll('p');for(var i=0;i<ps.length;i++){if(ps[i].id!=='lape-gate-err')ps[i].style.color='#c4a49c';}
+var inp=document.getElementById('lape-pin');if(inp){inp.style.background='#2b1d20';inp.style.color='#f3e4de';inp.style.borderColor='#4a3236';}
+var btn=gate.querySelector('button');if(btn){btn.style.background='#4fa3b8';btn.style.color='#17181c';}
+}
+var form=document.getElementById('lape-gate-form');
+var input=document.getElementById('lape-pin');
+var err=document.getElementById('lape-gate-err');
+if(input)input.focus();
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+var v=(input.value||'').trim();
+if(!v)return;
+function fail(){err.textContent='PIN salah, coba lagi.';input.value='';input.focus();}
+if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return('00'+b.toString(16)).slice(-2);}).join('');
+if(hex===HASH){unlock();}else{fail();}
+}).catch(fail);
+}else{fail();}
+});
+})();
+</script>
+</body>
+</html>
