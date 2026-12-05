@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi CAT UPKP Set 2 — Ruang Belajar Faris</title>
+<style>
+:root{
+  --teal:#0f4c5c; --teal-dark:#0a3542; --gold:#c19a2e; --gold-soft:#f3e8c8;
+  --bg:#f7f4ee; --surface:#ffffff; --ink:#1f2a2e; --muted:#5c6b70;
+  --line:#e3ddd2; --ok:#1e7d4f; --ok-bg:#e6f4ec; --bad:#b23a48; --bad-bg:#fbecee;
+  --flag:#d98e00; --flag-bg:#fdf3e0; --radius:14px;
+  --shadow:0 2px 10px rgba(15,76,92,.08);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--teal)}
+.topbar{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+.topbar .back{font-weight:700;text-decoration:none}
+.topbar h1{font-family:var(--serif);font-size:1.7rem;margin:0;color:var(--teal-dark)}
+.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 6px;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 18px}
+.card h2{font-family:var(--serif);margin:0 0 8px;color:var(--teal-dark)}
+.sub{color:var(--muted);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1ece1}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;font-family:var(--sans)}
+.btn:hover{background:var(--teal-dark)}
+.btn.gold{background:var(--gold);color:#241a02}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn.small{padding:9px 16px;font-size:.92rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.rules{margin:0 0 18px;padding-left:20px}
+.rules li{margin:4px 0}
+.notice{border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.notice b{color:#6b5205}
+.hidden{display:none !important}
+/* exam */
+.exam-head{position:sticky;top:0;z-index:20;background:var(--teal-dark);color:#fff;border-radius:0 0 var(--radius) var(--radius);padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.timer{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.timer.warn{color:#ffb3ba}
+.exam-head .count{font-weight:700}
+.exam-head .spacer{flex:1}
+.exam-grid{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:860px){.exam-grid{grid-template-columns:1fr}}
+.qtag{display:inline-block;background:var(--gold-soft);color:#6b5205;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.qstem{font-size:1.08rem;margin:0 0 18px;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:1rem;font-family:var(--sans);color:var(--ink)}
+.opt:hover{border-color:var(--teal)}
+.opt .letter{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.opt.sel{border-color:var(--teal);background:#e8f2f5}
+.opt.sel .letter{background:var(--teal);color:#fff}
+.qnav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.qnav .spacer{flex:1}
+.flagbtn[aria-pressed="true"]{background:var(--flag);border-color:var(--flag);color:#fff}
+.navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+@media(max-width:860px){.navgrid{grid-template-columns:repeat(10,1fr)}}
+.navgrid button{padding:8px 0;border:2px solid var(--line);border-radius:8px;background:#fff;font-weight:700;cursor:pointer;font-family:var(--sans);font-size:.88rem;color:var(--ink)}
+.navgrid button.answered{background:var(--teal);border-color:var(--teal);color:#fff}
+.navgrid button.flagged{border-color:var(--flag);box-shadow:inset 0 0 0 2px var(--flag-bg)}
+.navgrid button.current{outline:3px solid var(--gold);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid var(--line);background:#fff}
+.legend .lg-ans::before{background:var(--teal);border-color:var(--teal)}
+.legend .lg-flag::before{border-color:var(--flag);background:var(--flag-bg)}
+.legend .lg-cur::before{outline:2px solid var(--gold);outline-offset:0}
+/* results */
+.score-big{font-family:var(--serif);font-size:3rem;font-weight:700;color:var(--teal-dark);line-height:1.1}
+.score-sub{color:var(--muted);margin:4px 0 0}
+.bar-row{display:grid;grid-template-columns:170px 1fr 110px;gap:12px;align-items:center;margin:10px 0}
+@media(max-width:640px){.bar-row{grid-template-columns:110px 1fr 92px}}
+.bar{height:16px;background:#eee7d8;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.bar-row .val{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.pass-note{border-radius:12px;padding:14px 16px;margin:16px 0}
+.pass-note.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+.pass-note.no{background:var(--bad-bg);border:1px solid var(--bad)}
+.filters{display:flex;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.filters .btn[aria-pressed="true"]{background:var(--teal);color:#fff}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px;background:#fff}
+.review-item .qstem{font-size:1rem;margin-bottom:12px}
+.review-opt{padding:9px 12px;border-radius:10px;margin:6px 0;border:1px solid var(--line)}
+.review-opt.correct{background:var(--ok-bg);border-color:var(--ok);font-weight:700}
+.review-opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.explain{background:#f7f4ee;border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:12px;font-size:.95rem}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.badge.ok{background:var(--ok);color:#fff}
+.badge.bad{background:var(--bad);color:#fff}
+.badge.empty{background:#8a9499;color:#fff}
+/* modal */
+.modal-back{position:fixed;inset:0;background:rgba(10,53,66,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-family:var(--serif);margin:0 0 10px;color:var(--teal-dark)}
+.modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.kbd-hint{color:var(--muted);font-size:.85rem;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="lape-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fdf6f0;padding:24px;box-sizing:border-box">
+<form id="lape-gate-form" style="width:100%;max-width:320px;text-align:center;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<h1 style="font-family:'Lora',Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;margin:0 0 8px;color:#3d2b2b">Ruang Belajar</h1>
+<p style="color:#7a5f5c;font-size:.95rem;margin:0 0 20px">Masukkan PIN untuk masuk.</p>
+<input id="lape-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" style="width:100%;padding:12px 14px;font-size:1.2rem;text-align:center;letter-spacing:.35em;border:1px solid #eed9cf;border-radius:12px;box-sizing:border-box;background:#fffdfb;color:#3d2b2b" />
+<button type="submit" style="width:100%;margin-top:12px;padding:12px;font-size:1rem;font-weight:800;border:0;border-radius:12px;background:#0f4c5c;color:#fff;cursor:pointer">Masuk</button>
+<p id="lape-gate-err" style="color:#b23a48;font-size:.9rem;min-height:1.2em;margin:10px 0 0"></p>
+</form>
+</div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Ruang Belajar UPKP</a>
+    <h1>Simulasi CAT <mark>UPKP</mark></h1>
+  </div>
+
+  <!-- START -->
+  <section id="startScreen">
+    <div class="card">
+      <h2>Simulasi penuh Set 2 — 100 soal, 90 menit (lebih sulit)</h2>
+      <p class="sub">Komposisi dan penilaian mengikuti Lampiran I SE JAM Pembinaan 04/C/Chk.1/11/2026: benar 5, salah/kosong 0 (skor maks 500). Set 2 lebih sulit dari set 1: lebih banyak soal skenario dan pengecoh yang berdekatan. Kerjakan seperti ujian asli — satu kali duduk, tanpa jeda, timer berjalan terus.</p>
+      <table>
+        <tr><th style="width:34%">Komponen</th><th>Rincian</th><th style="width:16%">Soal</th></tr>
+        <tr><td><strong>TWK</strong> — Tes Wawasan Kebangsaan</td><td>Pancasila 10 · UUD 1945 10 · Sejarah Indonesia 5 · Bahasa Indonesia 5</td><td>30</td></tr>
+        <tr><td><strong>TKT</strong> — Tes Kompetensi Teknis</td><td>Peraturan Kepegawaian 10 · Pelayanan Publik 5 · Good Governance 5 · Kebijakan Publik 5</td><td>25</td></tr>
+        <tr><td><strong>TSI</strong> — Tes Substansi Instansi</td><td>Renstra Kejaksaan 2025–2029 15 · SOTK Kejaksaan 15</td><td>30</td></tr>
+        <tr><td><strong>TKP</strong> — Tes Kompetensi Penunjang</td><td>Bahasa Inggris 10 · Literasi Digital 5</td><td>15</td></tr>
+      </table>
+      <ul class="rules">
+        <li>Waktu <strong>90 menit</strong> untuk 100 soal — rata-rata 54 detik per soal. Timer habis, jawaban terkumpul otomatis.</li>
+        <li><strong>Tidak ada penalti</strong> untuk jawaban salah — isi semua soal, jangan ada yang kosong.</li>
+        <li>Tandai soal ragu dengan tombol <strong>Ragu-ragu</strong>, lalu kembali lagi lewat peta nomor soal.</li>
+        <li>Strategi 2 putaran: putaran 1 soal yang yakin (±55 menit), putaran 2 soal ragu (±27 menit), sapuan akhir (±8 menit).</li>
+        <li>Jawaban tersimpan otomatis di perangkat ini — halaman ter-refresh tidak menghilangkan pekerjaanmu, tapi timer tetap berjalan.</li>
+      </ul>
+      <div id="resumeBox" class="notice hidden">
+        <b>Ada simulasi yang belum selesai.</b>
+        <span id="resumeInfo"></span>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn gold" id="resumeBtn" type="button">Lanjutkan simulasi</button>
+          <button class="btn ghost" id="discardBtn" type="button">Buang &amp; mulai dari awal</button>
+        </div>
+      </div>
+      <div id="lastBox" class="notice hidden">
+        <b>Hasil simulasi terakhirmu:</b> <span id="lastInfo"></span>
+        <div style="margin-top:12px">
+          <button class="btn ghost small" id="lastReviewBtn" type="button">Lihat pembahasan terakhir</button>
+        </div>
+      </div>
+      <button class="btn gold" id="startBtn" type="button" style="font-size:1.1rem;padding:15px 30px">Mulai Simulasi</button>
+      <p class="kbd-hint">Di komputer: tombol 1–5 atau A–E memilih jawaban, ← → berpindah soal.</p>
+    </div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="examScreen" class="hidden">
+    <div class="exam-head">
+      <span class="timer" id="timer">90:00</span>
+      <span class="count" id="answeredCount">Terjawab 0/100</span>
+      <span class="spacer"></span>
+      <button class="btn gold small" id="submitBtn" type="button">Kumpulkan</button>
+    </div>
+    <div class="exam-grid">
+      <div class="card">
+        <span class="qtag" id="qTag"></span>
+        <p class="qstem" id="qStem"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="qnav">
+          <button class="btn ghost small" id="prevBtn" type="button">← Sebelumnya</button>
+          <button class="btn ghost small flagbtn" id="flagBtn" type="button" aria-pressed="false">🚩 Ragu-ragu</button>
+          <span class="spacer"></span>
+          <button class="btn small" id="nextBtn" type="button">Berikutnya →</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.1rem">Peta soal</h2>
+        <div class="navgrid" id="navGrid"></div>
+        <div class="legend">
+          <span class="lg-ans">Terjawab</span>
+          <span class="lg-flag">Ragu-ragu</span>
+          <span class="lg-cur">Soal saat ini</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultScreen" class="hidden">
+    <div class="card">
+      <h2>Hasil simulasi</h2>
+      <div class="score-big" id="scoreBig"></div>
+      <p class="score-sub" id="scoreSub"></p>
+      <div class="pass-note" id="passNote"></div>
+      <h3 style="font-family:var(--serif);color:var(--teal-dark)">Per komponen</h3>
+      <div id="compBars"></div>
+      <h3 style="font-family:var(--serif);color:var(--teal-dark)">Per subtopik — terlemah di atas</h3>
+      <table>
+        <tr><th>Subtopik</th><th style="width:22%">Benar</th><th style="width:22%">Persentase</th></tr>
+        <tbody id="subRows"></tbody>
+      </table>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" id="retakeBtn" type="button">Ulangi simulasi</button>
+        <a class="btn ghost" href="index.html" style="text-decoration:none">Kembali ke modul</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Pembahasan</h2>
+      <p class="sub">Baca penjelasan soal yang salah — di situlah nilai naiknya.</p>
+      <div class="filters">
+        <button class="btn ghost small" id="filterWrong" type="button" aria-pressed="true">Hanya salah &amp; kosong</button>
+        <button class="btn ghost small" id="filterAll" type="button" aria-pressed="false">Semua soal</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</div>
+
+<div id="confirmModal" class="modal-back hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h3 id="confirmTitle">Kumpulkan jawaban?</h3>
+    <p id="confirmInfo" style="margin:0"></p>
+    <div class="row">
+      <button class="btn ghost" id="confirmCancel" type="button">Kembali mengerjakan</button>
+      <button class="btn gold" id="confirmOk" type="button">Ya, kumpulkan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var QUESTIONS = [{"c": "TWK", "s": "Pancasila", "q": "Warga dari berbagai suku dan agama bersama-sama memperbaiki jembatan desa yang rusak agar dapat dilalui kembali. Perilaku ini paling tepat mencerminkan pengamalan Pancasila sila ke-…", "o": ["Sila ke-5", "Sila ke-2", "Sila ke-3", "Sila ke-4", "Sila ke-1"], "a": 2, "e": "Gotong royong lintas suku dan agama demi kepentingan bersama adalah pengamalan sila ke-3, persatuan Indonesia. Sila ke-5 baru tepat bila soalnya tentang pemerataan kesejahteraan."}, {"c": "TWK", "s": "Pancasila", "q": "Dalam rapat RT, setelah musyawarah panjang tidak tercapai mufakat, keputusan diambil melalui pemungutan suara dan hasilnya diterima semua warga. Sila Pancasila yang tercermin adalah…", "o": ["Sila ke-3", "Sila ke-4", "Sila ke-5", "Sila ke-2", "Sila ke-1"], "a": 1, "e": "Sila ke-4: permusyawaratan/perwakilan — musyawarah diutamakan, dan bila mufakat tidak tercapai, pemungutan suara yang diterima bersama tetap dalam semangat sila ke-4."}, {"c": "TWK", "s": "Pancasila", "q": "Pemerintah daerah memfasilitasi pembangunan rumah ibadah bagi pemeluk agama minoritas di wilayahnya agar mereka dapat beribadah dengan tenang. Kebijakan ini mencerminkan pengamalan Pancasila sila ke-…", "o": ["Sila ke-3", "Sila ke-5", "Sila ke-2", "Sila ke-1", "Sila ke-4"], "a": 3, "e": "Menjamin kebebasan beribadah adalah pengamalan sila ke-1, Ketuhanan Yang Maha Esa — bukan sekadar toleransi antargolongan (sila ke-3)."}, {"c": "TWK", "s": "Pancasila", "q": "Kebijakan subsidi pupuk bagi petani kecil diberikan agar mereka dapat bersaing dengan perusahaan pertanian besar dan memperoleh penghidupan yang layak. Kebijakan ini mencerminkan pengamalan Pancasila sila ke-…", "o": ["Sila ke-2", "Sila ke-3", "Sila ke-4", "Sila ke-1", "Sila ke-5"], "a": 4, "e": "Sila ke-5, keadilan sosial — pemerataan kesempatan dan kesejahteraan, bukan sekadar perlakuan manusiawi antarindividu (sila ke-2)."}, {"c": "TWK", "s": "Pancasila", "q": "Petugas tidak melakukan kekerasan terhadap tahanan, tetap memberikan makanan yang layak dan kesempatan beribadah selama masa penahanan. Perilaku ini mencerminkan pengamalan Pancasila sila ke-…", "o": ["Sila ke-2", "Sila ke-5", "Sila ke-1", "Sila ke-3", "Sila ke-4"], "a": 0, "e": "Sila ke-2, kemanusiaan yang adil dan beradab — martabat manusia dijaga bahkan terhadap tahanan."}, {"c": "TWK", "s": "Pancasila", "q": "Tokoh yang menyampaikan usulan dasar negara pada sidang BPUPKI tanggal 31 Mei 1945 adalah…", "o": ["Ir. Soekarno", "Mohammad Yamin", "Mr. Soepomo", "Drs. Moh. Hatta", "Ki Bagus Hadikusumo"], "a": 2, "e": "Sidang pertama BPUPKI: Yamin 29 Mei, Soepomo 31 Mei, Soekarno 1 Juni 1945 (yang memberi nama Pancasila)."}, {"c": "TWK", "s": "Pancasila", "q": "Piagam Jakarta dirumuskan oleh Panitia Sembilan pada tanggal…", "o": ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945", "10 Juli 1945"], "a": 1, "e": "Piagam Jakarta dirumuskan Panitia Sembilan pada 22 Juni 1945."}, {"c": "TWK", "s": "Pancasila", "q": "Salah satu isi Dekrit Presiden 5 Juli 1959 adalah…", "o": ["pembentukan Kabinet Gotong Royong", "pengakuan kedaulatan oleh Belanda", "penetapan Pancasila sebagai dasar negara", "pembubaran Konstituante dan berlakunya kembali UUD 1945", "pembentukan BPUPKI"], "a": 3, "e": "Dekrit Presiden 5 Juli 1959: pembubaran Konstituante, berlakunya kembali UUD 1945, dan pembentukan MPRS/DPAS."}, {"c": "TWK", "s": "Pancasila", "q": "Pancasila disebut sebagai ideologi yang terbuka karena…", "o": ["dapat diganti mengikuti perkembangan zaman", "berasal dari berbagai ideologi dunia", "tidak memiliki nilai dasar yang tetap", "nilai dasarnya tetap, tetapi penjabarannya dapat berkembang mengikuti perkembangan zaman", "hanya berlaku bagi bangsa Indonesia"], "a": 3, "e": "Ideologi terbuka: nilai dasar Pancasila tetap, nilai instrumental/penjabarannya berkembang mengikuti zaman."}, {"c": "TWK", "s": "Pancasila", "q": "Semboyan “Bhinneka Tunggal Ika” mengandung makna…", "o": ["berbeda-beda tetapi tetap satu jua", "bersatu kita teguh bercerai kita runtuh", "keadilan bagi seluruh rakyat", "musyawarah untuk mencapai mufakat", "ketuhanan yang maha esa"], "a": 0, "e": "Bhinneka Tunggal Ika: meskipun berbeda-beda (suku, agama, budaya), bangsa Indonesia tetap satu kesatuan."}, {"c": "TWK", "s": "UUD 1945", "q": "“Setiap orang berhak untuk hidup serta berhak mempertahankan hidup dan kehidupannya.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 28A", "Pasal 28B ayat (1)", "Pasal 28D ayat (1)", "Pasal 28E ayat (1)", "Pasal 28I ayat (1)"], "a": 0, "e": "Pasal 28A UUD 1945: hak untuk hidup dan mempertahankan hidup dan kehidupan."}, {"c": "TWK", "s": "UUD 1945", "q": "“Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 27 ayat (1)", "Pasal 28G ayat (1)", "Pasal 28H ayat (2)", "Pasal 28D ayat (1)", "Pasal 28J ayat (1)"], "a": 3, "e": "Pasal 28D ayat (1) UUD 1945. Pasal 27 ayat (1) bunyinya persamaan kedudukan di dalam hukum dan pemerintahan."}, {"c": "TWK", "s": "UUD 1945", "q": "Hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights), seperti hak hidup dan hak untuk tidak disiksa, diatur dalam UUD 1945…", "o": ["Pasal 28A", "Pasal 28E ayat (2)", "Pasal 28G ayat (2)", "Pasal 28I ayat (1)", "Pasal 28J ayat (2)"], "a": 3, "e": "Pasal 28I ayat (1) UUD 1945 memuat hak yang tidak dapat dikurangi dalam keadaan apa pun."}, {"c": "TWK", "s": "UUD 1945", "q": "“Setiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 27 ayat (3)", "Pasal 30 ayat (1)", "Pasal 30 ayat (2)", "Pasal 31 ayat (1)", "Pasal 33 ayat (1)"], "a": 1, "e": "Pasal 30 ayat (1) UUD 1945. Pasal 27 ayat (3) adalah hak dan kewajiban ikut serta dalam upaya pembelaan negara."}, {"c": "TWK", "s": "UUD 1945", "q": "“Bahasa negara ialah Bahasa Indonesia.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 32 ayat (1)", "Pasal 35", "Pasal 36", "Pasal 36A", "Pasal 37 ayat (1)"], "a": 2, "e": "Pasal 36 UUD 1945: bahasa negara ialah Bahasa Indonesia. Pasal 35 adalah bendera negara; Pasal 36A lambang negara."}, {"c": "TWK", "s": "UUD 1945", "q": "“Perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 33 ayat (1)", "Pasal 33 ayat (2)", "Pasal 33 ayat (3)", "Pasal 34 ayat (1)", "Pasal 34 ayat (2)"], "a": 0, "e": "Pasal 33 ayat (1) UUD 1945. Ayat (3) adalah bumi, air, dan kekayaan alam dikuasai negara."}, {"c": "TWK", "s": "UUD 1945", "q": "“Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 31 ayat (2)", "Pasal 33 ayat (3)", "Pasal 34 ayat (1)", "Pasal 34 ayat (3)", "Pasal 28H ayat (3)"], "a": 2, "e": "Pasal 34 ayat (1) UUD 1945. Ayat (2) adalah sistem jaminan sosial; ayat (3) fasilitas pelayanan kesehatan dan umum."}, {"c": "TWK", "s": "UUD 1945", "q": "Komisi Yudisial berwenang…", "o": ["mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim", "menguji undang-undang terhadap UUD 1945", "mengadili perkara pidana dan perdata", "menetapkan anggaran kekuasaan kehakiman", "memberi grasi kepada terpidana"], "a": 0, "e": "Pasal 24B UUD 1945: Komisi Yudisial mengusulkan pengangkatan hakim agung dan menjaga kehormatan serta perilaku hakim."}, {"c": "TWK", "s": "UUD 1945", "q": "Berikut ini yang BUKAN wewenang Mahkamah Konstitusi adalah…", "o": ["menguji undang-undang terhadap UUD 1945", "memutus sengketa kewenangan lembaga negara", "memutus pembubaran partai politik", "memutus perselisihan tentang hasil pemilihan umum", "menguji peraturan perundang-undangan di bawah undang-undang"], "a": 4, "e": "Menguji peraturan di bawah undang-undang adalah wewenang Mahkamah Agung (Pasal 24A), bukan Mahkamah Konstitusi (Pasal 24C)."}, {"c": "TWK", "s": "UUD 1945", "q": "“Pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali.” Ketentuan ini terdapat dalam UUD 1945…", "o": ["Pasal 22C ayat (1)", "Pasal 22D ayat (1)", "Pasal 22E ayat (1)", "Pasal 24C ayat (1)", "Pasal 28 ayat (1)"], "a": 2, "e": "Pasal 22E ayat (1) UUD 1945: asas pemilu luber dan jurdil, setiap lima tahun sekali."}, {"c": "TWK", "s": "Sejarah Indonesia", "q": "Lagu kebangsaan “Indonesia Raya” karya W.R. Supratman pertama kali diperdengarkan pada peristiwa…", "o": ["berdirinya Budi Utomo, 20 Mei 1908", "Kongres Pemuda II, 28 Oktober 1928", "Proklamasi Kemerdekaan, 17 Agustus 1945", "Konferensi Asia-Afrika, 18 April 1955", "Dekrit Presiden, 5 Juli 1959"], "a": 1, "e": "Indonesia Raya pertama kali diperdengarkan pada Kongres Pemuda II, 28 Oktober 1928 — peristiwa yang sama dengan Sumpah Pemuda."}, {"c": "TWK", "s": "Sejarah Indonesia", "q": "Konferensi Asia-Afrika yang diselenggarakan di Bandung pada April 1955 menghasilkan…", "o": ["Piagam Jakarta", "Deklarasi Djuanda", "Trikora", "Dasasila Bandung", "Supersemar"], "a": 3, "e": "Konferensi Asia-Afrika Bandung 1955 menghasilkan Dasasila Bandung, sepuluh prinsip hubungan antarbangsa."}, {"c": "TWK", "s": "Sejarah Indonesia", "q": "Isi pokok Surat Perintah Sebelas Maret (Supersemar) tahun 1966 adalah perintah kepada Letjen Soeharto untuk…", "o": ["membubarkan Konstituante", "membebaskan Irian Barat dari Belanda", "menyelenggarakan pemilihan umum", "mengambil segala tindakan yang dianggap perlu guna menjamin keamanan, ketertiban, dan kestabilan jalannya pemerintahan", "membentuk Kabinet Gotong Royong"], "a": 3, "e": "Supersemar 11 Maret 1966: perintah mengambil tindakan yang perlu untuk menjamin keamanan, ketertiban, dan kestabilan pemerintahan."}, {"c": "TWK", "s": "Sejarah Indonesia", "q": "Pemilihan umum pertama di Indonesia dilaksanakan pada tahun…", "o": ["1945", "1950", "1955", "1971", "1999"], "a": 2, "e": "Pemilu pertama Indonesia dilaksanakan tahun 1955 untuk memilih anggota DPR dan Konstituante."}, {"c": "TWK", "s": "Sejarah Indonesia", "q": "Trikora (Tri Komando Rakyat) yang dikumandangkan Presiden Soekarno pada 19 Desember 1961 bertujuan…", "o": ["menumpas pemberontakan PKI", "menghadapi konfrontasi dengan Malaysia", "menyelenggarakan Konferensi Asia-Afrika", "membebaskan Irian Barat dari penjajahan Belanda", "mempertahankan kemerdekaan dari agresi militer Belanda"], "a": 3, "e": "Trikora bertujuan membebaskan Irian Barat dari Belanda; konfrontasi dengan Malaysia adalah Dwikora (1964)."}, {"c": "TWK", "s": "Bahasa Indonesia", "q": "Kelompok kata yang seluruhnya merupakan kata baku adalah…", "o": ["analisa, diagnosa, hipotesa, sintesa, tesa", "analisis, diagnosa, hipotesis, sintesa, tesis", "analisa, diagnosis, hipotesa, sintesis, tesa", "analisis, diagnosis, hipotesa, sintesis, tesis", "analisis, diagnosis, hipotesis, sintesis, tesis"], "a": 4, "e": "Bentuk baku berakhiran -sis: analisis, diagnosis, hipotesis, sintesis, tesis."}, {"c": "TWK", "s": "Bahasa Indonesia", "q": "Kalimat “Bagi peserta yang belum mengumpulkan berkas diharapkan segera mengumpulkannya.” Perbaikan yang paling tepat adalah…", "o": ["Bagi peserta yang belum mengumpulkan berkas, diharapkan segera mengumpulkannya.", "Bagi peserta yang belum mengumpulkan berkas diharapkan untuk segera mengumpulkan.", "Diharapkan bagi peserta yang belum mengumpulkan berkas segera mengumpulkannya.", "Peserta yang belum mengumpulkan berkas diharapkan segera mengumpulkannya.", "Bagi peserta diharapkan segera mengumpulkan berkas yang belum dikumpulkan."], "a": 3, "e": "Kata “bagi” di awal membuat kalimat kehilangan subjek; buang “bagi” agar subjeknya jelas: “Peserta … diharapkan …”."}, {"c": "TWK", "s": "Bahasa Indonesia", "q": "Penulisan kata yang benar adalah…", "o": ["mempertanggung jawabkan", "memper-tanggungjawabkan", "mempertanggungjawabkan", "mempertanggungjawab-kan", "memper tanggung jawabkan"], "a": 2, "e": "“Mempertanggungjawabkan” ditulis serangkai sebagai satu kata berimbuhan."}, {"c": "TWK", "s": "Bahasa Indonesia", "q": "Penggunaan tanda koma yang benar terdapat pada kalimat…", "o": ["Bahan yang diperlukan adalah kertas tinta dan sampul.", "Bahan yang diperlukan, adalah kertas, tinta dan sampul.", "Bahan, yang diperlukan adalah kertas, tinta, dan sampul.", "Bahan yang diperlukan adalah, kertas, tinta, dan sampul.", "Bahan yang diperlukan adalah kertas, tinta, dan sampul."], "a": 4, "e": "Perincian tiga unsur atau lebih dipisahkan tanda koma, termasuk koma sebelum “dan” pada unsur terakhir."}, {"c": "TWK", "s": "Bahasa Indonesia", "q": "“Antrean panjang setiap pagi membuat warga membuang waktu berjam-jam. Petugas yang melayani hanya dua orang, sedangkan loket yang tersedia empat. Warga pun sering pulang tanpa hasil dan harus kembali keesokan harinya. Pelayanan di kantor itu memang perlu segera dibenahi.” Gagasan utama paragraf tersebut adalah…", "o": ["antrean panjang setiap pagi", "petugas yang melayani hanya dua orang", "warga pulang tanpa hasil", "pelayanan di kantor itu perlu segera dibenahi", "loket yang tersedia empat"], "a": 3, "e": "Paragraf induktif: gagasan utama di akhir — pelayanan perlu dibenahi; kalimat sebelumnya adalah fakta pendukung."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Seorang PNS tidak masuk kerja tanpa alasan yang sah secara terus-menerus selama 10 hari kerja. Menurut PP 94/2021, hukuman disiplin yang dijatuhkan adalah…", "o": ["teguran tertulis", "pernyataan tidak puas secara tertulis", "pemotongan tunjangan kinerja 25% selama 12 bulan", "penurunan pangkat setingkat lebih rendah selama 12 bulan", "pemberhentian dengan hormat tidak atas permintaan sendiri sebagai PNS"], "a": 4, "e": "PP 94/2021: tidak masuk kerja tanpa alasan sah terus-menerus 10 hari kerja (atau kumulatif 28 hari kerja dalam setahun) dijatuhi pemberhentian dengan hormat tidak atas permintaan sendiri."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Atasan memerintahkan seorang PNS melakukan perbuatan yang bertentangan dengan peraturan perundang-undangan. Sikap PNS yang benar menurut PP 94/2021 adalah…", "o": ["tetap melaksanakan perintah atasan", "melaksanakan perintah sebagian saja", "menolak perintah tersebut karena bertentangan dengan peraturan perundang-undangan", "melaksanakan perintah dengan meminta imbalan", "mengabaikan perintah tanpa penjelasan"], "a": 2, "e": "Kewajiban menaati perintah atasan berlaku sepanjang tidak bertentangan dengan peraturan perundang-undangan; perintah yang melanggar hukum wajib ditolak."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Batas usia pensiun bagi PNS yang menduduki Jabatan Administrasi menurut UU 20/2023 adalah…", "o": ["56 tahun", "58 tahun", "60 tahun", "62 tahun", "65 tahun"], "a": 1, "e": "UU 20/2023: batas usia pensiun 58 tahun untuk Jabatan Administrasi dan 60 tahun untuk Jabatan Pimpinan Tinggi."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Hak cuti tahunan bagi PNS adalah…", "o": ["10 hari kerja", "12 hari kerja", "14 hari kerja", "15 hari kerja", "20 hari kerja"], "a": 1, "e": "Cuti tahunan PNS adalah 12 hari kerja."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Kenaikan pangkat reguler dapat diberikan kepada PNS yang telah sekurang-kurangnya… dalam pangkat terakhir dan memenuhi syarat penilaian kinerja.", "o": ["2 tahun", "3 tahun", "4 tahun", "5 tahun", "6 tahun"], "a": 2, "e": "Kenaikan pangkat reguler: sekurang-kurangnya 4 tahun dalam pangkat terakhir dan penilaian kinerja memenuhi syarat."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Sebelum menjatuhkan hukuman disiplin, pejabat yang berwenang menghukum wajib…", "o": ["meminta persetujuan seluruh pegawai", "mengumumkan dugaan pelanggaran kepada publik", "meminta pendapat media massa", "melakukan pemeriksaan terhadap PNS yang diduga melakukan pelanggaran disiplin", "menunggu putusan pengadilan"], "a": 3, "e": "PP 94/2021: hukuman disiplin dijatuhkan setelah PNS yang bersangkutan diperiksa dan diberi kesempatan membela diri."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Seorang pegawai terus belajar dan mengembangkan kapabilitas dirinya agar mampu menghadapi tantangan pekerjaan yang berubah. Nilai dasar ASN (BerAKHLAK) yang paling tercermin adalah…", "o": ["Akuntabel", "Harmonis", "Adaptif", "Kolaboratif", "Kompeten"], "a": 4, "e": "Kompeten: meningkatkan kompetensi diri untuk menjawab tantangan yang selalu berubah. Adaptif adalah menyesuaikan diri menghadapi perubahan."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Seorang pegawai membangun lingkungan kerja yang kondusif, menghargai setiap perbedaan, dan menolong rekan yang kesulitan tanpa membeda-bedakan. Nilai dasar ASN (BerAKHLAK) yang paling tercermin adalah…", "o": ["Berorientasi Pelayanan", "Loyal", "Harmonis", "Adaptif", "Kolaboratif"], "a": 2, "e": "Harmonis: saling peduli dan menghargai perbedaan. Kolaboratif adalah membangun kerja sama yang sinergis."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "Dalam pengisian jabatan, sebuah instansi memilih pegawai berdasarkan kualifikasi, kompetensi, dan kinerjanya, bukan berdasarkan kedekatan dengan pimpinan. Hal ini merupakan penerapan…", "o": ["sistem senioritas", "sistem karier tertutup", "sistem spoil", "sistem merit", "sistem patronase"], "a": 3, "e": "Itulah sistem merit: pengelolaan ASN berdasarkan kualifikasi, kompetensi, dan kinerja secara adil dan wajar."}, {"c": "TKT", "s": "Peraturan Kepegawaian", "q": "PNS dilarang menjadi anggota dan/atau pengurus partai politik. Larangan ini terutama bertujuan menjaga…", "o": ["kedisiplinan ASN", "kesejahteraan ASN", "profesionalisme ASN", "loyalitas ASN", "netralitas ASN"], "a": 4, "e": "Larangan berpolitik praktis menjaga netralitas ASN agar tidak berpihak pada kepentingan politik tertentu."}, {"c": "TKT", "s": "Pelayanan Publik", "q": "Petugas meminta biaya tambahan di luar tarif yang tercantum dalam standar pelayanan. Tindakan warga yang paling tepat adalah…", "o": ["membayar agar urusan cepat selesai", "meminta keringanan biaya kepada petugas", "membayar lalu menyebarkannya di media sosial", "menolak membayar biaya di luar ketentuan dan melaporkan kepada penyelenggara atau Ombudsman", "membatalkan pengurusan layanan"], "a": 3, "e": "Biaya pelayanan hanya sebesar tarif dalam standar pelayanan; pungutan di luar itu dapat dilaporkan kepada penyelenggara dan Ombudsman."}, {"c": "TKT", "s": "Pelayanan Publik", "q": "Standar pelayanan wajib dipublikasikan oleh penyelenggara agar…", "o": ["masyarakat mengetahui persyaratan, prosedur, jangka waktu, dan biaya pelayanan", "penyelenggara terlihat modern", "petugas dapat bekerja lebih santai", "masyarakat tidak perlu datang ke kantor", "anggaran pelayanan bertambah"], "a": 0, "e": "Publikasi standar pelayanan memberi kepastian dan transparansi: persyaratan, prosedur, waktu, dan biaya diketahui masyarakat."}, {"c": "TKT", "s": "Pelayanan Publik", "q": "Di sebuah kantor pelayanan, warga lanjut usia dan penyandang disabilitas disediakan loket khusus dan didahulukan pelayanannya. Hal ini mencerminkan asas pelayanan publik berupa…", "o": ["fasilitas dan perlakuan khusus bagi kelompok rentan", "kepentingan umum", "kepastian hukum", "keprofesionalan", "partisipatif"], "a": 0, "e": "Asas fasilitas dan perlakuan khusus bagi kelompok rentan (Pasal 4 UU 25/2009)."}, {"c": "TKT", "s": "Pelayanan Publik", "q": "Apabila penyelenggara tidak melaksanakan pelayanan sesuai standar pelayanan, masyarakat berhak…", "o": ["mengadukan kepada penyelenggara dan Ombudsman", "meminta ganti rugi sebesar tarif pelayanan", "menghentikan seluruh layanan publik", "meminta petugas diberhentikan saat itu juga", "tidak membayar pajak"], "a": 0, "e": "Masyarakat berhak mengadu kepada penyelenggara dan Ombudsman apabila pelayanan tidak sesuai standar."}, {"c": "TKT", "s": "Pelayanan Publik", "q": "Seorang petugas mendahulukan pelayanan kepada kenalan dekatnya, sedangkan warga lain yang datang lebih dahulu dibiarkan menunggu. Tindakan ini melanggar asas pelayanan publik berupa…", "o": ["persamaan perlakuan/tidak diskriminatif", "ketepatan waktu", "keterbukaan", "akuntabilitas", "kecepatan dan kemudahan"], "a": 0, "e": "Mendahulukan kenalan melanggar asas persamaan perlakuan/tidak diskriminatif."}, {"c": "TKT", "s": "Good Governance", "q": "Kepala dinas menyampaikan laporan pertanggungjawaban penggunaan anggaran kepada DPRD dan siap menerima sanksi apabila ditemukan penyimpangan. Prinsip good governance yang paling tercermin adalah…", "o": ["transparansi", "partisipasi", "supremasi hukum", "akuntabilitas", "visi strategis"], "a": 3, "e": "Akuntabilitas: kewajiban mempertanggungjawabkan pengelolaan sumber daya, termasuk menerima konsekuensinya. Transparansi adalah keterbukaan informasinya."}, {"c": "TKT", "s": "Good Governance", "q": "Seorang pejabat yang terbukti melanggar hukum tetap diproses secara hukum sama seperti warga biasa, tanpa pandang bulu. Prinsip good governance yang tercermin adalah…", "o": ["akuntabilitas", "kesetaraan", "supremasi hukum", "daya tanggap", "konsensus"], "a": 2, "e": "Supremasi hukum (rule of law): hukum berlaku sama bagi semua, termasuk pejabat."}, {"c": "TKT", "s": "Good Governance", "q": "Pemerintah daerah melibatkan masyarakat dalam musyawarah perencanaan pembangunan untuk menentukan prioritas pembangunan di wilayahnya. Prinsip good governance yang tercermin adalah…", "o": ["partisipasi", "transparansi", "akuntabilitas", "efektivitas", "visi strategis"], "a": 0, "e": "Partisipasi: masyarakat dilibatkan dalam pengambilan keputusan pembangunan."}, {"c": "TKT", "s": "Good Governance", "q": "Penggunaan sumber daya secara hemat untuk mencapai hasil tertentu dalam penyelenggaraan pemerintahan mencerminkan prinsip…", "o": ["efektivitas", "akuntabilitas", "transparansi", "kesetaraan", "efisiensi"], "a": 4, "e": "Efisiensi adalah kehematan sumber daya; efektivitas adalah tercapainya tujuan/hasil yang ditetapkan."}, {"c": "TKT", "s": "Good Governance", "q": "Seluruh warga, termasuk kelompok rentan, memperoleh kesempatan yang sama untuk mengakses layanan pemerintah. Prinsip good governance yang tercermin adalah…", "o": ["partisipasi", "konsensus", "daya tanggap", "supremasi hukum", "kesetaraan"], "a": 4, "e": "Kesetaraan (equity): semua warga memperoleh kesempatan yang sama mengakses layanan."}, {"c": "TKT", "s": "Kebijakan Publik", "q": "Pemerintah merumuskan beberapa alternatif pemecahan masalah kemacetan, menimbang kelebihan dan kekurangannya, lalu memilih alternatif yang paling layak. Tahap siklus kebijakan publik ini adalah…", "o": ["penyusunan agenda", "adopsi kebijakan", "implementasi kebijakan", "formulasi kebijakan", "evaluasi kebijakan"], "a": 3, "e": "Formulasi kebijakan: perumusan dan pemilihan alternatif pemecahan masalah."}, {"c": "TKT", "s": "Kebijakan Publik", "q": "Sebuah kebijakan gagal dilaksanakan di lapangan karena aparatur pelaksana tidak memahami isi dan tujuan kebijakan tersebut. Hal ini menunjukkan pentingnya… dalam implementasi kebijakan.", "o": ["anggaran yang besar", "sanksi yang berat", "pergantian pimpinan", "penambahan jumlah pegawai", "sosialisasi dan komunikasi kebijakan"], "a": 4, "e": "Implementasi menuntut pelaksana memahami isi dan tujuan kebijakan — sosialisasi dan komunikasi adalah kuncinya."}, {"c": "TKT", "s": "Kebijakan Publik", "q": "Evaluasi yang dilakukan selama kebijakan masih berjalan, dengan tujuan memperbaiki pelaksanaannya, disebut evaluasi…", "o": ["sumatif", "akhir", "dampak", "proses legislasi", "formatif"], "a": 4, "e": "Evaluasi formatif dilakukan selama kebijakan berjalan untuk perbaikan; evaluasi sumatif menilai hasil akhir."}, {"c": "TKT", "s": "Kebijakan Publik", "q": "Kebijakan publik dalam bentuk undang-undang ditetapkan oleh…", "o": ["Presiden sendiri", "Mahkamah Agung", "menteri terkait", "pemerintah daerah", "DPR dengan persetujuan bersama Presiden"], "a": 4, "e": "Undang-undang dibentuk DPR dengan persetujuan bersama Presiden."}, {"c": "TKT", "s": "Kebijakan Publik", "q": "Masalah banjir yang berulang dan meresahkan masyarakat mulai dibahas pemerintah untuk dicarikan pemecahannya. Tahap siklus kebijakan publik ini adalah…", "o": ["penyusunan agenda", "formulasi kebijakan", "adopsi kebijakan", "implementasi kebijakan", "evaluasi kebijakan"], "a": 0, "e": "Penyusunan agenda: masalah publik diidentifikasi dan mulai dibahas untuk ditangani pemerintah."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Berikut ini yang BUKAN kata sifat dalam visi Kejaksaan pada Renstra 2025–2029 adalah…", "o": ["berkeadilan", "humanis", "akuntabel", "transparan", "profesional"], "a": 4, "e": "Visi: berkeadilan, humanis, akuntabel, transparan, dan modern. “Profesional” ada di misi kelima, bukan di visi."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Keadilan restoratif berbasis hak asasi manusia tercantum dalam misi Renstra Kejaksaan 2025–2029 yang ke-…", "o": ["satu", "dua", "tiga", "empat", "lima"], "a": 0, "e": "Misi pertama: penegakan supremasi hukum yang berkeadilan dan berkepastian hukum serta keadilan restoratif berbasis HAM."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Berikut ini yang merupakan tujuan (bukan misi) Renstra Kejaksaan 2025–2029 adalah…", "o": ["meningkatnya peran Kejaksaan dalam pemulihan aset dan pengembalian kerugian keuangan negara", "penegakan supremasi hukum yang berkeadilan dan berkepastian hukum", "peningkatan kesadaran dan ketaatan hukum masyarakat", "tata kelola Kejaksaan yang baik", "aparatur yang menjadi panutan, profesional, dan berintegritas"], "a": 0, "e": "Pemulihan aset adalah salah satu dari enam tujuan; pilihan lain adalah rumusan misi."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Peraturan Kejaksaan No. 4 Tahun 2023 mengatur tentang…", "o": ["Renstra Kejaksaan 2025–2029", "organisasi dan tata kerja Kejaksaan", "kode etik jaksa", "Renstra Kejaksaan 2020–2024 yang sudah tidak berlaku", "tata cara penuntutan"], "a": 3, "e": "Peraturan Kejaksaan 4/2023 adalah Renstra lama 2020–2024; yang berlaku kini Peraturan Kejaksaan 4/2025 untuk Renstra 2025–2029."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Jumlah penyuluhan hukum yang dilaksanakan tercapai 100% dari target, tetapi kesadaran hukum masyarakat tidak meningkat. Kesimpulan yang tepat adalah…", "o": ["program berhasil sepenuhnya", "penyuluhan hukum tidak perlu dilakukan lagi", "target penyuluhan harus diturunkan", "anggaran penyuluhan harus ditambah", "capaian keluaran (output) tidak selalu menjamin capaian hasil (outcome)"], "a": 4, "e": "Output tercapai belum tentu outcome tercapai — evaluasi harus menilai hasil, bukan hanya kegiatan yang terlaksana."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Anggaran satuan kerja terbatas, sedangkan usulan program sangat banyak. Pemilihan program yang tepat adalah memprioritaskan program yang…", "o": ["paling mudah dilaksanakan", "paling besar anggarannya", "mendukung pencapaian sasaran strategis dalam Renstra", "paling disukai pegawai", "sudah pernah dilaksanakan tahun sebelumnya"], "a": 2, "e": "Prioritas diberikan pada program yang mendukung sasaran strategis Renstra."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Misi Renstra Kejaksaan 2025–2029 yang berkaitan dengan tata kelola Kejaksaan yang baik adalah misi ke-…", "o": ["satu", "dua", "tiga", "empat", "lima"], "a": 3, "e": "Misi keempat: tata kelola Kejaksaan yang baik."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Visi Renstra Kejaksaan 2025–2029 menyebut “Indonesia Emas 2045”. Tahun 2045 menandai…", "o": ["50 tahun kemerdekaan Indonesia", "75 tahun kemerdekaan Indonesia", "100 tahun kemerdekaan Indonesia", "100 tahun berdirinya Kejaksaan", "50 tahun reformasi"], "a": 2, "e": "2045 adalah 100 tahun kemerdekaan Indonesia (1945–2045)."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Salah satu tujuan Renstra Kejaksaan 2025–2029 yang berkaitan dengan aparatur adalah meningkatnya…", "o": ["jumlah aparatur Kejaksaan", "penghasilan aparatur", "jumlah gedung kantor", "anggaran belanja pegawai", "standar profesionalisme aparatur"], "a": 4, "e": "Salah satu dari enam tujuan Renstra adalah meningkatnya standar profesionalisme aparatur."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Renstra Kejaksaan dijabarkan setiap tahun ke dalam…", "o": ["Rencana Kerja (Renja)", "Anggaran Pendapatan dan Belanja Negara", "Laporan Kinerja Instansi Pemerintah", "Peraturan Jaksa Agung", "Surat Edaran Jaksa Agung"], "a": 0, "e": "Renstra lima tahunan dijabarkan ke dalam Rencana Kerja (Renja) tahunan."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Pencapaian sasaran strategis dalam Renstra diukur melalui…", "o": ["indikator kinerja utama", "jumlah kegiatan yang dilaksanakan", "besarnya anggaran yang terserap", "jumlah pegawai yang terlibat", "lamanya program berjalan"], "a": 0, "e": "Sasaran strategis diukur dengan indikator kinerja utama, bukan sekadar kegiatan atau serapan anggaran."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Sebuah Kejaksaan Negeri mengadakan penyuluhan hukum ke desa-desa agar masyarakat memahami hak dan kewajibannya. Kegiatan ini terutama mendukung misi Renstra ke-…", "o": ["satu", "dua", "tiga", "empat", "lima"], "a": 1, "e": "Misi kedua: peningkatan kesadaran dan ketaatan hukum masyarakat."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Kejaksaan menyediakan layanan informasi penanganan perkara yang dapat diakses masyarakat melalui aplikasi daring. Hal ini terutama mendukung misi Renstra ke-…", "o": ["satu", "dua", "tiga", "empat", "lima"], "a": 2, "e": "Misi ketiga: penanganan perkara dan pelayanan publik prima berbasis teknologi informasi."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Tujuan pertama Renstra Kejaksaan 2025–2029 adalah meningkatnya keberhasilan penegakan hukum yang…", "o": ["tegas dan cepat", "transparan dan modern", "akuntabel dan profesional", "efektif dan efisien", "berkeadilan dan humanis"], "a": 4, "e": "Tujuan pertama: meningkatnya keberhasilan penegakan hukum yang berkeadilan dan humanis."}, {"c": "TSI", "s": "Renstra Kejaksaan", "q": "Renstra Kejaksaan 2025–2029 terdiri atas…", "o": ["satu visi, lima misi, dan enam tujuan", "satu visi, enam misi, dan lima tujuan", "dua visi, lima misi, dan enam tujuan", "satu visi, lima misi, dan lima tujuan", "satu visi, enam misi, dan enam tujuan"], "a": 0, "e": "Renstra Kejaksaan 2025–2029: 1 visi, 5 misi, 6 tujuan."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Berikut ini yang BUKAN biro di bawah Jaksa Agung Muda Bidang Pembinaan adalah…", "o": ["Biro Perencanaan", "Biro Umum", "Biro Kepegawaian", "Biro Keuangan", "Biro Pemulihan Aset"], "a": 4, "e": "Pemulihan aset ditangani Badan Pemulihan Aset, bukan biro di bawah JAM Pembinaan."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Asisten di Kejaksaan Tinggi yang bertugas melaksanakan pengawasan internal adalah…", "o": ["Asbin", "Asintel", "Aspidum", "Asdatun", "Aswas"], "a": 4, "e": "Aswas = Asisten Pengawasan, melaksanakan pengawasan internal di Kejaksaan Tinggi."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Kepala Seksi yang menangani perkara perdata dan tata usaha negara di Kejaksaan Negeri adalah…", "o": ["Kasi Pidum", "Kasi Pidsus", "Kasi Datun", "Kasi Intel", "Kasubbag Pembinaan"], "a": 2, "e": "Kasi Datun menangani bidang perdata dan tata usaha negara."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Jaksa Agung Muda Bidang Datun adalah singkatan dari Jaksa Agung Muda Bidang…", "o": ["Data dan Teknologi", "Penuntutan dan Tata Usaha", "Dokumen dan Arsip Negara", "Perdata dan Tata Usaha Negara", "Pengawasan dan Tata Usaha"], "a": 3, "e": "Datun = Perdata dan Tata Usaha Negara."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Jaksa Agung Muda yang menangani tindak pidana militer adalah…", "o": ["JAM Pidum", "JAM Pidsus", "JAM Pidmil", "JAM Intel", "JAM Pengawasan"], "a": 2, "e": "JAM Pidmil = Jaksa Agung Muda Bidang Tindak Pidana Militer."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Wakil Jaksa Agung bertugas…", "o": ["memimpin Kejaksaan Tinggi", "mengawasi seluruh jaksa", "menangani perkara tindak pidana khusus", "membantu Jaksa Agung dan mewakili Jaksa Agung apabila berhalangan", "mengelola kepegawaian Kejaksaan"], "a": 3, "e": "Wakil Jaksa Agung membantu Jaksa Agung dan mewakilinya apabila berhalangan."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Kepala Kejaksaan Tinggi bertanggung jawab kepada…", "o": ["Gubernur", "Menteri Hukum", "Jaksa Agung", "Kepala Kejaksaan Negeri", "DPR"], "a": 2, "e": "Kepala Kejaksaan Tinggi bertanggung jawab kepada Jaksa Agung."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Kepala Kejaksaan Negeri bertanggung jawab kepada…", "o": ["Bupati/Wali Kota", "Kepala Kejaksaan Tinggi", "Jaksa Agung", "Gubernur", "Ketua Pengadilan Negeri"], "a": 1, "e": "Kepala Kejaksaan Negeri bertanggung jawab kepada Kepala Kejaksaan Tinggi."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Perpres 45/2026 merupakan perubahan ke-… atas Perpres 38/2010 tentang Organisasi dan Tata Kerja Kejaksaan RI.", "o": ["satu", "dua", "tiga", "empat", "lima"], "a": 3, "e": "Perpres 45/2026 adalah Perubahan Keempat atas Perpres 38/2010."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Satuan kerja di Kejaksaan Agung yang menangani intelijen penegakan hukum dipimpin oleh…", "o": ["Jaksa Agung Muda Bidang Pembinaan", "Jaksa Agung Muda Bidang Pengawasan", "Kepala Biro Umum", "Staf Ahli", "Jaksa Agung Muda Bidang Intelijen"], "a": 4, "e": "Intelijen penegakan hukum ditangani Jaksa Agung Muda Bidang Intelijen."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Penanganan perkara tindak pidana korupsi di Kejaksaan Negeri menjadi tugas…", "o": ["Seksi Pidum", "Seksi Datun", "Seksi Intel", "Subbagian Pembinaan", "Seksi Pidsus"], "a": 4, "e": "Perkara korupsi adalah tindak pidana khusus, ditangani Seksi Pidsus."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Penuntutan perkara pencurian di Kejaksaan Negeri menjadi tugas…", "o": ["Seksi Pidum", "Seksi Pidsus", "Seksi Datun", "Seksi Intel", "Subbagian Pembinaan"], "a": 0, "e": "Pencurian adalah tindak pidana umum, ditangani Seksi Pidum."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "“Satya” dalam doktrin Tri Krama Adhyaksa mengandung makna…", "o": ["kebijaksanaan", "kesempurnaan", "kesetiaan dan kebenaran", "keberanian", "kedisiplinan"], "a": 2, "e": "Tri Krama Adhyaksa: Satya (kesetiaan dan kebenaran), Adhi (kesempurnaan), Wicaksana (kebijaksanaan)."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Kejaksaan Tinggi berkedudukan di ibu kota provinsi dan wilayah hukumnya meliputi…", "o": ["kabupaten/kota", "provinsi", "seluruh Indonesia", "kecamatan", "beberapa provinsi"], "a": 1, "e": "Kejaksaan Tinggi berkedudukan di ibu kota provinsi dengan wilayah hukum provinsi; Kejaksaan Negeri di kabupaten/kota."}, {"c": "TSI", "s": "SOTK Kejaksaan", "q": "Koordinasi antarseksi di Kejaksaan Negeri tidak mencapai kesepakatan mengenai pembagian tugas. Penyelesaian akhir dilakukan oleh…", "o": ["seksi yang paling senior", "Kepala Kejaksaan Negeri", "Kepala Kejaksaan Tinggi", "Jaksa Agung Muda Bidang Pembinaan", "musyawarah seluruh pegawai"], "a": 1, "e": "Kepala Kejaksaan Negeri adalah pimpinan satuan kerja yang menyelesaikan pembagian tugas antarseksi."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "Read the passage: “To improve public trust, the prosecutor's office has digitized most of its services. Citizens no longer need to queue at the office to check the progress of their cases; they can simply log in to the official portal. However, the office still provides face-to-face assistance for elderly citizens who are not familiar with technology. As a result, complaints about slow service have decreased significantly over the past year.” The main idea of the passage is…", "o": ["elderly citizens dislike technology", "digitizing services has improved public service and reduced complaints", "citizens must queue at the office", "the official portal is difficult to use", "complaints about slow service have increased"], "a": 1, "e": "Gagasan utama: digitalisasi layanan memperbaiki pelayanan dan menurunkan keluhan."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "Read the passage: “To improve public trust, the prosecutor's office has digitized most of its services. Citizens no longer need to queue at the office to check the progress of their cases; they can simply log in to the official portal. However, the office still provides face-to-face assistance for elderly citizens who are not familiar with technology. As a result, complaints about slow service have decreased significantly over the past year.” It can be inferred from the passage that elderly citizens…", "o": ["prefer online services", "may have difficulty using online services", "never visit the office", "caused the complaints about slow service", "work at the prosecutor's office"], "a": 1, "e": "Bantuan tatap muka disediakan karena lansia belum terbiasa teknologi — dapat disimpulkan mereka mungkin kesulitan memakai layanan daring."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "Read the passage: “To improve public trust, the prosecutor's office has digitized most of its services. Citizens no longer need to queue at the office to check the progress of their cases; they can simply log in to the official portal. However, the office still provides face-to-face assistance for elderly citizens who are not familiar with technology. As a result, complaints about slow service have decreased significantly over the past year.” The word “significantly” is closest in meaning to…", "o": ["slightly", "considerably", "rarely", "slowly", "publicly"], "a": 1, "e": "Significantly = secara berarti/cukup besar (considerably)."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“The office ___ a new complaint system since January.” The correct words to complete the sentence are…", "o": ["implement", "implements", "has implemented", "implementing", "is implement"], "a": 2, "e": "“Since January” menandai present perfect: “has implemented”."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“According to the regulation, all staff ___ wear their identity cards inside the office.” The correct word to complete the sentence is…", "o": ["must", "may", "might", "would rather", "used to"], "a": 0, "e": "Kewajiban menurut peraturan memakai “must”."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“The head of the office said, 'The report is complete.'” The reported speech form is…", "o": ["The head of the office said that the report is complete yesterday.", "The head of the office said that the report was complete.", "The head of the office said that the report will complete.", "The head of the office said that the report completes.", "The head of the office said that the report has complete."], "a": 1, "e": "Reported speech: “is” berubah menjadi “was” — said that the report was complete."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“The prosecutor decided to appeal the court's decision.” The word “appeal” means…", "o": ["accept the decision", "ask a higher court to review the decision", "announce the decision", "cancel the trial", "pay a fine"], "a": 1, "e": "Appeal = mengajukan upaya hukum banding, meminta pengadilan yang lebih tinggi meninjau putusan."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“The evidence is sufficient to bring the case to court.” The word “sufficient” is closest in meaning to…", "o": ["weak", "enough", "false", "secret", "new"], "a": 1, "e": "Sufficient = cukup (enough)."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“If I ___ the head of the office, I would improve the public service.” The correct word to complete the sentence is…", "o": ["am", "was", "were", "be", "been"], "a": 2, "e": "Conditional type 2 (pengandaian): “If I were … I would …”."}, {"c": "TKP", "s": "Bahasa Inggris", "q": "“The meeting was postponed due to the absence of several officials” means…", "o": ["Rapat dibatalkan karena beberapa pejabat hadir.", "Rapat ditunda karena ketidakhadiran beberapa pejabat.", "Rapat dipercepat karena beberapa pejabat tidak hadir.", "Rapat diadakan tanpa kehadiran pejabat.", "Rapat ditunda sampai semua pejabat hadir."], "a": 1, "e": "“Was postponed” = ditunda; “due to the absence of” = karena ketidakhadiran."}, {"c": "TKP", "s": "Literasi Digital", "q": "Di grup percakapan kerja beredar pesan berantai tentang bantuan pemerintah yang sumber dan tanggalnya tidak jelas. Tindakan yang tepat adalah…", "o": ["langsung meneruskan pesan ke grup lain", "memeriksa sumber, tanggal, dan konteks pesan serta mengonfirmasi ke sumber resmi sebelum menyebarkannya", "menghapus pesan tanpa membacanya", "mempercayai pesan karena dikirim rekan kerja", "mengklik tautan dalam pesan untuk memastikan"], "a": 1, "e": "Verifikasi hoaks: periksa sumber, tanggal, dan konteks, konfirmasi resmi sebelum menyebarkan."}, {"c": "TKP", "s": "Literasi Digital", "q": "Menurut UU 27/2022 tentang Pelindungan Data Pribadi, apabila data pribadi seseorang disalahgunakan, pemilik data berhak atas…", "o": ["perlindungan dan ganti rugi", "penghapusan seluruh layanan digital", "penggantian perangkat elektronik", "pembebasan pajak", "pengangkatan sebagai pegawai"], "a": 0, "e": "UU 27/2022: data pribadi hanya diproses dengan dasar hukum yang sah; pemilik data berhak atas perlindungan dan ganti rugi bila datanya disalahgunakan."}, {"c": "TKP", "s": "Literasi Digital", "q": "Menyebarkan informasi elektronik bohong yang menimbulkan kerusuhan di masyarakat merupakan perbuatan yang dilarang oleh…", "o": ["UU 25/2009 tentang Pelayanan Publik", "UU ITE (UU 11/2008 jo. UU 19/2016 jo. UU 1/2024)", "PP 94/2021 tentang Disiplin PNS", "Perpres 95/2018 tentang SPBE", "UU 43/2009 tentang Kearsipan"], "a": 1, "e": "UU ITE melarang penyebaran berita bohong yang menimbulkan kerusuhan, selain penghinaan, pemerasan, dan pengancaman elektronik."}, {"c": "TKP", "s": "Literasi Digital", "q": "Tujuan Sistem Pemerintahan Berbasis Elektronik (SPBE) adalah mewujudkan tata kelola pemerintahan yang…", "o": ["bersih, efektif, transparan, dan akuntabel serta pelayanan publik yang berkualitas dan terpercaya", "sepenuhnya tanpa pegawai", "terpusat pada satu instansi", "bebas dari pengawasan masyarakat", "hanya melayani masyarakat perkotaan"], "a": 0, "e": "Perpres 95/2018: SPBE mewujudkan tata kelola pemerintahan yang bersih, efektif, transparan, dan akuntabel serta pelayanan publik yang berkualitas dan terpercaya."}, {"c": "TKP", "s": "Literasi Digital", "q": "Seorang pegawai hendak membuka layanan perbankan melalui Wi-Fi publik di kafe. Tindakan yang paling aman adalah…", "o": ["tetap membuka karena Wi-Fi publik pasti aman", "menggunakan jaringan pribadi atau VPN dan menghindari transaksi sensitif di Wi-Fi publik", "meminta kata sandi Wi-Fi kepada pelayan", "membuka layanan perbankan dengan mode penyamaran saja", "mematikan autentikasi dua faktor agar lebih cepat"], "a": 1, "e": "Wi-Fi publik rawan penyadapan; gunakan jaringan pribadi/VPN untuk transaksi sensitif."}];
+var DURATION_MS = 90 * 60 * 1000;
+var LETTERS = ['A','B','C','D','E'];
+var COMP_NAMES = {
+  TWK: 'TWK · Wawasan Kebangsaan',
+  TKT: 'TKT · Kompetensi Teknis',
+  TSI: 'TSI · Substansi Kejaksaan',
+  TKP: 'TKP · Kompetensi Penunjang'
+};
+var PROGRESS_KEY = 'upkp-sim2-progress-v1';
+var LAST_KEY = 'upkp-sim2-last-v1';
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var flags = new Array(QUESTIONS.length).fill(false);
+var current = 0;
+var endTime = 0;
+var startedAt = 0;
+var timerId = null;
+var examActive = false;
+var lastResult = null;
+var reviewFilter = 'wrong';
+
+function $(id){ return document.getElementById(id); }
+function fmtTime(ms){
+  if (ms < 0) ms = 0;
+  var s = Math.ceil(ms / 1000);
+  var m = Math.floor(s / 60), r = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+function fmtDuration(sec){
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ' menit ' + s + ' detik';
+}
+function esc(t){
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function answeredTotal(){
+  var n = 0;
+  for (var i = 0; i < answers.length; i++) if (answers[i] !== null) n++;
+  return n;
+}
+function saveProgress(){
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+      answers: answers, flags: flags, current: current,
+      endTime: endTime, startedAt: startedAt
+    }));
+  } catch (e) {}
+}
+function clearProgress(){
+  try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
+}
+function loadProgress(){
+  try {
+    var raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    var p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.answers) || p.answers.length !== QUESTIONS.length) return null;
+    return p;
+  } catch (e) { return null; }
+}
+function loadLast(){
+  try {
+    var raw = localStorage.getItem(LAST_KEY);
+    if (!raw) return null;
+    var r = JSON.parse(raw);
+    if (!r || !Array.isArray(r.answers) || r.answers.length !== QUESTIONS.length) return null;
+    return r;
+  } catch (e) { return null; }
+}
+
+function show(screenId){
+  ['startScreen','examScreen','resultScreen'].forEach(function(id){
+    $(id).classList.toggle('hidden', id !== screenId);
+  });
+  window.scrollTo(0, 0);
+}
+
+function startExam(resume){
+  if (resume) {
+    var p = loadProgress();
+    if (!p) { startExam(false); return; }
+    answers = p.answers; flags = p.flags; current = p.current || 0;
+    endTime = p.endTime; startedAt = p.startedAt || (endTime - DURATION_MS);
+  } else {
+    answers = new Array(QUESTIONS.length).fill(null);
+    flags = new Array(QUESTIONS.length).fill(false);
+    current = 0;
+    startedAt = Date.now();
+    endTime = startedAt + DURATION_MS;
+    saveProgress();
+  }
+  examActive = true;
+  show('examScreen');
+  buildGrid();
+  renderQuestion();
+  tick();
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(tick, 250);
+}
+
+function tick(){
+  var remain = endTime - Date.now();
+  var t = $('timer');
+  t.textContent = fmtTime(remain);
+  t.classList.toggle('warn', remain <= 10 * 60 * 1000);
+  if (remain <= 0 && examActive) {
+    submitExam(true);
+  }
+}
+
+function buildGrid(){
+  var g = $('navGrid');
+  g.innerHTML = '';
+  QUESTIONS.forEach(function(q, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String(i + 1);
+    b.setAttribute('aria-label', 'Soal ' + (i + 1));
+    b.addEventListener('click', function(){ goTo(i); });
+    g.appendChild(b);
+  });
+  refreshGrid();
+}
+function refreshGrid(){
+  var g = $('navGrid');
+  for (var i = 0; i < g.children.length; i++) {
+    var b = g.children[i];
+    b.classList.toggle('answered', answers[i] !== null);
+    b.classList.toggle('flagged', !!flags[i]);
+    b.classList.toggle('current', i === current);
+  }
+  $('answeredCount').textContent = 'Terjawab ' + answeredTotal() + '/' + QUESTIONS.length;
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  $('qTag').textContent = 'Soal ' + (current + 1) + ' dari ' + QUESTIONS.length +
+    ' · ' + COMP_NAMES[q.c] + ' · ' + q.s;
+  $('qStem').textContent = q.q;
+  var box = $('qOpts');
+  box.innerHTML = '';
+  q.o.forEach(function(opt, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (answers[current] === i ? ' sel' : '');
+    b.setAttribute('aria-pressed', answers[current] === i ? 'true' : 'false');
+    b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span>' + esc(opt) + '</span>';
+    b.addEventListener('click', function(){ selectOption(i); });
+    box.appendChild(b);
+  });
+  $('flagBtn').setAttribute('aria-pressed', flags[current] ? 'true' : 'false');
+  $('prevBtn').disabled = current === 0;
+  $('nextBtn').disabled = current === QUESTIONS.length - 1;
+  refreshGrid();
+}
+function selectOption(i){
+  answers[current] = i;
+  saveProgress();
+  renderQuestion();
+}
+function goTo(i){
+  current = Math.max(0, Math.min(QUESTIONS.length - 1, i));
+  saveProgress();
+  renderQuestion();
+}
+
+function computeResult(ans, timeUsedSec){
+  var correct = 0;
+  var comp = {}, sub = {};
+  QUESTIONS.forEach(function(q, i){
+    if (!comp[q.c]) comp[q.c] = {correct: 0, total: 0};
+    var sk = q.c + ' · ' + q.s;
+    if (!sub[sk]) sub[sk] = {correct: 0, total: 0};
+    comp[q.c].total++; sub[sk].total++;
+    if (ans[i] === q.a) { correct++; comp[q.c].correct++; sub[sk].correct++; }
+  });
+  return {
+    date: new Date().toISOString(),
+    answers: ans.slice(),
+    correct: correct,
+    total: correct * 5,
+    normalized: correct,
+    comp: comp, sub: sub,
+    timeUsedSec: timeUsedSec
+  };
+}
+
+function submitExam(auto){
+  if (!examActive) return;
+  examActive = false;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  var timeUsedSec = Math.min(90 * 60, Math.max(0, Math.round((Date.now() - startedAt) / 1000)));
+  lastResult = computeResult(answers, timeUsedSec);
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(lastResult)); } catch (e) {}
+  clearProgress();
+  $('confirmModal').classList.add('hidden');
+  showResults(lastResult);
+}
+
+function showResults(r){
+  lastResult = r;
+  show('resultScreen');
+  $('scoreBig').textContent = r.total + ' / 500';
+  $('scoreSub').textContent = 'Benar ' + r.correct + ' dari ' + QUESTIONS.length +
+    ' soal · nilai ternormalisasi ' + r.normalized + ' dari 100 · waktu terpakai ' +
+    fmtDuration(r.timeUsedSec) + '.';
+  var note = $('passNote');
+  if (r.normalized >= 60) {
+    note.className = 'pass-note ok';
+    note.innerHTML = '<strong>Di atas 60.</strong> Syarat lulus resmi adalah rata-rata tes akademik dan wawancara minimal 60,00 (SE JAM Pembinaan hlm. 6–7) — nilai akademik setinggi ini memberi ruang aman untuk wawancara.';
+  } else {
+    note.className = 'pass-note no';
+    note.innerHTML = '<strong>Di bawah 60.</strong> Syarat lulus resmi adalah rata-rata tes akademik dan wawancara minimal 60,00 (SE JAM Pembinaan hlm. 6–7). Fokuskan belajar berikutnya pada subtopik terlemah di bawah, lalu ulangi simulasi.';
+  }
+  var bars = '';
+  ['TWK','TKT','TSI','TKP'].forEach(function(c){
+    var d = r.comp[c];
+    var pct = Math.round(d.correct / d.total * 100);
+    bars += '<div class="bar-row"><span><strong>' + COMP_NAMES[c] + '</strong></span>' +
+      '<span class="bar"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="val">' + (d.correct * 5) + '/' + (d.total * 5) + ' · ' + pct + '%</span></div>';
+  });
+  $('compBars').innerHTML = bars;
+  var subs = Object.keys(r.sub).map(function(k){
+    return {name: k, correct: r.sub[k].correct, total: r.sub[k].total,
+            pct: Math.round(r.sub[k].correct / r.sub[k].total * 100)};
+  }).sort(function(a, b){ return a.pct - b.pct || a.name.localeCompare(b.name); });
+  $('subRows').innerHTML = subs.map(function(s){
+    return '<tr><td>' + esc(s.name) + '</td><td>' + s.correct + '/' + s.total +
+      '</td><td>' + s.pct + '%</td></tr>';
+  }).join('');
+  var wrongCount = QUESTIONS.length - r.correct;
+  reviewFilter = wrongCount > 0 ? 'wrong' : 'all';
+  renderReview();
+}
+
+function renderReview(){
+  $('filterWrong').setAttribute('aria-pressed', reviewFilter === 'wrong' ? 'true' : 'false');
+  $('filterAll').setAttribute('aria-pressed', reviewFilter === 'all' ? 'true' : 'false');
+  var r = lastResult;
+  if (!r) return;
+  var html = '';
+  QUESTIONS.forEach(function(q, i){
+    var mine = r.answers[i];
+    var isCorrect = mine === q.a;
+    if (reviewFilter === 'wrong' && isCorrect) return;
+    var badge = isCorrect
+      ? '<span class="badge ok">Benar</span>'
+      : (mine === null ? '<span class="badge empty">Kosong</span>'
+                       : '<span class="badge bad">Salah</span>');
+    html += '<div class="review-item">';
+    html += '<span class="qtag">Soal ' + (i + 1) + ' · ' + COMP_NAMES[q.c] + ' · ' + esc(q.s) + '</span>' + badge;
+    html += '<p class="qstem">' + esc(q.q) + '</p>';
+    q.o.forEach(function(opt, j){
+      var cls = 'review-opt';
+      var mark = '';
+      if (j === q.a) { cls += ' correct'; mark = ' ✓ jawaban benar'; }
+      else if (j === mine) { cls += ' wrong'; mark = ' ✗ jawabanmu'; }
+      html += '<div class="' + cls + '"><strong>' + LETTERS[j] + '.</strong> ' +
+        esc(opt) + mark + '</div>';
+    });
+    if (mine === null) {
+      html += '<p style="color:var(--muted);margin:8px 0 0">Kamu tidak menjawab soal ini — ingat, tidak ada penalti, selalu isi.</p>';
+    }
+    html += '<div class="explain">' + esc(q.e) + '</div>';
+    html += '</div>';
+  });
+  $('reviewList').innerHTML = html ||
+    '<p class="sub">Tidak ada soal salah. Kerja bagus!</p>';
+}
+
+function refreshStart(){
+  var p = loadProgress();
+  if (p && p.endTime > Date.now() + 5000) {
+    var n = 0;
+    p.answers.forEach(function(a){ if (a !== null) n++; });
+    $('resumeInfo').textContent = ' Terjawab ' + n + '/' + QUESTIONS.length +
+      ', sisa waktu ' + fmtTime(p.endTime - Date.now()) + '.';
+    $('resumeBox').classList.remove('hidden');
+  } else {
+    if (p) clearProgress();
+    $('resumeBox').classList.add('hidden');
+  }
+  var last = loadLast();
+  if (last) {
+    var d = new Date(last.date);
+    $('lastInfo').textContent = last.total + '/500 (benar ' + last.correct + '/' +
+      QUESTIONS.length + ', nilai ' + last.normalized + ') — ' +
+      d.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
+    $('lastBox').classList.remove('hidden');
+  } else {
+    $('lastBox').classList.add('hidden');
+  }
+}
+
+$('startBtn').addEventListener('click', function(){ startExam(false); });
+$('resumeBtn').addEventListener('click', function(){ startExam(true); });
+$('discardBtn').addEventListener('click', function(){
+  clearProgress(); refreshStart(); startExam(false);
+});
+$('lastReviewBtn').addEventListener('click', function(){
+  var last = loadLast();
+  if (last) showResults(last);
+});
+$('prevBtn').addEventListener('click', function(){ goTo(current - 1); });
+$('nextBtn').addEventListener('click', function(){ goTo(current + 1); });
+$('flagBtn').addEventListener('click', function(){
+  flags[current] = !flags[current];
+  saveProgress();
+  renderQuestion();
+});
+$('submitBtn').addEventListener('click', function(){
+  var n = answeredTotal();
+  var empty = QUESTIONS.length - n;
+  var flagged = flags.filter(Boolean).length;
+  $('confirmInfo').textContent =
+    'Terjawab ' + n + ' dari ' + QUESTIONS.length + ' soal' +
+    (empty > 0 ? ', masih kosong ' + empty + ' soal (tidak ada penalti — lebih baik diisi)' : '') +
+    (flagged > 0 ? ', ragu-ragu ' + flagged + ' soal' : '') +
+    '. Sisa waktu ' + fmtTime(endTime - Date.now()) + '.';
+  $('confirmModal').classList.remove('hidden');
+});
+$('confirmCancel').addEventListener('click', function(){
+  $('confirmModal').classList.add('hidden');
+});
+$('confirmOk').addEventListener('click', function(){ submitExam(false); });
+$('retakeBtn').addEventListener('click', function(){
+  refreshStart();
+  show('startScreen');
+});
+$('filterWrong').addEventListener('click', function(){
+  reviewFilter = 'wrong'; renderReview();
+});
+$('filterAll').addEventListener('click', function(){
+  reviewFilter = 'all'; renderReview();
+});
+document.addEventListener('keydown', function(ev){
+  if (!examActive) return;
+  if (!$('confirmModal').classList.contains('hidden')) return;
+  var k = ev.key;
+  if (k >= '1' && k <= '5') selectOption(Number(k) - 1);
+  else if (/^[a-eA-E]$/.test(k)) selectOption(k.toUpperCase().charCodeAt(0) - 65);
+  else if (k === 'ArrowLeft') goTo(current - 1);
+  else if (k === 'ArrowRight') goTo(current + 1);
+});
+
+refreshStart();
+</script>
+<script>
+(function(){
+var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';
+var gate=document.getElementById('lape-gate');
+function unlock(){try{sessionStorage.setItem('lape-unlocked','1');}catch(e){}if(gate)gate.remove();}
+try{if(sessionStorage.getItem('lape-unlocked')==='1'){unlock();return;}}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){
+gate.style.background='#1d1416';
+var h=gate.querySelector('h1');if(h)h.style.color='#f3e4de';
+var ps=gate.querySelectorAll('p');for(var i=0;i<ps.length;i++){if(ps[i].id!=='lape-gate-err')ps[i].style.color='#c4a49c';}
+var inp=document.getElementById('lape-pin');if(inp){inp.style.background='#2b1d20';inp.style.color='#f3e4de';inp.style.borderColor='#4a3236';}
+var btn=gate.querySelector('button');if(btn){btn.style.background='#4fa3b8';btn.style.color='#17181c';}
+}
+var form=document.getElementById('lape-gate-form');
+var input=document.getElementById('lape-pin');
+var err=document.getElementById('lape-gate-err');
+if(input)input.focus();
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+var v=(input.value||'').trim();
+if(!v)return;
+function fail(){err.textContent='PIN salah, coba lagi.';input.value='';input.focus();}
+if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return('00'+b.toString(16)).slice(-2);}).join('');
+if(hex===HASH){unlock();}else{fail();}
+}).catch(fail);
+}else{fail();}
+});
+})();
+</script>
+</body>
+</html>
