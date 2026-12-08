@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drill Fokus TKT + Angka TSI — Ruang Belajar UPKP</title>
+<style>
+:root{--teal:#0f4c5c;--teal-dark:#0a3542;--gold:#c19a2e;--gold-soft:#f3e8c8;
+--bg:#f7f4ee;--surface:#fff;--ink:#1f2a2e;--muted:#5c6b70;--line:#e3ddd2;
+--ok:#1e7d4f;--ok-bg:#e6f4ec;--bad:#b23a48;--bad-bg:#fbecee;--radius:14px;
+--shadow:0 2px 10px rgba(15,76,92,.08);
+--serif:Georgia,'Times New Roman',serif;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--teal)}
+.topbar{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+.topbar .back{font-weight:700;text-decoration:none}
+.topbar h1{font-family:var(--serif);font-size:1.6rem;margin:0;color:var(--teal-dark)}
+.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 6px;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 18px}
+.card h2{font-family:var(--serif);margin:0 0 8px;color:var(--teal-dark)}
+.sub{color:var(--muted);margin:0 0 14px}
+.qtag{display:inline-block;background:var(--gold-soft);color:#6b5205;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.qstem{font-size:1.05rem;margin:0 0 14px;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:10px;margin:6px 0;border:1px solid var(--line);background:var(--surface);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.explain{background:#f7f4ee;border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--sans)}
+.btn.gold{background:var(--gold);color:#241a02}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 16px}
+.progress>div{height:100%;background:var(--teal);width:0;transition:width .3s}
+.score-big{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--teal-dark);line-height:1.1}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="lape-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fdf6f0;padding:24px;box-sizing:border-box">
+<form id="lape-gate-form" style="width:100%;max-width:320px;text-align:center;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<h1 style="font-family:'Lora',Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;margin:0 0 8px;color:#3d2b2b">Ruang Belajar</h1>
+<p style="color:#7a5f5c;font-size:.95rem;margin:0 0 20px">Masukkan PIN untuk masuk.</p>
+<input id="lape-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" style="width:100%;padding:12px 14px;font-size:1.2rem;text-align:center;letter-spacing:.35em;border:1px solid #eed9cf;border-radius:12px;box-sizing:border-box;background:#fffdfb;color:#3d2b2b" />
+<button type="submit" style="width:100%;margin-top:12px;padding:12px;font-size:1rem;font-weight:800;border:0;border-radius:12px;background:#0f4c5c;color:#fff;cursor:pointer">Masuk</button>
+<p id="lape-gate-err" style="color:#b23a48;font-size:.9rem;min-height:1.2em;margin:10px 0 0"></p>
+</form>
+</div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Ruang Belajar UPKP</a>
+    <h1>Drill Fokus <mark>TKT + Angka TSI</mark></h1>
+  </div>
+
+  <div class="card">
+    <h2>30 soal, umpan balik langsung</h2>
+    <p class="sub">Menargetkan pola kesalahan Set 1 (8 Desember 2026): segitiga good governance, siklus kebijakan publik, hierarki jabatan, angka kepegawaian, pelayanan publik, angka Renstra/SOTK, dan Tri Krama Adhyaksa. Tanpa timer — klik jawaban, baca penjelasannya, lanjut. Ulangi sampai bersih.</p>
+    <div class="progress"><div id="progBar"></div></div>
+    <p class="sub" id="progText">0 dari 30 terjawab · benar 0</p>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="card hidden" id="resultCard">
+    <h2>Hasil drill</h2>
+    <div class="score-big" id="scoreBig"></div>
+    <p class="sub" id="scoreNote"></p>
+    <div class="links">
+      <button class="btn gold" id="retryBtn" type="button">Ulangi drill</button>
+      <a class="btn ghost" href="simulasi-2.html">Simulasi Set 2 →</a>
+      <a class="btn ghost" href="index.html">Kembali ke modul</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var QUESTIONS = [{"g": "Good Governance", "q": "Dalam musrenbang, warga menyampaikan usulan dan ikut menentukan prioritas pembangunan di desanya. Prinsip good governance yang paling tercermin adalah…", "o": ["partisipasi", "akuntabilitas", "efektivitas", "visi strategis", "transparansi"], "a": 0, "e": "Warga terlibat menentukan prioritas = partisipasi. Transparansi hanya soal informasi yang terbuka; di sini warga ikut memutuskan, bukan sekadar melihat data."}, {"g": "Good Governance", "q": "Setelah programnya gagal mencapai target, kepala dinas tampil di hadapan publik menjelaskan penyebab kegagalan dan langkah perbaikannya. Sikap itu mencerminkan…", "o": ["daya tanggap", "akuntabilitas", "kesetaraan", "supremasi hukum", "transparansi"], "a": 1, "e": "Menjelaskan penyebab kegagalan dan bertanggung jawab atas hasil = akuntabilitas. Transparansi adalah keterbukaan informasinya; penjelasan pertanggungjawaban adalah akuntabilitas."}, {"g": "Good Governance", "q": "Seluruh dokumen APBD, realisasi anggaran, dan daftar penerima bantuan dapat diunduh siapa saja dari situs resmi pemerintah daerah. Prinsip yang diterapkan adalah…", "o": ["partisipasi", "akuntabilitas", "transparansi", "efisiensi", "konsensus"], "a": 2, "e": "Informasi yang dapat diakses dan diunduh publik = transparansi. Partisipasi berarti warga dilibatkan dalam pengambilan keputusan, bukan sekadar mengakses data."}, {"g": "Good Governance", "q": "Sebuah layanan yang semula selesai 14 hari kini selesai 3 hari dengan biaya operasional lebih rendah dan mutu yang sama. Perbaikan itu mencerminkan prinsip…", "o": ["transparansi", "kesetaraan", "daya tanggap", "efektivitas dan efisiensi", "partisipasi"], "a": 3, "e": "Hasil tercapai lebih cepat dan lebih hemat = efektivitas dan efisiensi. Daya tanggap adalah kecepatan menanggapi kebutuhan/keluhan masyarakat."}, {"g": "Good Governance", "q": "Setiap keluhan warga yang masuk melalui aplikasi layanan ditanggapi petugas dalam waktu 1x24 jam disertai solusi atau penjelasan tindak lanjutnya. Prinsip yang tercermin adalah…", "o": ["visi strategis", "partisipasi", "akuntabilitas", "transparansi", "daya tanggap"], "a": 4, "e": "Menanggapi keluhan dengan cepat dan memberi tindak lanjut = daya tanggap (responsiveness). Akuntabilitas adalah pertanggungjawaban atas hasil pengelolaan."}, {"g": "Good Governance", "q": "Pemerintah daerah menyediakan ramp, guiding block, dan loket khusus agar penyandang disabilitas dapat mengakses layanan yang sama dengan warga lain. Prinsip good governance yang paling tercermin adalah…", "o": ["kesetaraan", "transparansi", "efektivitas", "supremasi hukum", "partisipasi"], "a": 0, "e": "Akses yang sama bagi semua, termasuk kelompok rentan = kesetaraan (equity). Partisipasi adalah keterlibatan warga dalam keputusan."}, {"g": "Kebijakan Publik", "q": "Tumpukan sampah yang tidak terangkut berbulan-bulan akhirnya dibahas dalam rapat pemerintah daerah setelah warga berdemonstrasi. Tahap siklus kebijakan yang sedang terjadi adalah…", "o": ["adopsi kebijakan", "identifikasi masalah dan penyusunan agenda", "implementasi kebijakan", "evaluasi kebijakan", "formulasi kebijakan"], "a": 1, "e": "Isu yang masuk menjadi perhatian dan agenda pemerintah = identifikasi masalah/penyusunan agenda, tahap pertama siklus kebijakan."}, {"g": "Kebijakan Publik", "q": "Sebuah tim menyusun tiga alternatif solusi untuk mengatasi kemacetan, lengkap dengan kajian biaya dan manfaat masing-masing, untuk dipilih pimpinan daerah. Tahap yang sedang berjalan adalah…", "o": ["identifikasi masalah", "adopsi kebijakan", "formulasi kebijakan", "implementasi kebijakan", "evaluasi kebijakan"], "a": 2, "e": "Menyusun dan menimbang alternatif solusi = formulasi/perumusan kebijakan. Adopsi baru terjadi saat alternatif dipilih dan disahkan."}, {"g": "Kebijakan Publik", "q": "Rancangan peraturan daerah tentang ketertiban umum telah dibahas dan disahkan bersama oleh DPRD dan bupati. Tahap siklus kebijakan yang baru dilalui adalah…", "o": ["implementasi kebijakan", "evaluasi kebijakan", "formulasi kebijakan", "adopsi atau legitimasi", "penyusunan agenda"], "a": 3, "e": "Disahkan oleh lembaga berwenang = adopsi/legitimasi. Implementasi baru berjalan setelah pengesahan; evaluasi setelah dilaksanakan. Kata \"disahkan\" selalu berarti adopsi."}, {"g": "Kebijakan Publik", "q": "Setelah perda retribusi sampah berlaku, dinas lingkungan hidup mulai menarik retribusi dan mengangkut sampah sesuai jadwal yang ditetapkan. Tahap yang sedang berjalan adalah…", "o": ["evaluasi kebijakan", "identifikasi masalah", "adopsi kebijakan", "formulasi kebijakan", "implementasi kebijakan"], "a": 4, "e": "Menjalankan kebijakan yang sudah disahkan di lapangan = implementasi. Adopsi adalah pengesahannya; evaluasi adalah penilaian hasilnya."}, {"g": "Kebijakan Publik", "q": "Setelah berjalan satu tahun, pemerintah daerah menilai apakah program bantuan modal benar-benar menurunkan jumlah usaha mikro yang tutup. Tahap yang sedang dilakukan adalah…", "o": ["evaluasi kebijakan", "formulasi kebijakan", "implementasi kebijakan", "adopsi kebijakan", "penyusunan agenda"], "a": 0, "e": "Menilai hasil dan dampak kebijakan yang sudah berjalan = evaluasi, tahap akhir siklus kebijakan."}, {"g": "Hierarki Jabatan", "q": "Seorang Asisten di Kejaksaan Tinggi (eselon III) menurut pengelompokan jabatan PP 11/2017 termasuk…", "o": ["Jabatan Pimpinan Tinggi pratama", "Jabatan Administrasi (pejabat administrator)", "Jabatan Fungsional", "Jabatan Pimpinan Tinggi madya", "Jabatan Pelaksana"], "a": 1, "e": "Eselon III = pejabat administrator, bagian dari Jabatan Administrasi. JPT pratama adalah eselon II, JPT madya eselon I."}, {"g": "Hierarki Jabatan", "q": "Kepala Kejaksaan Tinggi (eselon II) menurut PP 11/2017 termasuk…", "o": ["Jabatan Administrasi (pejabat administrator)", "Jabatan Fungsional", "Jabatan Pimpinan Tinggi pratama", "Jabatan Administrasi (pejabat pengawas)", "Jabatan Pelaksana"], "a": 2, "e": "Eselon II = Jabatan Pimpinan Tinggi pratama. Administrator adalah eselon III, pengawas eselon IV."}, {"g": "Hierarki Jabatan", "q": "Seorang jaksa yang menduduki jabatan fungsional Jaksa menurut UU 20/2023 termasuk kelompok jabatan…", "o": ["pimpinan tinggi", "pengawas", "manajerial", "nonmanajerial", "administrator"], "a": 3, "e": "UU 20/2023 mengelompokkan jabatan menjadi manajerial (JPT, administrator, pengawas) dan nonmanajerial (fungsional dan pelaksana). Jaksa fungsional = nonmanajerial."}, {"g": "Hierarki Jabatan", "q": "Menurut UU 20/2023, yang termasuk jabatan manajerial adalah…", "o": ["hanya jabatan pimpinan tinggi", "jabatan fungsional keahlian dan keterampilan", "jabatan pelaksana dan jabatan pengawas", "jabatan fungsional dan jabatan pelaksana", "jabatan pimpinan tinggi, administrator, dan pengawas"], "a": 4, "e": "Jabatan manajerial menurut UU 20/2023: JPT, administrator, pengawas. Fungsional dan pelaksana adalah nonmanajerial."}, {"g": "Angka Kepegawaian", "q": "Seorang PNS tidak masuk kerja tanpa alasan yang sah secara kumulatif 15 hari kerja dalam satu tahun. Hukuman disiplin menurut PP 94/2021 adalah…", "o": ["pemotongan tunjangan kinerja 25% selama 9 bulan", "penurunan jabatan selama 12 bulan", "teguran tertulis", "pernyataan tidak puas secara tertulis", "pemotongan tunjangan kinerja 25% selama 6 bulan"], "a": 0, "e": "PP 94/2021, tidak masuk kumulatif: 11–13 hari = potong tukin 25% 6 bulan; 14–16 hari = 9 bulan; 17–20 hari = 12 bulan. Jadi 15 hari = 9 bulan."}, {"g": "Angka Kepegawaian", "q": "Setiap PNS berhak dan wajib mengembangkan kompetensinya sekurang-kurangnya…", "o": ["10 jam pelajaran per tahun", "20 jam pelajaran per tahun", "30 jam pelajaran per tahun", "40 jam pelajaran per tahun", "12 jam pelajaran per tahun"], "a": 1, "e": "PP 11/2017: pengembangan kompetensi minimal 20 jam pelajaran (JP) per tahun untuk setiap PNS."}, {"g": "Angka Kepegawaian", "q": "Kenaikan pangkat reguler diberikan kepada PNS yang telah sekurang-kurangnya… dalam pangkat terakhir.", "o": ["2 tahun", "3 tahun", "4 tahun", "5 tahun", "6 tahun"], "a": 2, "e": "PP 99/2000 jo. PP 12/2002: kenaikan pangkat reguler minimal 4 tahun dalam pangkat terakhir."}, {"g": "Pelayanan Publik", "q": "Menurut Pasal 21 UU 25/2009, standar pelayanan sekurang-kurangnya meliputi hal-hal berikut, kecuali…", "o": ["persyaratan", "jangka waktu penyelesaian", "biaya/tarif", "keuntungan penyelenggara", "produk pelayanan"], "a": 3, "e": "Standar pelayanan Pasal 21 UU 25/2009 meliputi persyaratan, prosedur, jangka waktu, biaya/tarif, produk pelayanan, sarana, kompetensi pelaksana, dan lain-lain. Keuntungan penyelenggara bukan komponennya."}, {"g": "Pelayanan Publik", "q": "Pengawasan eksternal penyelenggaraan pelayanan publik dilakukan oleh…", "o": ["Komisi Pemberantasan Korupsi", "Badan Kepegawaian Negara", "Dewan Perwakilan Rakyat", "Badan Pemeriksa Keuangan", "Ombudsman Republik Indonesia"], "a": 4, "e": "Ombudsman RI mengawasi penyelenggaraan pelayanan publik (UU 37/2008). BPK mengaudit keuangan negara; KPK menangani korupsi."}, {"g": "Pelayanan Publik", "q": "Berikut ini yang merupakan asas penyelenggaraan pelayanan publik menurut Pasal 4 UU 25/2009 adalah…", "o": ["keterbukaan", "persaingan antarpenyelenggara", "kerahasiaan prosedur", "prioritas bagi pejabat", "keuntungan instansi"], "a": 0, "e": "Pasal 4 UU 25/2009 memuat 12 asas, antara lain kepentingan umum, kepastian hukum, kesamaan hak, keterbukaan, dan akuntabilitas. Keuntungan instansi dan prioritas pejabat bukan asasnya."}, {"g": "Angka TSI", "q": "Renstra Kejaksaan 2025–2029 terdiri atas satu visi, lima misi, dan… tujuan.", "o": ["lima", "enam", "tujuh", "empat", "delapan"], "a": 1, "e": "Renstra Kejaksaan 2025–2029: 1 visi, 5 misi, 6 tujuan — naik tangga 1–5–6."}, {"g": "Angka TSI", "q": "Jumlah misi dalam Renstra Kejaksaan 2025–2029 adalah…", "o": ["empat", "enam", "lima", "tujuh", "tiga"], "a": 2, "e": "Misinya lima, tujuannya enam. Jangkar 1–5–6: visi 1, misi 5, tujuan 6."}, {"g": "Angka TSI", "q": "Visi Renstra Kejaksaan 2025–2029 adalah…", "o": ["Menjadi institusi penegakan hukum terdepan yang berorientasi pada pelayanan publik", "Mewujudkan penegakan hukum yang tegas dan tanpa pandang bulu", "Menjadi lembaga penegak hukum yang modern dan terpercaya di Asia Tenggara", "Menjadi Pelopor Penegakan Hukum yang Berkeadilan, Humanis, Akuntabel, Transparan, dan Modern dalam rangka mewujudkan Indonesia Maju menuju Indonesia Emas 2045", "Mewujudkan Kejaksaan yang profesional, berintegritas, dan berwibawa"], "a": 3, "e": "Visi resminya memuat lima kata kunci: Berkeadilan, Humanis, Akuntabel, Transparan, dan Modern — menuju Indonesia Emas 2045 (Peraturan Kejaksaan 4/2025)."}, {"g": "Angka TSI", "q": "Perpres 38/2010 tentang Organisasi dan Tata Kerja Kejaksaan RI telah diubah beberapa kali. Perubahan ketiganya adalah…", "o": ["Perpres 95/2018", "Perpres 29/2016", "Perpres 15/2021", "Perpres 45/2026", "Perpres 15/2024"], "a": 4, "e": "Urutannya: Perpres 29/2016 (kesatu) → 15/2021 (kedua) → 15/2024 (ketiga, membentuk Badan Pemulihan Aset) → 45/2026 (keempat, yang terakhir)."}, {"g": "Angka TSI", "q": "Perpres 45/2026 sebagai perubahan keempat atas Perpres 38/2010 mengatur antara lain…", "o": ["Kejaksaan Tinggi DKI Jakarta menjadi tipologi A+ dengan Kajati eselon I.b", "pengalihan pengelolaan Rupbasan ke Badan Pemulihan Aset", "pembentukan Direktorat E pada JAM Pidum", "sistem pemerintahan berbasis elektronik", "pembentukan Badan Pemulihan Aset"], "a": 0, "e": "Perpres 45/2026: Kejati DKI tipologi A menjadi A+, Kajatinya pejabat eselon I.b (JPT madya). BPA dibentuk Perpres 15/2024; Direktorat E ditambahkan Perka 3/2024."}, {"g": "Angka TSI", "q": "Peraturan Kejaksaan 3/2024 menambahkan satuan kerja baru di Kejaksaan Negeri, yaitu…", "o": ["Seksi Intelijen", "Seksi Pemulihan Aset dan Pengelolaan Barang Bukti", "Seksi Perdata dan Tata Usaha Negara", "Subbagian Pembinaan", "Seksi Tindak Pidana Khusus"], "a": 1, "e": "Perka 3/2024 (perubahan keempat PER-006) menambahkan antara lain Seksi Pemulihan Aset dan Pengelolaan Barang Bukti di Kejari dan Asisten Bidang Pemulihan Aset di Kejati."}, {"g": "Tri Krama Adhyaksa", "q": "Seorang jaksa menolak tawaran uang dari pihak berperkara, meskipun tidak ada seorang pun yang akan mengetahuinya. Sikap itu mencerminkan unsur Tri Krama Adhyaksa, yaitu…", "o": ["Adhi — kesempurnaan dalam bertugas", "Wicaksana — bijaksana dalam tutur kata dan tingkah laku", "Satya — kesetiaan yang bersumber pada rasa jujur", "Adhi — kecepatan menyelesaikan perkara", "Satya — keberanian mengambil risiko"], "a": 2, "e": "Menolak suap karena jujur dan setia pada kebenaran = Satya. Wicaksana soal kebijaksanaan menimbang; Adhi soal kesempurnaan mutu kerja."}, {"g": "Tri Krama Adhyaksa", "q": "Seorang jaksa memeriksa berkas perkara berulang kali, memastikan tidak ada satu pun alat bukti dan keterangan saksi yang terlewat sebelum menyusun dakwaan. Sikap itu mencerminkan…", "o": ["Satya — kesetiaan kepada pimpinan", "Satya — kesetiaan yang bersumber pada rasa jujur", "Wicaksana — bijaksana dalam tutur kata dan tingkah laku", "Adhi — kesempurnaan dalam bertugas", "Wicaksana — keberanian mengambil keputusan"], "a": 3, "e": "Ketuntasan dan kesempurnaan mutu kerja = Adhi. Satya soal kejujuran/kesetiaan; Wicaksana soal kebijaksanaan menimbang."}, {"g": "Tri Krama Adhyaksa", "q": "Seorang jaksa menunda menyampaikan keterangan kepada publik sampai seluruh fakta terverifikasi, agar tidak menimbulkan kegaduhan dan salah tafsir. Sikap itu mencerminkan…", "o": ["Adhi — ketelitian memeriksa berkas", "Satya — keberanian menyampaikan kebenaran", "Adhi — kesempurnaan dalam bertugas", "Satya — kesetiaan yang bersumber pada rasa jujur", "Wicaksana — bijaksana dalam tutur kata dan tingkah laku"], "a": 4, "e": "Hati-hati bertutur dan bertindak, menimbang dampak sebelum bicara = Wicaksana. Adhi soal kesempurnaan hasil kerja; Satya soal kejujuran."}];
+var LETTERS = ['A','B','C','D','E'];
+var answered = 0, correct = 0;
+
+function render() {
+  var box = document.getElementById('quiz');
+  box.innerHTML = '';
+  answered = 0; correct = 0;
+  document.getElementById('resultCard').classList.add('hidden');
+  updateProgress();
+  QUESTIONS.forEach(function(q, qi) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    var tag = document.createElement('span');
+    tag.className = 'qtag';
+    tag.textContent = 'Soal ' + (qi + 1) + ' · ' + q.g;
+    card.appendChild(tag);
+    var stem = document.createElement('p');
+    stem.className = 'qstem';
+    stem.textContent = q.q;
+    card.appendChild(stem);
+    q.o.forEach(function(opt, oi) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = LETTERS[oi] + '. ' + opt;
+      b.addEventListener('click', function() { answer(card, q, oi); });
+      card.appendChild(b);
+    });
+    var ex = document.createElement('div');
+    ex.className = 'explain hidden';
+    ex.textContent = q.e;
+    card.appendChild(ex);
+    box.appendChild(card);
+  });
+}
+
+function answer(card, q, chosen) {
+  var btns = card.querySelectorAll('.opt');
+  if (btns[0].disabled) return;
+  btns.forEach(function(b, i) {
+    b.disabled = true;
+    if (i === q.a) b.classList.add('correct');
+    else if (i === chosen) b.classList.add('wrong');
+  });
+  card.querySelector('.explain').classList.remove('hidden');
+  answered++;
+  if (chosen === q.a) correct++;
+  updateProgress();
+  if (answered === QUESTIONS.length) showResult();
+}
+
+function updateProgress() {
+  document.getElementById('progBar').style.width =
+    (answered / QUESTIONS.length * 100) + '%';
+  document.getElementById('progText').textContent =
+    answered + ' dari ' + QUESTIONS.length + ' terjawab · benar ' + correct;
+}
+
+function showResult() {
+  var pct = Math.round(correct / QUESTIONS.length * 100);
+  document.getElementById('scoreBig').textContent =
+    correct + ' / ' + QUESTIONS.length + ' · ' + pct + '%';
+  var note;
+  if (correct === QUESTIONS.length) note = 'Bersih. Pola-pola ini sudah aman — lanjut ke Set 2 sebagai gladi bersih.';
+  else if (pct >= 85) note = 'Hampir bersih. Baca lagi penjelasan soal yang salah, lalu ulangi sekali lagi.';
+  else if (pct >= 70) note = 'Bagus, tapi masih ada pola yang bocor. Ulangi drill ini sampai di atas 85%.';
+  else note = 'Masih banyak yang bocor. Baca penjelasan tiap soal yang salah pelan-pelan, lalu ulangi.';
+  document.getElementById('scoreNote').textContent = note;
+  var rc = document.getElementById('resultCard');
+  rc.classList.remove('hidden');
+  rc.scrollIntoView({behavior: 'smooth'});
+}
+
+document.getElementById('retryBtn').addEventListener('click', function() {
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+render();
+</script>
+<script>
+(function(){
+var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';
+var gate=document.getElementById('lape-gate');
+function unlock(){try{sessionStorage.setItem('lape-unlocked','1');}catch(e){}if(gate)gate.remove();}
+try{if(sessionStorage.getItem('lape-unlocked')==='1'){unlock();return;}}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){
+gate.style.background='#1d1416';
+var h=gate.querySelector('h1');if(h)h.style.color='#f3e4de';
+var ps=gate.querySelectorAll('p');for(var i=0;i<ps.length;i++){if(ps[i].id!=='lape-gate-err')ps[i].style.color='#c4a49c';}
+var inp=document.getElementById('lape-pin');if(inp){inp.style.background='#2b1d20';inp.style.color='#f3e4de';inp.style.borderColor='#4a3236';}
+var btn=gate.querySelector('button');if(btn){btn.style.background='#4fa3b8';btn.style.color='#17181c';}
+}
+var form=document.getElementById('lape-gate-form');
+var input=document.getElementById('lape-pin');
+var err=document.getElementById('lape-gate-err');
+if(input)input.focus();
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+var v=(input.value||'').trim();
+if(!v)return;
+function fail(){err.textContent='PIN salah, coba lagi.';input.value='';input.focus();}
+if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return('00'+b.toString(16)).slice(-2);}).join('');
+if(hex===HASH){unlock();}else{fail();}
+}).catch(fail);
+}else{fail();}
+});
+})();
+</script>
+</body>
+</html>
