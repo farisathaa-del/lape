@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembahasan Soal Salah — Simulasi CAT UPKP Set 1 (8 Desember 2026)</title>
+<style>
+:root{--teal:#0f4c5c;--teal-dark:#0a3542;--gold:#c19a2e;--gold-soft:#f3e8c8;
+--bg:#f7f4ee;--surface:#fff;--ink:#1f2a2e;--muted:#5c6b70;--line:#e3ddd2;
+--ok:#1e7d4f;--ok-bg:#e6f4ec;--bad:#b23a48;--bad-bg:#fbecee;--radius:14px;
+--shadow:0 2px 10px rgba(15,76,92,.08);
+--serif:Georgia,'Times New Roman',serif;
+--sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+a{color:var(--teal)}
+.topbar{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+.topbar .back{font-weight:700;text-decoration:none}
+.topbar h1{font-family:var(--serif);font-size:1.6rem;margin:0;color:var(--teal-dark)}
+.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 6px;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 18px}
+.card h2{font-family:var(--serif);margin:0 0 8px;color:var(--teal-dark)}
+.sub{color:var(--muted);margin:0 0 14px}
+.score-big{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--teal-dark);line-height:1.1}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f1ece1}
+.qtag{display:inline-block;background:var(--gold-soft);color:#6b5205;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.qstem{font-size:1.05rem;margin:0 0 14px;white-space:pre-wrap}
+.opt{padding:9px 12px;border-radius:10px;margin:6px 0;border:1px solid var(--line)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.explain{background:#f7f4ee;border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.key{margin-top:10px;font-weight:700;color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--sans)}
+.btn.gold{background:var(--gold);color:#241a02}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="lape-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fdf6f0;padding:24px;box-sizing:border-box">
+<form id="lape-gate-form" style="width:100%;max-width:320px;text-align:center;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<h1 style="font-family:'Lora',Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;margin:0 0 8px;color:#3d2b2b">Ruang Belajar</h1>
+<p style="color:#7a5f5c;font-size:.95rem;margin:0 0 20px">Masukkan PIN untuk masuk.</p>
+<input id="lape-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" style="width:100%;padding:12px 14px;font-size:1.2rem;text-align:center;letter-spacing:.35em;border:1px solid #eed9cf;border-radius:12px;box-sizing:border-box;background:#fffdfb;color:#3d2b2b" />
+<button type="submit" style="width:100%;margin-top:12px;padding:12px;font-size:1rem;font-weight:800;border:0;border-radius:12px;background:#0f4c5c;color:#fff;cursor:pointer">Masuk</button>
+<p id="lape-gate-err" style="color:#b23a48;font-size:.9rem;min-height:1.2em;margin:10px 0 0"></p>
+</form>
+</div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Ruang Belajar UPKP</a>
+    <h1>Pembahasan <mark>Set 1</mark></h1>
+  </div>
+
+  <div class="card">
+    <h2>8 soal yang salah — dan polanya</h2>
+    <div class="score-big">460 / 500</div>
+    <p class="sub">Benar 92 dari 100 soal · nilai ternormalisasi 92 dari 100 · waktu terpakai 77 menit 37 detik (8 Desember 2026, versi soal penalaran).</p>
+    <table>
+      <tr><th>Komponen</th><th>Skor</th><th>Salah</th></tr>
+      <tr><td>TWK · Wawasan Kebangsaan</td><td>145/150 · 97%</td><td>1 soal</td></tr>
+      <tr><td>TKT · Kompetensi Teknis</td><td>105/125 · 84%</td><td>4 soal</td></tr>
+      <tr><td>TSI · Substansi Instansi</td><td>135/150 · 90%</td><td>3 soal</td></tr>
+      <tr><td>TKP · Kompetensi Penunjang</td><td>75/75 · 100%</td><td>0 soal</td></tr>
+    </table>
+    <p>Dibanding percobaan 5 Desember (445/500, 33 menit): TWK melompat 115 → 145 — bukti penalaranmu memang kuat, format hafalan lama yang meremehkannya. TKP sempurna. Yang sekarang terlemah TKT. Dan format penalaran makan waktu: 77 menit dari 90, sisa 12 menit — strategi dua putaran makin penting di ujian asli.</p>
+    <p>Empat pola kesalahan:</p>
+    <ol>
+      <li><strong>Konsep tetangga</strong> (soal 47, 48, 79, dan hierarki jabatan 38) — konsep yang kamu pilih benar, tapi bukan yang ditunjuk batang soal.</li>
+      <li><strong>Angka tertukar</strong> (soal 70, 71) — soal 71 pengulangan persis kesalahan 5 Desember.</li>
+      <li><strong>Siklus kebijakan</strong> (soal 55) — ketiga kalinya.</li>
+      <li><strong>Satu selip</strong> (soal 14) — jawaban kebalikan dari batang soal, kemungkinan salah baca.</li>
+    </ol>
+    <div class="links">
+      <a class="btn ghost" href="simulasi.html">Simulasi Set 1</a>
+      <a class="btn gold" href="simulasi-2.html">Simulasi Set 2 (lebih sulit) →</a>
+      <a class="btn ghost" href="pembahasan-set1.html">Arsip pembahasan 5 Des</a>
+    </div>
+  </div>
+
+  <div class="card">
+  <span class="qtag">Soal 14 · TWK · Undang-Undang Dasar Negara Republik Indonesia Tahun 1945</span>
+  <p class="qstem">Pemerintah kabupaten menyusun peraturan tentang retribusi pasar di daerahnya tanpa menunggu petunjuk teknis dari pemerintah pusat. Tindakan itu mencerminkan asas…</p>
+  <div class="opt wrong"><strong>A.</strong> sentralisasi, karena seluruh urusan pemerintahan diatur oleh pemerintah pusat ✗ jawabanmu</div><div class="opt"><strong>B.</strong> federalisme, karena daerah menjadi negara bagian yang berdaulat</div><div class="opt"><strong>C.</strong> dekonsentrasi semata, karena daerah hanya melaksanakan perintah pemerintah pusat</div><div class="opt correct"><strong>D.</strong> otonomi, karena daerah mengatur dan mengurus sendiri urusan pemerintahannya ✓ jawaban benar</div><div class="opt"><strong>E.</strong> konfederasi, karena daerah dapat keluar dari negara kesatuan</div>
+  <div class="explain">Ini satu-satunya yang terasa seperti selip, bukan celah konsep. Batang soal bilang kabupaten menyusun peraturan retribusi <strong>tanpa menunggu petunjuk teknis dari pemerintah pusat</strong> — itu persis Pasal 18 ayat (2) UUD 1945: pemerintahan daerah mengatur dan mengurus sendiri urusan pemerintahan menurut asas <strong>otonomi</strong> dan tugas pembantuan. Pilihanmu (sentralisasi) justru kebalikannya. Jebakan yang disiapkan soal ini sebenarnya dekonsentrasi: dekonsentrasi adalah pelimpahan kewenangan kepada pejabat di daerah (mis. gubernur sebagai wakil pemerintah pusat), sedangkan otonomi adalah daerah mengatur urusannya sendiri.
+    <div class="key">Kunci mengingat: Daerah mengatur sendiri = otonomi (Pasal 18 ayat (2)). Dekonsentrasi = pejabat daerah menjalankan urusan pusat.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 38 · TKT · Peraturan Kepegawaian</span>
+  <p class="qstem">Seorang PNS diangkat sebagai Kepala Seksi di Kejaksaan Negeri. Menurut pengelompokan jabatan dalam PP 11/2017, jabatan yang dijabatnya termasuk…</p>
+  <div class="opt correct"><strong>A.</strong> Jabatan Administrasi ✓ jawaban benar</div><div class="opt"><strong>B.</strong> Jabatan Fungsional</div><div class="opt wrong"><strong>C.</strong> Jabatan Pimpinan Tinggi ✗ jawabanmu</div><div class="opt"><strong>D.</strong> Jabatan Pelaksana</div><div class="opt"><strong>E.</strong> Jabatan Struktural</div>
+  <div class="explain">Kepala Seksi di Kejaksaan Negeri adalah <strong>pejabat pengawas (eselon IV)</strong>, dan pengawas termasuk <strong>Jabatan Administrasi</strong>. Peta PP 11/2017: Jabatan Administrasi = pejabat administrator (eselon III, mis. Asisten di Kejati) + pejabat pengawas (eselon IV, mis. Kasi/Kasubbag di Kejari) + pejabat pelaksana. Jabatan Pimpinan Tinggi itu eselon II ke atas (Kajati = JPT pratama; Kajati DKI kini JPT madya) — Kasi masih jauh di bawahnya. Catatan: UU 20/2023 memakai pengelompokan lain, jabatan manajerial dan nonmanajerial — kenali dua-duanya, karena soal menyebut rujukannya (“menurut PP 11/2017”).
+    <div class="key">Kunci mengingat: Kasi Kejari = pengawas (eselon IV) → Jabatan Administrasi. JPT = eselon II ke atas.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 47 · TKT · Tata Kelola Pemerintahan yang Baik (Good Governance)</span>
+  <p class="qstem">Sebuah instansi mempublikasikan seluruh dokumen anggarannya di situs resmi, tetapi ketika programnya gagal mencapai target, pimpinannya tidak menjelaskan penyebabnya dan tidak menyampaikan pertanggungjawaban. Yang masih lemah di instansi itu adalah…</p>
+  <div class="opt correct"><strong>A.</strong> akuntabilitas ✓ jawaban benar</div><div class="opt wrong"><strong>B.</strong> transparansi ✗ jawabanmu</div><div class="opt"><strong>C.</strong> partisipasi</div><div class="opt"><strong>D.</strong> daya tanggap</div><div class="opt"><strong>E.</strong> kesetaraan</div>
+  <div class="explain">Soal ini menanyakan yang masih <strong>lemah</strong>, dan batang soalnya justru memamerkan yang sudah kuat: dokumen anggaran dipublikasikan = transparansi jalan. Yang hilang adalah pimpinan tidak menjelaskan penyebab kegagalan dan tidak menyampaikan pertanggungjawaban = <strong>akuntabilitas</strong> yang lemah. Jebakannya: memilih prinsip yang ditunjukkan batang soal, padahal yang ditanya kebalikannya. Baca kata tanya terakhir sebelum memilih.
+    <div class="key">Kunci mengingat: Transparansi = informasi terbuka. Akuntabilitas = menjelaskan dan bertanggung jawab atas hasil.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 48 · TKT · Tata Kelola Pemerintahan yang Baik (Good Governance)</span>
+  <p class="qstem">Warga dapat mengakses rincian anggaran, daftar penerima bantuan, dan notulen rapat pemerintah daerah melalui portal resmi tanpa harus mengajukan permohonan khusus. Prinsip good governance yang diterapkan adalah…</p>
+  <div class="opt wrong"><strong>A.</strong> partisipasi ✗ jawabanmu</div><div class="opt correct"><strong>B.</strong> transparansi ✓ jawaban benar</div><div class="opt"><strong>C.</strong> akuntabilitas</div><div class="opt"><strong>D.</strong> efektivitas</div><div class="opt"><strong>E.</strong> visi strategis</div>
+  <div class="explain">Kebalikan soal 47. Warga bisa <strong>mengakses</strong> rincian anggaran, daftar penerima bantuan, dan notulen tanpa permohonan khusus — kata kuncinya akses informasi = <strong>transparansi</strong>. Partisipasi adalah warga <strong>terlibat dalam pengambilan keputusan</strong> (mis. musrenbang, konsultasi publik), bukan sekadar bisa melihat data. Dua soal berurutan ini memang menguji segitiga transparansi–akuntabilitas–partisipasi dari dua arah.
+    <div class="key">Kunci mengingat: Bisa melihat data = transparansi. Dilibatkan memutuskan = partisipasi. Menjelaskan hasil = akuntabilitas.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 55 · TKT · Kebijakan Publik</span>
+  <p class="qstem">Rancangan peraturan daerah tentang retribusi sampah telah dibahas bersama DPRD dan disahkan menjadi peraturan daerah. Tahap siklus kebijakan publik yang baru dilalui adalah…</p>
+  <div class="opt wrong"><strong>A.</strong> pelaksanaan kebijakan di lapangan ✗ jawabanmu</div><div class="opt"><strong>B.</strong> penilaian hasil kebijakan</div><div class="opt"><strong>C.</strong> perumusan alternatif kebijakan</div><div class="opt"><strong>D.</strong> identifikasi masalah publik</div><div class="opt correct"><strong>E.</strong> adopsi atau legitimasi ✓ jawaban benar</div>
+  <div class="explain">Ini kesalahan siklus kebijakan yang <strong>ketiga kalinya</strong> — dua di percobaan lama (soal 51, 52), satu sekarang. Kata kerja di batang soal adalah penentunya: rancangan <strong>dibahas bersama DPRD dan disahkan</strong> menjadi peraturan daerah = <strong>adopsi/legitimasi</strong>. Pelaksanaan (implementasi) baru berjalan setelah perda disahkan; penilaian (evaluasi) setelah dilaksanakan. Urutan lengkapnya: identifikasi masalah → perumusan/formulasi → adopsi/legitimasi → implementasi → evaluasi.
+    <div class="key">Kunci mengingat: Disahkan = adopsi/legitimasi. Siklus: masalah → formulasi → adopsi → implementasi → evaluasi.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 70 · TSI · Rencana Strategis (Renstra) Kejaksaan</span>
+  <p class="qstem">Dalam apel pagi, seorang pegawai baru diminta menjelaskan susunan Renstra Kejaksaan 2025–2029. Pernyataan yang benar adalah Renstra terdiri atas…</p>
+  <div class="opt"><strong>A.</strong> dua visi, lima misi, dan enam tujuan</div><div class="opt wrong"><strong>B.</strong> satu visi, enam misi, dan lima tujuan ✗ jawabanmu</div><div class="opt correct"><strong>C.</strong> satu visi, lima misi, dan enam tujuan ✓ jawaban benar</div><div class="opt"><strong>D.</strong> satu visi, lima misi, dan lima tujuan</div><div class="opt"><strong>E.</strong> dua visi, enam misi, dan enam tujuan</div>
+  <div class="explain">Angka tertukar lagi: yang benar <strong>1 visi, 5 misi, 6 tujuan</strong> — pilihanmu menukar misi dan tujuan (6 misi, 5 tujuan). Jangkarnya: 1–5–6, naik tangga dari visi ke tujuan.
+    <div class="key">Kunci mengingat: Renstra Kejaksaan: 1 visi – 5 misi – 6 tujuan (naik tangga).</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 71 · TSI · Struktur Organisasi dan Tata Kelola (SOTK)</span>
+  <p class="qstem">Organisasi dan Tata Kerja Kejaksaan RI diatur dalam Perpres 38/2010 yang terakhir diubah dengan…</p>
+  <div class="opt correct"><strong>A.</strong> Perpres 45/2026 ✓ jawaban benar</div><div class="opt wrong"><strong>B.</strong> Perpres 15/2024 ✗ jawabanmu</div><div class="opt"><strong>C.</strong> Perpres 95/2018</div><div class="opt"><strong>D.</strong> Perpres 38/2024</div><div class="opt"><strong>E.</strong> Perpres 20/2023</div>
+  <div class="explain">Soal ini <strong>persis sama dengan yang salah di percobaan 5 Desember</strong> (soal 71 juga), dan jawabannya sama: <strong>Perpres 45/2026</strong>, perubahan keempat atas Perpres 38/2010. Pilihanmu, Perpres 15/2024, adalah perubahan ketiga (yang membentuk Badan Pemulihan Aset). Urutannya: Perpres 29/2016 → 15/2021 → 15/2024 → 45/2026. Jangkar: yang <strong>terakhir</strong> selalu 45/2026 — isinya Kejati DKI naik tipologi A menjadi A+, Kajatinya eselon I.b. Kalau soal menanyakan “terakhir diubah”, jawabannya 45/2026.
+    <div class="key">Kunci mengingat: “Terakhir diubah” Perpres 38/2010 = Perpres 45/2026 (perubahan keempat, Kejati DKI A+). 15/2024 itu perubahan ketiga.</div>
+  </div>
+</div><div class="card">
+  <span class="qtag">Soal 79 · TSI · Struktur Organisasi dan Tata Kelola (SOTK)</span>
+  <p class="qstem">Seorang jaksa sebelum mengambil sikap dalam perkara mendengarkan keterangan semua pihak secara saksama dan menimbang dampak keputusannya. Sikap itu mencerminkan unsur doktrin Tri Krama Adhyaksa, yaitu…</p>
+  <div class="opt"><strong>A.</strong> Satya — kesetiaan yang bersumber pada rasa jujur</div><div class="opt wrong"><strong>B.</strong> Adhi — kesempurnaan dalam bertugas ✗ jawabanmu</div><div class="opt"><strong>C.</strong> Satya — keberanian mengambil risiko</div><div class="opt"><strong>D.</strong> Adhi — kecepatan menyelesaikan perkara</div><div class="opt correct"><strong>E.</strong> Wicaksana — bijaksana dalam tutur kata dan tingkah laku ✓ jawaban benar</div>
+  <div class="explain">Kata kunci batang soal: <strong>mendengarkan keterangan semua pihak secara saksama dan menimbang dampak keputusannya</strong> — itu bijaksana = <strong>Wicaksana</strong> (bijaksana dalam tutur kata dan tingkah laku). Pilihanmu, Adhi, adalah kesempurnaan dalam bertugas — konsep yang benar, tapi bukan yang ditunjukkan perilaku di batang soal. Satya adalah kesetiaan yang bersumber pada rasa jujur.
+    <div class="key">Kunci mengingat: Satya jujur, Adhi sempurna, Wicaksana bijaksana (mendengar + menimbang).</div>
+  </div>
+</div>
+
+  <div class="card">
+    <h2>Perbaikan tercepat</h2>
+    <ol>
+      <li><strong>Segitiga good governance:</strong> bisa melihat data = transparansi; dilibatkan memutuskan = partisipasi; menjelaskan hasil = akuntabilitas. Dan baca kata tanya terakhir — soal 47 menanyakan yang lemah, bukan yang kuat.</li>
+      <li><strong>Siklus kebijakan:</strong> masalah → formulasi → adopsi (disahkan) → implementasi → evaluasi.</li>
+      <li><strong>Dua jangkar angka:</strong> Renstra 1–5–6; Perpres 38/2010 terakhir diubah 45/2026.</li>
+      <li><strong>Hierarki jabatan:</strong> Kasi Kejari = pengawas (eselon IV) → Jabatan Administrasi; JPT = eselon II ke atas.</li>
+      <li><strong>Tempo:</strong> 77 menit itu mepet. Putaran 1 (±55 menit) soal yang yakin, tandai ragu, putaran 2 sisanya — jangan habiskan waktu di satu soal penalaran.</li>
+    </ol>
+    <div class="links">
+      <a class="btn gold" href="simulasi-2.html">Kerjakan Set 2 →</a>
+      <a class="btn ghost" href="index.html">Kembali ke modul</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';
+var gate=document.getElementById('lape-gate');
+function unlock(){try{sessionStorage.setItem('lape-unlocked','1');}catch(e){}if(gate)gate.remove();}
+try{if(sessionStorage.getItem('lape-unlocked')==='1'){unlock();return;}}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){
+gate.style.background='#1d1416';
+var h=gate.querySelector('h1');if(h)h.style.color='#f3e4de';
+var ps=gate.querySelectorAll('p');for(var i=0;i<ps.length;i++){if(ps[i].id!=='lape-gate-err')ps[i].style.color='#c4a49c';}
+var inp=document.getElementById('lape-pin');if(inp){inp.style.background='#2b1d20';inp.style.color='#f3e4de';inp.style.borderColor='#4a3236';}
+var btn=gate.querySelector('button');if(btn){btn.style.background='#4fa3b8';btn.style.color='#17181c';}
+}
+var form=document.getElementById('lape-gate-form');
+var input=document.getElementById('lape-pin');
+var err=document.getElementById('lape-gate-err');
+if(input)input.focus();
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+var v=(input.value||'').trim();
+if(!v)return;
+function fail(){err.textContent='PIN salah, coba lagi.';input.value='';input.focus();}
+if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(buf){
+var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return('00'+b.toString(16)).slice(-2);}).join('');
+if(hex===HASH){unlock();}else{fail();}
+}).catch(fail);
+}else{fail();}
+});
+})();
+</script>
+</body>
+</html>
