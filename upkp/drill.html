@@ -82,6 +82,20 @@ var QUESTIONS = [{"g": "Good Governance", "q": "Dalam musrenbang, warga menyampa
 var LETTERS = ['A','B','C','D','E'];
 var answered = 0, correct = 0;
 
+function shuffledOptions(q) {
+  // Acak urutan opsi tiap render agar pengulangan drill menguji
+  // diskriminasi konsep, bukan hafalan posisi huruf.
+  var idx = q.o.map(function(_, i) { return i; });
+  for (var i = idx.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+  }
+  return {
+    opts: idx.map(function(i) { return q.o[i]; }),
+    ans: idx.indexOf(q.a)
+  };
+}
+
 function render() {
   var box = document.getElementById('quiz');
   box.innerHTML = '';
@@ -89,6 +103,7 @@ function render() {
   document.getElementById('resultCard').classList.add('hidden');
   updateProgress();
   QUESTIONS.forEach(function(q, qi) {
+    var sh = shuffledOptions(q);
     var card = document.createElement('div');
     card.className = 'card';
     var tag = document.createElement('span');
@@ -99,12 +114,12 @@ function render() {
     stem.className = 'qstem';
     stem.textContent = q.q;
     card.appendChild(stem);
-    q.o.forEach(function(opt, oi) {
+    sh.opts.forEach(function(opt, oi) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'opt';
       b.textContent = LETTERS[oi] + '. ' + opt;
-      b.addEventListener('click', function() { answer(card, q, oi); });
+      b.addEventListener('click', function() { answer(card, sh.ans, oi); });
       card.appendChild(b);
     });
     var ex = document.createElement('div');
@@ -115,17 +130,17 @@ function render() {
   });
 }
 
-function answer(card, q, chosen) {
+function answer(card, correctIdx, chosen) {
   var btns = card.querySelectorAll('.opt');
   if (btns[0].disabled) return;
   btns.forEach(function(b, i) {
     b.disabled = true;
-    if (i === q.a) b.classList.add('correct');
+    if (i === correctIdx) b.classList.add('correct');
     else if (i === chosen) b.classList.add('wrong');
   });
   card.querySelector('.explain').classList.remove('hidden');
   answered++;
-  if (chosen === q.a) correct++;
+  if (chosen === correctIdx) correct++;
   updateProgress();
   if (answered === QUESTIONS.length) showResult();
 }
