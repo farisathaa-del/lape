@@ -2,42 +2,94 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:,"/>
 <title>Drill Fokus TKT + Angka TSI — Ruang Belajar UPKP</title>
 <style>
-:root{--teal:#0f4c5c;--teal-dark:#0a3542;--gold:#c19a2e;--gold-soft:#f3e8c8;
---bg:#f7f4ee;--surface:#fff;--ink:#1f2a2e;--muted:#5c6b70;--line:#e3ddd2;
---ok:#1e7d4f;--ok-bg:#e6f4ec;--bad:#b23a48;--bad-bg:#fbecee;--radius:14px;
---shadow:0 2px 10px rgba(15,76,92,.08);
---serif:Georgia,'Times New Roman',serif;
---sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+:root{
+  --bg:#fdf6f0; --surface:#fffdfb; --surface2:#f7ecdc; --ink:#3d2b2b; --muted:#6f574c; --line:#e9dac6;
+  --teal:#0f4c5c; --gold:#c98a2d; --gold-soft:#f6e3ba;
+  --ok:#1e7a3c; --okbg:#e3f2e1; --bad:#b3261e; --badbg:#fbe8e2;
+  --radius:22px;
+  --shadow:0 2px 6px rgba(61,43,43,.05),0 16px 36px -20px rgba(61,43,43,.25);
+  --shadow-lift:0 4px 10px rgba(61,43,43,.06),0 24px 46px -20px rgba(61,43,43,.32);
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Nunito Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1d1410; --surface:#2b1e16; --surface2:#3a2a1e; --ink:#f5ead9; --muted:#c6ad9a; --line:#4e3a2b;
+  --teal:#8ec9d8; --gold:#e2ab4f; --gold-soft:#4d3a15;
+  --ok:#82d198; --okbg:#1d3a22; --bad:#f0988d; --badbg:#43221b;
+  --shadow:0 2px 6px rgba(0,0,0,.35),0 16px 36px -20px rgba(0,0,0,.65);
+  --shadow-lift:0 4px 10px rgba(0,0,0,.4),0 24px 46px -20px rgba(0,0,0,.75); }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+html{font-size:17px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.62;
+  background:
+    radial-gradient(1100px 540px at 10% -6%, rgba(201,138,45,.15), transparent 60%),
+    radial-gradient(920px 500px at 106% 2%, rgba(15,76,92,.13), transparent 55%),
+    radial-gradient(820px 620px at 50% 116%, rgba(201,138,45,.09), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+@media (prefers-color-scheme: dark){
+  body{background:
+    radial-gradient(1100px 540px at 10% -6%, rgba(226,171,79,.10), transparent 60%),
+    radial-gradient(920px 500px at 106% 2%, rgba(142,201,216,.08), transparent 55%),
+    radial-gradient(820px 620px at 50% 116%, rgba(226,171,79,.06), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+}
+::selection{background:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button,[role="button"],select,summary{min-height:48px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 96px}
 a{color:var(--teal)}
-.topbar{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
-.topbar .back{font-weight:700;text-decoration:none}
-.topbar h1{font-family:var(--serif);font-size:1.6rem;margin:0;color:var(--teal-dark)}
-.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 6px;border-radius:6px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 18px}
-.card h2{font-family:var(--serif);margin:0 0 8px;color:var(--teal-dark)}
-.sub{color:var(--muted);margin:0 0 14px}
-.qtag{display:inline-block;background:var(--gold-soft);color:#6b5205;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.qstem{font-size:1.05rem;margin:0 0 14px;white-space:pre-wrap}
-.opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:10px;margin:6px 0;border:1px solid var(--line);background:var(--surface);font:inherit;cursor:pointer}
-.opt:hover{border-color:var(--teal)}
-.opt.correct{background:var(--ok-bg);border-color:var(--ok);font-weight:700}
-.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
-.opt:disabled{cursor:default}
-.explain{background:#f7f4ee;border-left:4px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--sans)}
-.btn.gold{background:var(--gold);color:#241a02}
-.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.topbar{display:flex;align-items:center;gap:8px 18px;margin:0;padding:40px 0 8px;flex-wrap:wrap}
+.topbar .back{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:6px 4px}
+.topbar h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5.4vw,3rem);line-height:1.08;margin:0;letter-spacing:-.01em}
+.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 .18em;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px;margin:24px 0}
+.card h2{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.22rem;margin:24px 0 8px}
+.card p,.card li{max-width:68ch}
+.sub{color:var(--muted);margin:0 0 16px;font-size:1.02rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);background:var(--gold);color:#2b1c10;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;font-family:var(--sans);font-size:.95rem;min-height:48px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 16px}
-.progress>div{height:100%;background:var(--teal);width:0;transition:width .3s}
-.score-big{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--teal-dark);line-height:1.1}
+@media(max-width:640px){.card{padding:22px 16px}.topbar{padding-top:28px}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+.qtag{display:inline-block;background:var(--gold-soft);color:var(--ink);font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.qstem{font-size:1.08rem;font-weight:600;margin:0 0 12px;white-space:pre-wrap;max-width:68ch}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;margin:8px 0;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;min-height:56px;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.opt:hover{border-color:var(--gold);transform:translateY(-1px)}
+.opt.correct{border-color:var(--ok);background:var(--okbg);font-weight:700}
+.opt.correct::before{content:"✓  ";color:var(--ok);font-weight:800}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong::before{content:"✕  ";color:var(--bad);font-weight:800}
+.opt:disabled{cursor:default;opacity:.92}
+.opt:disabled:hover{transform:none}
+.explain{background:var(--surface2);border-left:4px solid var(--gold);padding:13px 16px;border-radius:0 12px 12px 0;margin-top:14px;max-width:68ch}
+.progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:0 0 12px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .3s}
+.score-big{font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1.1}
 .hidden{display:none}
+
+.text-size{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:2px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow-lift)}
+.text-size button{width:48px;height:48px;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-family:var(--sans);font-weight:800;cursor:pointer}
+.text-size button:hover{background:var(--surface2)}
+.text-size .ts-down{font-size:.85rem}
+.text-size .ts-up{font-size:1.1rem}
+
 </style>
 </head>
 <body>
@@ -77,6 +129,31 @@ a{color:var(--teal)}
   </div>
 </div>
 
+<div class="text-size" role="group" aria-label="Ukuran teks">
+  <button type="button" class="ts-down" id="tsDown" aria-label="Perkecil ukuran teks">A−</button>
+  <button type="button" class="ts-up" id="tsUp" aria-label="Perbesar ukuran teks">A+</button>
+</div>
+<script>
+(function(){
+  var KEY = 'upkp-text-size-v1', MIN = 15, MAX = 20, DEF = 17;
+  var size = DEF;
+  try {
+    var saved = parseInt(localStorage.getItem(KEY), 10);
+    if (saved >= MIN && saved <= MAX) size = saved;
+  } catch (e) {}
+  function apply() {
+    document.documentElement.style.fontSize = size + 'px';
+    try { localStorage.setItem(KEY, String(size)); } catch (e) {}
+  }
+  apply();
+  document.getElementById('tsDown').addEventListener('click', function(){
+    if (size > MIN) { size--; apply(); }
+  });
+  document.getElementById('tsUp').addEventListener('click', function(){
+    if (size < MAX) { size++; apply(); }
+  });
+})();
+</script>
 <script>
 var QUESTIONS = [{"g": "Good Governance", "q": "Dalam musrenbang, warga menyampaikan usulan dan ikut menentukan prioritas pembangunan di desanya. Prinsip good governance yang paling tercermin adalah…", "o": ["partisipasi", "akuntabilitas", "efektivitas", "visi strategis", "transparansi"], "a": 0, "e": "Warga terlibat menentukan prioritas = partisipasi. Transparansi hanya soal informasi yang terbuka; di sini warga ikut memutuskan, bukan sekadar melihat data."}, {"g": "Good Governance", "q": "Setelah programnya gagal mencapai target, kepala dinas tampil di hadapan publik menjelaskan penyebab kegagalan dan langkah perbaikannya. Sikap itu mencerminkan…", "o": ["daya tanggap", "akuntabilitas", "kesetaraan", "supremasi hukum", "transparansi"], "a": 1, "e": "Menjelaskan penyebab kegagalan dan bertanggung jawab atas hasil = akuntabilitas. Transparansi adalah keterbukaan informasinya; penjelasan pertanggungjawaban adalah akuntabilitas."}, {"g": "Good Governance", "q": "Seluruh dokumen APBD, realisasi anggaran, dan daftar penerima bantuan dapat diunduh siapa saja dari situs resmi pemerintah daerah. Prinsip yang diterapkan adalah…", "o": ["partisipasi", "akuntabilitas", "transparansi", "efisiensi", "konsensus"], "a": 2, "e": "Informasi yang dapat diakses dan diunduh publik = transparansi. Partisipasi berarti warga dilibatkan dalam pengambilan keputusan, bukan sekadar mengakses data."}, {"g": "Good Governance", "q": "Sebuah layanan yang semula selesai 14 hari kini selesai 3 hari dengan biaya operasional lebih rendah dan mutu yang sama. Perbaikan itu mencerminkan prinsip…", "o": ["transparansi", "kesetaraan", "daya tanggap", "efektivitas dan efisiensi", "partisipasi"], "a": 3, "e": "Hasil tercapai lebih cepat dan lebih hemat = efektivitas dan efisiensi. Daya tanggap adalah kecepatan menanggapi kebutuhan/keluhan masyarakat."}, {"g": "Good Governance", "q": "Setiap keluhan warga yang masuk melalui aplikasi layanan ditanggapi petugas dalam waktu 1x24 jam disertai solusi atau penjelasan tindak lanjutnya. Prinsip yang tercermin adalah…", "o": ["visi strategis", "partisipasi", "akuntabilitas", "transparansi", "daya tanggap"], "a": 4, "e": "Menanggapi keluhan dengan cepat dan memberi tindak lanjut = daya tanggap (responsiveness). Akuntabilitas adalah pertanggungjawaban atas hasil pengelolaan."}, {"g": "Good Governance", "q": "Pemerintah daerah menyediakan ramp, guiding block, dan loket khusus agar penyandang disabilitas dapat mengakses layanan yang sama dengan warga lain. Prinsip good governance yang paling tercermin adalah…", "o": ["kesetaraan", "transparansi", "efektivitas", "supremasi hukum", "partisipasi"], "a": 0, "e": "Akses yang sama bagi semua, termasuk kelompok rentan = kesetaraan (equity). Partisipasi adalah keterlibatan warga dalam keputusan."}, {"g": "Kebijakan Publik", "q": "Tumpukan sampah yang tidak terangkut berbulan-bulan akhirnya dibahas dalam rapat pemerintah daerah setelah warga berdemonstrasi. Tahap siklus kebijakan yang sedang terjadi adalah…", "o": ["adopsi kebijakan", "identifikasi masalah dan penyusunan agenda", "implementasi kebijakan", "evaluasi kebijakan", "formulasi kebijakan"], "a": 1, "e": "Isu yang masuk menjadi perhatian dan agenda pemerintah = identifikasi masalah/penyusunan agenda, tahap pertama siklus kebijakan."}, {"g": "Kebijakan Publik", "q": "Sebuah tim menyusun tiga alternatif solusi untuk mengatasi kemacetan, lengkap dengan kajian biaya dan manfaat masing-masing, untuk dipilih pimpinan daerah. Tahap yang sedang berjalan adalah…", "o": ["identifikasi masalah", "adopsi kebijakan", "formulasi kebijakan", "implementasi kebijakan", "evaluasi kebijakan"], "a": 2, "e": "Menyusun dan menimbang alternatif solusi = formulasi/perumusan kebijakan. Adopsi baru terjadi saat alternatif dipilih dan disahkan."}, {"g": "Kebijakan Publik", "q": "Rancangan peraturan daerah tentang ketertiban umum telah dibahas dan disahkan bersama oleh DPRD dan bupati. Tahap siklus kebijakan yang baru dilalui adalah…", "o": ["implementasi kebijakan", "evaluasi kebijakan", "formulasi kebijakan", "adopsi atau legitimasi", "penyusunan agenda"], "a": 3, "e": "Disahkan oleh lembaga berwenang = adopsi/legitimasi. Implementasi baru berjalan setelah pengesahan; evaluasi setelah dilaksanakan. Kata \"disahkan\" selalu berarti adopsi."}, {"g": "Kebijakan Publik", "q": "Setelah perda retribusi sampah berlaku, dinas lingkungan hidup mulai menarik retribusi dan mengangkut sampah sesuai jadwal yang ditetapkan. Tahap yang sedang berjalan adalah…", "o": ["evaluasi kebijakan", "identifikasi masalah", "adopsi kebijakan", "formulasi kebijakan", "implementasi kebijakan"], "a": 4, "e": "Menjalankan kebijakan yang sudah disahkan di lapangan = implementasi. Adopsi adalah pengesahannya; evaluasi adalah penilaian hasilnya."}, {"g": "Kebijakan Publik", "q": "Setelah berjalan satu tahun, pemerintah daerah menilai apakah program bantuan modal benar-benar menurunkan jumlah usaha mikro yang tutup. Tahap yang sedang dilakukan adalah…", "o": ["evaluasi kebijakan", "formulasi kebijakan", "implementasi kebijakan", "adopsi kebijakan", "penyusunan agenda"], "a": 0, "e": "Menilai hasil dan dampak kebijakan yang sudah berjalan = evaluasi, tahap akhir siklus kebijakan."}, {"g": "Hierarki Jabatan", "q": "Seorang Asisten di Kejaksaan Tinggi (eselon III) menurut pengelompokan jabatan PP 11/2017 termasuk…", "o": ["Jabatan Pimpinan Tinggi pratama", "Jabatan Administrasi (pejabat administrator)", "Jabatan Fungsional", "Jabatan Pimpinan Tinggi madya", "Jabatan Pelaksana"], "a": 1, "e": "Eselon III = pejabat administrator, bagian dari Jabatan Administrasi. JPT pratama adalah eselon II, JPT madya eselon I."}, {"g": "Hierarki Jabatan", "q": "Kepala Kejaksaan Tinggi (eselon II) menurut PP 11/2017 termasuk…", "o": ["Jabatan Administrasi (pejabat administrator)", "Jabatan Fungsional", "Jabatan Pimpinan Tinggi pratama", "Jabatan Administrasi (pejabat pengawas)", "Jabatan Pelaksana"], "a": 2, "e": "Eselon II = Jabatan Pimpinan Tinggi pratama. Administrator adalah eselon III, pengawas eselon IV."}, {"g": "Hierarki Jabatan", "q": "Seorang jaksa yang menduduki jabatan fungsional Jaksa menurut UU 20/2023 termasuk kelompok jabatan…", "o": ["pimpinan tinggi", "pengawas", "manajerial", "nonmanajerial", "administrator"], "a": 3, "e": "UU 20/2023 mengelompokkan jabatan menjadi manajerial (JPT, administrator, pengawas) dan nonmanajerial (fungsional dan pelaksana). Jaksa fungsional = nonmanajerial."}, {"g": "Hierarki Jabatan", "q": "Menurut UU 20/2023, yang termasuk jabatan manajerial adalah…", "o": ["hanya jabatan pimpinan tinggi", "jabatan fungsional keahlian dan keterampilan", "jabatan pelaksana dan jabatan pengawas", "jabatan fungsional dan jabatan pelaksana", "jabatan pimpinan tinggi, administrator, dan pengawas"], "a": 4, "e": "Jabatan manajerial menurut UU 20/2023: JPT, administrator, pengawas. Fungsional dan pelaksana adalah nonmanajerial."}, {"g": "Angka Kepegawaian", "q": "Seorang PNS tidak masuk kerja tanpa alasan yang sah secara kumulatif 15 hari kerja dalam satu tahun. Hukuman disiplin menurut PP 94/2021 adalah…", "o": ["pemotongan tunjangan kinerja 25% selama 9 bulan", "penurunan jabatan selama 12 bulan", "teguran tertulis", "pernyataan tidak puas secara tertulis", "pemotongan tunjangan kinerja 25% selama 6 bulan"], "a": 0, "e": "PP 94/2021, tidak masuk kumulatif: 11–13 hari = potong tukin 25% 6 bulan; 14–16 hari = 9 bulan; 17–20 hari = 12 bulan. Jadi 15 hari = 9 bulan."}, {"g": "Angka Kepegawaian", "q": "Setiap PNS berhak dan wajib mengembangkan kompetensinya sekurang-kurangnya…", "o": ["10 jam pelajaran per tahun", "20 jam pelajaran per tahun", "30 jam pelajaran per tahun", "40 jam pelajaran per tahun", "12 jam pelajaran per tahun"], "a": 1, "e": "PP 11/2017: pengembangan kompetensi minimal 20 jam pelajaran (JP) per tahun untuk setiap PNS."}, {"g": "Angka Kepegawaian", "q": "Kenaikan pangkat reguler diberikan kepada PNS yang telah sekurang-kurangnya… dalam pangkat terakhir.", "o": ["2 tahun", "3 tahun", "4 tahun", "5 tahun", "6 tahun"], "a": 2, "e": "PP 99/2000 jo. PP 12/2002: kenaikan pangkat reguler minimal 4 tahun dalam pangkat terakhir."}, {"g": "Pelayanan Publik", "q": "Menurut Pasal 21 UU 25/2009, standar pelayanan sekurang-kurangnya meliputi hal-hal berikut, kecuali…", "o": ["persyaratan", "jangka waktu penyelesaian", "biaya/tarif", "keuntungan penyelenggara", "produk pelayanan"], "a": 3, "e": "Standar pelayanan Pasal 21 UU 25/2009 meliputi persyaratan, prosedur, jangka waktu, biaya/tarif, produk pelayanan, sarana, kompetensi pelaksana, dan lain-lain. Keuntungan penyelenggara bukan komponennya."}, {"g": "Pelayanan Publik", "q": "Pengawasan eksternal penyelenggaraan pelayanan publik dilakukan oleh…", "o": ["Komisi Pemberantasan Korupsi", "Badan Kepegawaian Negara", "Dewan Perwakilan Rakyat", "Badan Pemeriksa Keuangan", "Ombudsman Republik Indonesia"], "a": 4, "e": "Ombudsman RI mengawasi penyelenggaraan pelayanan publik (UU 37/2008). BPK mengaudit keuangan negara; KPK menangani korupsi."}, {"g": "Pelayanan Publik", "q": "Berikut ini yang merupakan asas penyelenggaraan pelayanan publik menurut Pasal 4 UU 25/2009 adalah…", "o": ["keterbukaan", "persaingan antarpenyelenggara", "kerahasiaan prosedur", "prioritas bagi pejabat", "keuntungan instansi"], "a": 0, "e": "Pasal 4 UU 25/2009 memuat 12 asas, antara lain kepentingan umum, kepastian hukum, kesamaan hak, keterbukaan, dan akuntabilitas. Keuntungan instansi dan prioritas pejabat bukan asasnya."}, {"g": "Angka TSI", "q": "Renstra Kejaksaan 2025–2029 terdiri atas satu visi, lima misi, dan… tujuan.", "o": ["lima", "enam", "tujuh", "empat", "delapan"], "a": 1, "e": "Renstra Kejaksaan 2025–2029: 1 visi, 5 misi, 6 tujuan — naik tangga 1–5–6."}, {"g": "Angka TSI", "q": "Jumlah misi dalam Renstra Kejaksaan 2025–2029 adalah…", "o": ["empat", "enam", "lima", "tujuh", "tiga"], "a": 2, "e": "Misinya lima, tujuannya enam. Jangkar 1–5–6: visi 1, misi 5, tujuan 6."}, {"g": "Angka TSI", "q": "Visi Renstra Kejaksaan 2025–2029 adalah…", "o": ["Menjadi institusi penegakan hukum terdepan yang berorientasi pada pelayanan publik", "Mewujudkan penegakan hukum yang tegas dan tanpa pandang bulu", "Menjadi lembaga penegak hukum yang modern dan terpercaya di Asia Tenggara", "Menjadi Pelopor Penegakan Hukum yang Berkeadilan, Humanis, Akuntabel, Transparan, dan Modern dalam rangka mewujudkan Indonesia Maju menuju Indonesia Emas 2045", "Mewujudkan Kejaksaan yang profesional, berintegritas, dan berwibawa"], "a": 3, "e": "Visi resminya memuat lima kata kunci: Berkeadilan, Humanis, Akuntabel, Transparan, dan Modern — menuju Indonesia Emas 2045 (Peraturan Kejaksaan 4/2025)."}, {"g": "Angka TSI", "q": "Perpres 38/2010 tentang Organisasi dan Tata Kerja Kejaksaan RI telah diubah beberapa kali. Perubahan ketiganya adalah…", "o": ["Perpres 95/2018", "Perpres 29/2016", "Perpres 15/2021", "Perpres 45/2026", "Perpres 15/2024"], "a": 4, "e": "Urutannya: Perpres 29/2016 (kesatu) → 15/2021 (kedua) → 15/2024 (ketiga, membentuk Badan Pemulihan Aset) → 45/2026 (keempat, yang terakhir)."}, {"g": "Angka TSI", "q": "Perpres 45/2026 sebagai perubahan keempat atas Perpres 38/2010 mengatur antara lain…", "o": ["Kejaksaan Tinggi DKI Jakarta menjadi tipologi A+ dengan Kajati eselon I.b", "pengalihan pengelolaan Rupbasan ke Badan Pemulihan Aset", "pembentukan Direktorat E pada JAM Pidum", "sistem pemerintahan berbasis elektronik", "pembentukan Badan Pemulihan Aset"], "a": 0, "e": "Perpres 45/2026: Kejati DKI tipologi A menjadi A+, Kajatinya pejabat eselon I.b (JPT madya). BPA dibentuk Perpres 15/2024; Direktorat E ditambahkan Perka 3/2024."}, {"g": "Angka TSI", "q": "Peraturan Kejaksaan 3/2024 menambahkan satuan kerja baru di Kejaksaan Negeri, yaitu…", "o": ["Seksi Intelijen", "Seksi Pemulihan Aset dan Pengelolaan Barang Bukti", "Seksi Perdata dan Tata Usaha Negara", "Subbagian Pembinaan", "Seksi Tindak Pidana Khusus"], "a": 1, "e": "Perka 3/2024 (perubahan keempat PER-006) menambahkan antara lain Seksi Pemulihan Aset dan Pengelolaan Barang Bukti di Kejari dan Asisten Bidang Pemulihan Aset di Kejati."}, {"g": "Tri Krama Adhyaksa", "q": "Seorang jaksa menolak tawaran uang dari pihak berperkara, meskipun tidak ada seorang pun yang akan mengetahuinya. Sikap itu mencerminkan unsur Tri Krama Adhyaksa, yaitu…", "o": ["Adhi — kesempurnaan dalam bertugas", "Wicaksana — bijaksana dalam tutur kata dan tingkah laku", "Satya — kesetiaan yang bersumber pada rasa jujur", "Adhi — kecepatan menyelesaikan perkara", "Satya — keberanian mengambil risiko"], "a": 2, "e": "Menolak suap karena jujur dan setia pada kebenaran = Satya. Wicaksana soal kebijaksanaan menimbang; Adhi soal kesempurnaan mutu kerja."}, {"g": "Tri Krama Adhyaksa", "q": "Seorang jaksa memeriksa berkas perkara berulang kali, memastikan tidak ada satu pun alat bukti dan keterangan saksi yang terlewat sebelum menyusun dakwaan. Sikap itu mencerminkan…", "o": ["Satya — kesetiaan kepada pimpinan", "Satya — kesetiaan yang bersumber pada rasa jujur", "Wicaksana — bijaksana dalam tutur kata dan tingkah laku", "Adhi — kesempurnaan dalam bertugas", "Wicaksana — keberanian mengambil keputusan"], "a": 3, "e": "Ketuntasan dan kesempurnaan mutu kerja = Adhi. Satya soal kejujuran/kesetiaan; Wicaksana soal kebijaksanaan menimbang."}, {"g": "Tri Krama Adhyaksa", "q": "Seorang jaksa menunda menyampaikan keterangan kepada publik sampai seluruh fakta terverifikasi, agar tidak menimbulkan kegaduhan dan salah tafsir. Sikap itu mencerminkan…", "o": ["Adhi — ketelitian memeriksa berkas", "Satya — keberanian menyampaikan kebenaran", "Adhi — kesempurnaan dalam bertugas", "Satya — kesetiaan yang bersumber pada rasa jujur", "Wicaksana — bijaksana dalam tutur kata dan tingkah laku"], "a": 4, "e": "Hati-hati bertutur dan bertindak, menimbang dampak sebelum bicara = Wicaksana. Adhi soal kesempurnaan hasil kerja; Satya soal kejujuran."}];
 var LETTERS = ['A','B','C','D','E'];

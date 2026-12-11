@@ -2,36 +2,86 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:,"/>
 <title>Persiapan Wawancara UPKP — Ruang Belajar UPKP</title>
 <style>
-:root{--teal:#0f4c5c;--teal-dark:#0a3542;--gold:#c19a2e;--gold-soft:#f3e8c8;
---bg:#f7f4ee;--surface:#fff;--ink:#1f2a2e;--muted:#5c6b70;--line:#e3ddd2;
---radius:14px;--shadow:0 2px 10px rgba(15,76,92,.08);
---serif:Georgia,'Times New Roman',serif;
---sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+:root{
+  --bg:#fdf6f0; --surface:#fffdfb; --surface2:#f7ecdc; --ink:#3d2b2b; --muted:#6f574c; --line:#e9dac6;
+  --teal:#0f4c5c; --gold:#c98a2d; --gold-soft:#f6e3ba;
+  --ok:#1e7a3c; --okbg:#e3f2e1; --bad:#b3261e; --badbg:#fbe8e2;
+  --radius:22px;
+  --shadow:0 2px 6px rgba(61,43,43,.05),0 16px 36px -20px rgba(61,43,43,.25);
+  --shadow-lift:0 4px 10px rgba(61,43,43,.06),0 24px 46px -20px rgba(61,43,43,.32);
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Nunito Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1d1410; --surface:#2b1e16; --surface2:#3a2a1e; --ink:#f5ead9; --muted:#c6ad9a; --line:#4e3a2b;
+  --teal:#8ec9d8; --gold:#e2ab4f; --gold-soft:#4d3a15;
+  --ok:#82d198; --okbg:#1d3a22; --bad:#f0988d; --badbg:#43221b;
+  --shadow:0 2px 6px rgba(0,0,0,.35),0 16px 36px -20px rgba(0,0,0,.65);
+  --shadow-lift:0 4px 10px rgba(0,0,0,.4),0 24px 46px -20px rgba(0,0,0,.75); }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+html{font-size:17px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.62;
+  background:
+    radial-gradient(1100px 540px at 10% -6%, rgba(201,138,45,.15), transparent 60%),
+    radial-gradient(920px 500px at 106% 2%, rgba(15,76,92,.13), transparent 55%),
+    radial-gradient(820px 620px at 50% 116%, rgba(201,138,45,.09), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+@media (prefers-color-scheme: dark){
+  body{background:
+    radial-gradient(1100px 540px at 10% -6%, rgba(226,171,79,.10), transparent 60%),
+    radial-gradient(920px 500px at 106% 2%, rgba(142,201,216,.08), transparent 55%),
+    radial-gradient(820px 620px at 50% 116%, rgba(226,171,79,.06), transparent 60%),
+    var(--bg);
+  background-attachment:fixed}
+}
+::selection{background:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button,[role="button"],select,summary{min-height:48px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 96px}
 a{color:var(--teal)}
-.topbar{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
-.topbar .back{font-weight:700;text-decoration:none}
-.topbar h1{font-family:var(--serif);font-size:1.6rem;margin:0;color:var(--teal-dark)}
-.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 6px;border-radius:6px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 18px}
-.card h2{font-family:var(--serif);margin:0 0 10px;color:var(--teal-dark)}
-.card h3{margin:18px 0 6px;color:var(--teal)}
-.sub{color:var(--muted);margin:0 0 14px}
-.pitch{background:#f7f4ee;border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 10px 10px 0;font-style:italic}
-ol,ul{margin:6px 0 12px;padding-left:22px}
-li{margin:4px 0}
-.q{font-weight:800;color:var(--teal-dark);margin:16px 0 4px}
-.a{margin:0 0 8px}
-.warn{background:#fbecee;border-left:4px solid #b23a48;padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
-.key{display:inline-block;background:var(--gold-soft);color:#6b5205;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:8px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--sans)}
-.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.topbar{display:flex;align-items:center;gap:8px 18px;margin:0;padding:40px 0 8px;flex-wrap:wrap}
+.topbar .back{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;padding:6px 4px}
+.topbar h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5.4vw,3rem);line-height:1.08;margin:0;letter-spacing:-.01em}
+.topbar h1 mark{background:var(--gold-soft);color:inherit;padding:0 .18em;border-radius:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px;margin:24px 0}
+.card h2{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.22rem;margin:24px 0 8px}
+.card p,.card li{max-width:68ch}
+.sub{color:var(--muted);margin:0 0 16px;font-size:1.02rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);background:var(--gold);color:#2b1c10;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;font-family:var(--sans);font-size:.95rem;min-height:48px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:640px){.card{padding:22px 16px}.topbar{padding-top:28px}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+.pitch{background:var(--surface2);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 12px 12px 0;font-style:italic}
+ol,ul{margin:8px 0 8px 20px;padding:0}
+li{margin:4px 0}
+.q{font-weight:800;font-size:1.05rem;margin:18px 0 4px}
+.a{margin:0 0 8px}
+.warn{background:var(--badbg);border:1px solid var(--bad);border-left:4px solid var(--bad);padding:13px 16px;border-radius:0 12px 12px 0;margin:14px 0;max-width:68ch}
+.key{display:inline-block;background:var(--gold-soft);color:var(--ink);font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:999px;margin:14px 0 4px}
+
+.text-size{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:2px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow-lift)}
+.text-size button{width:48px;height:48px;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-family:var(--sans);font-weight:800;cursor:pointer}
+.text-size button:hover{background:var(--surface2)}
+.text-size .ts-down{font-size:.85rem}
+.text-size .ts-up{font-size:1.1rem}
+
 </style>
 </head>
 <body>
@@ -138,6 +188,31 @@ li{margin:4px 0}
     </div>
   </div>
 </div>
+<div class="text-size" role="group" aria-label="Ukuran teks">
+  <button type="button" class="ts-down" id="tsDown" aria-label="Perkecil ukuran teks">A−</button>
+  <button type="button" class="ts-up" id="tsUp" aria-label="Perbesar ukuran teks">A+</button>
+</div>
+<script>
+(function(){
+  var KEY = 'upkp-text-size-v1', MIN = 15, MAX = 20, DEF = 17;
+  var size = DEF;
+  try {
+    var saved = parseInt(localStorage.getItem(KEY), 10);
+    if (saved >= MIN && saved <= MAX) size = saved;
+  } catch (e) {}
+  function apply() {
+    document.documentElement.style.fontSize = size + 'px';
+    try { localStorage.setItem(KEY, String(size)); } catch (e) {}
+  }
+  apply();
+  document.getElementById('tsDown').addEventListener('click', function(){
+    if (size > MIN) { size--; apply(); }
+  });
+  document.getElementById('tsUp').addEventListener('click', function(){
+    if (size < MAX) { size++; apply(); }
+  });
+})();
+</script>
 <script>
 (function(){
 var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';

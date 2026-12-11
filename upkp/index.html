@@ -156,6 +156,48 @@ footer li{margin:3px 0}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
+<style>
+:root{--muted:#6f574c}
+@media (prefers-color-scheme: dark){:root{--muted:#c6ad9a}}
+html{font-size:17px}
+body{font-size:1rem}
+section[id],footer[id]{scroll-margin-top:84px}
+nav.modules a{min-height:48px;padding:10px 18px;font-size:.94rem}
+button,[role="button"],select,summary{min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;font-size:.95rem;margin:4px 0}
+.flow button{min-height:56px;font-size:.94rem}
+.opts button{font-size:1rem;min-height:56px;padding:14px 16px}
+.opts button.correct::before{content:"✓  ";color:var(--ok);font-weight:800}
+.opts button.wrong::before{content:"✕  ";color:var(--bad);font-weight:800}
+.q p.qq{font-size:1.05rem}
+.fb{font-size:.97rem}
+section.module p,section.module li,.check-sec p,.check-sec li,.kisi p,.sim-panel p{max-width:68ch}
+.hero-meta{font-size:.88rem}
+.progress-box .row{font-size:.92rem}
+.pdots{font-size:.85rem}
+.pdot{padding:6px 12px}
+.kicker{font-size:.8rem}
+.quiz h4{font-size:.85rem}
+.callout{font-size:1rem}
+.callout b.t{font-size:.85rem}
+.tag{font-size:.8rem;padding:5px 11px}
+.flash-front small{font-size:.78rem}
+table{font-size:.94rem}
+th{font-size:.85rem}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(to right,var(--surface) 30%,transparent),linear-gradient(to left,var(--surface) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(61,43,43,.20),transparent),radial-gradient(farthest-side at 100% 50%,rgba(61,43,43,.20),transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
+.table-scroll table{margin:0;min-width:600px}
+.kisi{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:var(--radius);padding:26px 24px;margin:24px 0;box-shadow:var(--shadow)}
+.kisi h2{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+@media(max-width:640px){.kisi{padding:22px 16px}}
+.check-item{min-height:48px}
+.check-item input{width:24px;height:24px}
+
+.text-size{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:2px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow-lift)}
+.text-size button{width:48px;height:48px;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-family:var(--sans);font-weight:800;cursor:pointer}
+.text-size button:hover{background:var(--surface2)}
+.text-size .ts-down{font-size:.85rem}
+.text-size .ts-up{font-size:1.1rem}
+</style>
 </head>
 <body>
 <div id="lape-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#fdf6f0;padding:24px;box-sizing:border-box">
@@ -213,7 +255,7 @@ footer li{margin:3px 0}
 <section class="kisi" id="kisi-kisi">
   <h2>Kisi-kisi resmi — Lampiran I SE JAM Pembinaan 04/C/Chk.1/11/2026</h2>
   <p class="sub">Jenis dan materi ujian penyesuaian kenaikan pangkat, disalin persis dari Lampiran I (hlm. 8). Metode CAT BKN, 100 soal, 90 menit, benar 5, salah/kosong 0.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Jenis Tes</th><th>Materi ujian</th><th>Jumlah Soal<br>(UPKP D3 s.d. S3)</th><th>Waktu<br>Pelaksanaan</th></tr>
     <tr><td rowspan="4"><strong>Tes Wawasan Kebangsaan</strong></td><td>Pancasila</td><td>10</td><td rowspan="13">90 menit</td></tr>
     <tr><td>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945</td><td>10</td></tr>
@@ -229,7 +271,7 @@ footer li{margin:3px 0}
     <tr><td rowspan="2"><strong>Tes Kompetensi Penunjang</strong></td><td>Bahasa Inggris</td><td>10</td></tr>
     <tr><td>Literasi Digital</td><td>5</td></tr>
     <tr><td colspan="2"><strong>Total</strong></td><td><strong>100</strong></td><td></td></tr>
-  </table>
+  </table></div>
   <p class="sub">Catatan: sel jumlah soal <strong>Perkantoran kosong di Lampiran I</strong> — total 100 soal tercapai tanpa perkantoran, jadi 0 soal untuk jenjang D-III s.d. S-3. Perkantoran hanya diujikan untuk jenjang SMP/SMA (di luar tabel ini).</p>
 </section>
 
@@ -249,14 +291,14 @@ footer li{margin:3px 0}
   <p class="kicker">Mulai dari sini — tenggat 7 Desember 2026</p>
   <h2>Checklist Administrasi UPKP</h2>
   <p class="sub">Centang yang sudah beres. Centang tersimpan di perangkat ini (localStorage). Dokumen di bawah mengikuti poin 4 Surat Biro Kepegawaian B-7349/C.4/Cp.2/12/2026. Atribusi sumber: IPK minimal 3,0 (S-2), Surat Izin Belajar, daftar 9 dokumen ini, dan semua tanggal di halaman ini (sosialisasi 3 Des, unggah 7 Des, ujian 14–17 Des, Sentra Sumut) HANYA ada di surat Biropeg — SE JAM Pembinaan tidak memuat daftar dokumen maupun jadwal.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th style="width:34%">Tanggal kunci</th><th>Isi</th></tr>
     <tr><td><strong>Kamis, 3 Des 2026 · 09.00 WIB</strong></td><td>Sosialisasi SE JAM Pembinaan 04/C/Chk.1/11/2026 + penjelasan teknis UPKP 2026, via Zoom — Meeting ID <strong>948 6843 2037</strong>, passcode <strong>Biropeg-3</strong>. Peserta dari Kejari: Kasubbag Pembinaan.</td></tr>
     <tr><td><strong>Senin, 7 Des 2026</strong></td><td>Batas akhir pengusulan &amp; unggah dokumen pendukung lewat MySimkari, diverifikasi berjenjang oleh satuan kerja pengusul dan divalidasi Biro Kepegawaian.</td></tr>
     <tr><td><strong>14–17 Des 2026</strong></td><td>Pelaksanaan UPKP — Faris di <strong>Sentra Kejati Sumatera Utara</strong> (wilayah Kejati Aceh, Sumut, Riau, Sumbar, Kepri). Sesi CAT persisnya (tanggal &amp; jam) <strong>belum terverifikasi</strong> — tanyakan di sosialisasi 3 Des.</td></tr>
     <tr><td><strong>Kontak admin</strong></td><td>Bagian Pengembangan Pegawai, Biro Kepegawaian — WA <strong>0852-2095-2026</strong>.</td></tr>
-  </table>
-  <p><span class="check-count" id="checkCount">0 dari 13 selesai</span> &nbsp;·&nbsp; <button type="button" class="btn ghost" id="checkReset" style="padding:6px 12px;min-height:0;font-size:.85rem">Reset centang</button></p>
+  </table></div>
+  <p><span class="check-count" id="checkCount">0 dari 13 selesai</span> &nbsp;·&nbsp; <button type="button" class="btn ghost" id="checkReset" style="padding:12px 20px">Reset centang</button></p>
   <h3>Dokumen pendukung — poin 4 surat</h3>
   <label class="check-item"><input type="checkbox" data-ck="a"><span><b>a. Surat usulan dari Kepala Kejaksaan Tinggi</b><small>Diurus lewat Kejati Aceh — pastikan namamu masuk daftar usulan sebelum 7 Des.</small></span></label>
   <label class="check-item"><input type="checkbox" data-ck="b"><span><b>b. Surat Rekomendasi dari Kepala Kejaksaan Tinggi (format terlampir di surat)</b><small>Formatnya ada di lampiran surat Biropeg (hlm. 4 PDF) — ditandatangani Kajati.</small></span></label>
@@ -1076,6 +1118,31 @@ refreshProgress();
 })();
 </script>
 
+<div class="text-size" role="group" aria-label="Ukuran teks">
+  <button type="button" class="ts-down" id="tsDown" aria-label="Perkecil ukuran teks">A−</button>
+  <button type="button" class="ts-up" id="tsUp" aria-label="Perbesar ukuran teks">A+</button>
+</div>
+<script>
+(function(){
+  var KEY = 'upkp-text-size-v1', MIN = 15, MAX = 20, DEF = 17;
+  var size = DEF;
+  try {
+    var saved = parseInt(localStorage.getItem(KEY), 10);
+    if (saved >= MIN && saved <= MAX) size = saved;
+  } catch (e) {}
+  function apply() {
+    document.documentElement.style.fontSize = size + 'px';
+    try { localStorage.setItem(KEY, String(size)); } catch (e) {}
+  }
+  apply();
+  document.getElementById('tsDown').addEventListener('click', function(){
+    if (size > MIN) { size--; apply(); }
+  });
+  document.getElementById('tsUp').addEventListener('click', function(){
+    if (size < MAX) { size++; apply(); }
+  });
+})();
+</script>
 <script>
 (function(){
 var HASH='4e533dd40116d43b0b2926d0b4f49958849c4f6c8ec3c1f685e8e8e872b344da';
