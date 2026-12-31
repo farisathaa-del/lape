@@ -3,16 +3,16 @@
 // offline); aset game same-origin (js/css/glb/png/svg/font lokal) cache-first
 // dengan penyegaran latar. PENTING: request lintas origin (API GAS, Firebase)
 // TIDAK pernah dicegat/di-cache — data tabungan selalu segar dari server.
-const CACHE_NAME = 'paradise-falls-deploy2';
+const CACHE_NAME = 'paradise-falls-deploy3';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
+  './icons/icon-192.png.b64.txt',
+  './icons/icon-512.png.b64.txt',
+  './icons/icon-maskable-512.png.b64.txt',
+  './icons/apple-touch-icon.png.b64.txt',
 ];
 
 
