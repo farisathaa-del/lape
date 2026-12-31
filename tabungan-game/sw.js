@@ -3,7 +3,7 @@
 // offline); aset game same-origin (js/css/glb/png/svg/font lokal) cache-first
 // dengan penyegaran latar. PENTING: request lintas origin (API GAS, Firebase)
 // TIDAK pernah dicegat/di-cache — data tabungan selalu segar dari server.
-const CACHE_NAME = 'paradise-falls-deploy4';
+const CACHE_NAME = 'paradise-falls-deploy5';
 const SHELL_ASSETS = [
   './',
   './index.html',
