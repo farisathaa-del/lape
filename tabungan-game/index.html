@@ -625,6 +625,15 @@
         Safa menunggu di luar saat Faris di dalam rumah. Budget tetap
         di bawah 50 draw call dan 100 rb segitiga.</li>
   </ul>
+  <h3>Visual V1 tanah, tebing &amp; air</h3>
+  <p>Tahap pertama urutan visual V1–V5 dari riset Animal Crossing
+     (fokus diorama &amp; aset): material tebing lukis tangan satu
+     tekstur bersama untuk batas dunia dan tebing piknik, bibir
+     rumput menggantung di semua tepi ketinggian, tepian krem di
+     kaki tebing, tepi danau, dan jalan setapak, danau
+     semi-transparan beranimasi UV, air terjun berbusa. Tambahan
+     5 draw call, budget tetap di bawah 50 draw call dan 100 rb
+     segitiga; mekanik 0.03 utuh.</p>
   <h3>Versi 0.03 setor asli + mancing</h3>
   <p>Tema 0.03 setor dari dalam dunia: loop inti utuh dan ada alasan
      santai untuk mampir tiap hari. Setor asli dibuka dari panel
@@ -1123,6 +1132,16 @@
   <p class="sub">Siang dan malam fungsi sama persis — malam hanya lebih
      hangat lampunya. Hujan lembut membantu taman tumbuh.</p>
 
+  <h3>Visual V1 · tanah, tebing &amp; air</h3>
+  <p class="sub">Tahap visual pertama dari riset Animal Crossing,
+     murni tampilan tanpa mengubah mekanik: tebing batas dunia dan
+     tebing piknik kini bertekstur tanah bergaris vertikal dengan
+     strata berlapis seperti kue, bibir rumputnya menggantung
+     melewati muka tebing, kaki tebing dan tepi jalan bertepian
+     krem, danau semi-transparan beriak pelan dengan cincin busa,
+     dan air terjun berbusa berdenyut di kaki dan langkan
+     tengahnya. Rumah tetap rumah Up; setor, mancing, sinkron, dan
+     data asli tidak berubah.</p>
   <h3>Versi 0.03 · setor dari dalam dunia + mancing</h3>
   <p class="sub">Loop inti akhirnya utuh: setor Rp100.000 langsung dari
      game dengan bukti gambar wajib dan love note opsional, tercatat
@@ -1442,8 +1461,8 @@
       var v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
       return v - Math.floor(v);
     }
-    var tones = ['rgba(111,174,82,0.20)', 'rgba(143,212,115,0.24)',
-      'rgba(255,255,255,0.30)', 'rgba(95,158,72,0.16)'];
+    var tones = ['rgba(111,191,106,0.26)', 'rgba(143,212,115,0.30)',
+      'rgba(255,255,255,0.32)', 'rgba(76,153,80,0.22)'];
     for (var i = 0; i < 130; i++) {
       var px = rnd(i, 1) * 256, py = rnd(i, 2) * 256;
       var s = 8 + rnd(i, 3) * 15, a = rnd(i, 4) * Math.PI * 2;
@@ -1497,6 +1516,206 @@
     geo.setAttribute('color', new THREE.BufferAttribute(arr, 3));
     return geo;
   }
+
+  // ---------- Visual V1: tanah, tebing & air ----------
+  // Tahap visual pertama urutan riset Animal Crossing: tebing tanah
+  // bertekstur garis vertikal + strata seperti kue berlapis, bibir
+  // rumput menggantung, tepian krem, danau semi-transparan
+  // beranimasi, air terjun berbusa. Satu material tebing + satu
+  // material air dipakai bersama (tambahan 5 draw call), mekanik
+  // 0.03 tidak disentuh. Palet riset: tanah #c98d54, krem #f7e8c8,
+  // air #7ec8e3, rumput #6fbf6a/#4c9950.
+  var cliffGeos = [];  // muka tebing ber-UV, digabung jadi 1 mesh
+  var waterGeos = [];  // permukaan danau + aliran kap, 1 mesh
+  var foamPuffs = [];  // {mesh, ph} gumpalan busa berdenyut
+  function v1rnd(i, k) {
+    var v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  }
+  function xform(geo, x, y, z, ry, sx, sy, sz) {
+    var m = new THREE.Matrix4().compose(
+      new THREE.Vector3(x, y, z),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry || 0, 0)),
+      new THREE.Vector3(sx == null ? 1 : sx, sy == null ? 1 : sy, sz == null ? 1 : sz));
+    geo.applyMatrix4(m);
+    return geo;
+  }
+  // Tekstur tebing lukis tangan: garis vertikal tanah, pita strata
+  // bergelombang, kerikil, sorotan krem di bibir atas. Satu ubin =
+  // 3,4 m lebar x 2,8 m tinggi, mulus diulang kedua arah.
+  var cliffTex = (function () {
+    var cv = document.createElement('canvas');
+    cv.width = cv.height = 256;
+    var x = cv.getContext('2d');
+    var grad = x.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#e6b06a');
+    grad.addColorStop(0.55, '#dfa35c');
+    grad.addColorStop(1, '#d1934c');
+    x.fillStyle = grad;
+    x.fillRect(0, 0, 256, 256);
+    // Pita strata: garis gelap bergelombang + sorotan krem di atasnya.
+    [58, 122, 186].forEach(function (by, bi) {
+      for (var o = -1; o <= 1; o++) {
+        x.beginPath();
+        for (var px = 0; px <= 256; px += 16) {
+          var py = by + o * 256 + Math.sin(px * 0.045 + bi * 2.1) * 5;
+          if (px === 0) x.moveTo(px, py); else x.lineTo(px, py);
+        }
+        x.strokeStyle = 'rgba(247,232,200,0.22)';
+        x.lineWidth = 9;
+        x.stroke();
+        x.beginPath();
+        for (var qx = 0; qx <= 256; qx += 16) {
+          var qy = by + 9 + o * 256 + Math.sin(qx * 0.045 + bi * 2.1) * 5;
+          if (qx === 0) x.moveTo(qx, qy); else x.lineTo(qx, qy);
+        }
+        x.strokeStyle = 'rgba(158,100,50,0.26)';
+        x.lineWidth = 14;
+        x.stroke();
+      }
+    });
+    // Garis vertikal tanah (ciri tebing ACNH), bergoyang lembut.
+    var streakCols = ['rgba(150,95,45,0.18)', 'rgba(242,194,124,0.22)',
+      'rgba(122,74,34,0.14)', 'rgba(201,141,84,0.26)'];
+    for (var i = 0; i < 30; i++) {
+      var sx = v1rnd(i, 21) * 256, sw = 5 + v1rnd(i, 22) * 9;
+      var sway = (v1rnd(i, 23) - 0.5) * 14;
+      x.strokeStyle = streakCols[i % streakCols.length];
+      x.lineWidth = sw;
+      x.lineCap = 'round';
+      for (var ox = -1; ox <= 1; ox++) {
+        x.beginPath();
+        x.moveTo(sx + ox * 256, -12);
+        x.bezierCurveTo(sx + ox * 256 + sway, 80,
+          sx + ox * 256 - sway, 176, sx + ox * 256 + sway * 0.4, 268);
+        x.stroke();
+      }
+    }
+    // Kerikil dan bintik tanah.
+    for (var d = 0; d < 110; d++) {
+      var dx = v1rnd(d, 24) * 256, dy = v1rnd(d, 25) * 256;
+      var dr = 1.4 + v1rnd(d, 26) * 3.4;
+      for (var ox2 = -1; ox2 <= 1; ox2++) for (var oy2 = -1; oy2 <= 1; oy2++) {
+        x.fillStyle = d % 3 ? 'rgba(140,88,42,0.24)' : 'rgba(247,232,200,0.38)';
+        x.beginPath();
+        x.ellipse(dx + ox2 * 256, dy + oy2 * 256, dr, dr * 0.72,
+          v1rnd(d, 27) * 3, 0, Math.PI * 2);
+        x.fill();
+      }
+    }
+    // Sorotan bibir atas + bayangan kaki.
+    x.fillStyle = 'rgba(247,232,200,0.35)';
+    x.fillRect(0, 0, 256, 7);
+    var foot = x.createLinearGradient(0, 224, 0, 256);
+    foot.addColorStop(0, 'rgba(110,66,30,0)');
+    foot.addColorStop(1, 'rgba(110,66,30,0.34)');
+    x.fillStyle = foot;
+    x.fillRect(0, 224, 256, 32);
+    var tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  })();
+  // Rok muka tebing: pita quad mengelilingi kontur tertutup dengan
+  // UV jarak keliling/ketinggian mutlak supaya strata sejajar antar
+  // tebing. bot/top = [[x,y,z],...] sejajar; normal diarahkan keluar
+  // (wantOut) atau ke dalam menghadap pemain (tebing batas dunia).
+  function cliffSkirt(bot, top, center, wantOut) {
+    var pos = [], nor = [], uv = [], dist = 0, n = bot.length;
+    for (var i = 0; i < n; i++) {
+      var j = (i + 1) % n;
+      var b0 = bot[i], b1 = bot[j], t0 = top[i], t1 = top[j];
+      var seg = Math.hypot(b1[0] - b0[0], b1[2] - b0[2]);
+      var ex = (b1[0] - b0[0]) / (seg || 1), ez = (b1[2] - b0[2]) / (seg || 1);
+      var nx = ez, nz = -ex;
+      var mx = (b0[0] + b1[0]) / 2 - center[0];
+      var mz = (b0[2] + b1[2]) / 2 - center[1];
+      if ((nx * mx + nz * mz > 0) !== wantOut) { nx = -nx; nz = -nz; }
+      var u0 = dist / 3.4, u1 = (dist + seg) / 3.4;
+      dist += seg;
+      var quad = [
+        [b0, u0, b0[1] / 2.8], [b1, u1, b1[1] / 2.8], [t1, u1, t1[1] / 2.8],
+        [b0, u0, b0[1] / 2.8], [t1, u1, t1[1] / 2.8], [t0, u0, t0[1] / 2.8]
+      ];
+      quad.forEach(function (v) {
+        pos.push(v[0][0], v[0][1], v[0][2]);
+        nor.push(nx, 0.12, nz);
+        uv.push(v[1], v[2]);
+      });
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv), 2));
+    cliffGeos.push(g);
+  }
+  // Tekstur air: bercak cahaya, riak busur putih, kilau titik.
+  // Digeser pelan di loop supaya danau terasa hidup.
+  var waterTex = (function () {
+    var cv = document.createElement('canvas');
+    cv.width = cv.height = 256;
+    var x = cv.getContext('2d');
+    x.fillStyle = '#79c6e6';
+    x.fillRect(0, 0, 256, 256);
+    function wrapped(fn) {
+      for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) {
+        x.save();
+        x.translate(ox * 256, oy * 256);
+        fn();
+        x.restore();
+      }
+    }
+    for (var i = 0; i < 22; i++) {
+      (function (i) {
+        var bx = v1rnd(i, 31) * 256, by = v1rnd(i, 32) * 256;
+        var br = 26 + v1rnd(i, 33) * 52;
+        wrapped(function () {
+          x.fillStyle = i % 2 ? 'rgba(168,224,242,0.22)' : 'rgba(63,158,196,0.16)';
+          x.beginPath();
+          x.ellipse(bx, by, br, br * 0.55, v1rnd(i, 34) * 3, 0, Math.PI * 2);
+          x.fill();
+        });
+      })(i);
+    }
+    x.lineCap = 'round';
+    for (var r = 0; r < 38; r++) {
+      (function (r) {
+        var rx = v1rnd(r, 35) * 256, ry = v1rnd(r, 36) * 256;
+        var rr = 9 + v1rnd(r, 37) * 22, a0 = v1rnd(r, 38) * 6.28;
+        wrapped(function () {
+          x.strokeStyle = 'rgba(255,255,255,0.45)';
+          x.lineWidth = 3;
+          x.beginPath();
+          x.ellipse(rx, ry, rr, rr * 0.42, 0, a0, a0 + 1.5 + v1rnd(r, 39));
+          x.stroke();
+        });
+      })(r);
+    }
+    for (var s = 0; s < 70; s++) {
+      (function (s) {
+        var sx = v1rnd(s, 40) * 256, sy = v1rnd(s, 41) * 256;
+        wrapped(function () {
+          x.fillStyle = 'rgba(255,255,255,0.75)';
+          x.beginPath();
+          x.ellipse(sx, sy, 2.6, 1.4, 0, 0, Math.PI * 2);
+          x.fill();
+        });
+      })(s);
+    }
+    var tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  })();
+  var waterMat = new THREE.MeshStandardMaterial({
+    map: waterTex, transparent: true, opacity: 0.88,
+    roughness: 0.22, metalness: 0, depthWrite: false
+  });
+  var foamMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 0.62, depthWrite: false
+  });
   // Jalan setapak tanah berkelok: taman -> gerbang taman -> rumah ->
   // selatan sudut pagar -> piknik. Pita kurva bertekstur tanah/batu
   // halus, lebar proporsional avatar dan bergelombang organik, tepi
@@ -1585,12 +1804,13 @@
     dirtTex.anisotropy = 4;
 
     // Profil melintang: [faktor offset, alpha, tint RGB] — inti padat,
-    // tepi memudar hijau menyatu rumput.
+    // garis tepian krem (V1, bingkai diorama) lalu memudar hijau
+    // menyatu rumput.
     var PROFILE = [
-      [-1.38, 0, 0.78, 0.88, 0.66], [-1.12, 0.55, 0.9, 0.94, 0.78],
-      [-0.82, 0.94, 0.99, 0.97, 0.9],
-      [0.82, 0.94, 0.99, 0.97, 0.9], [1.12, 0.55, 0.9, 0.94, 0.78],
-      [1.38, 0, 0.78, 0.88, 0.66]
+      [-1.38, 0, 0.8, 0.9, 0.68], [-1.14, 0.42, 0.97, 0.95, 0.84],
+      [-0.98, 0.8, 1.05, 1.0, 0.9], [-0.8, 0.95, 0.99, 0.97, 0.9],
+      [0.8, 0.95, 0.99, 0.97, 0.9], [0.98, 0.8, 1.05, 1.0, 0.9],
+      [1.14, 0.42, 0.97, 0.95, 0.84], [1.38, 0, 0.8, 0.9, 0.68]
     ];
     function smooth(a, b, x) {
       var t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -2886,15 +3106,36 @@
     }
     function cliffTier(cx, cz, rx, rz, h, hex) {
       cliffSlab(cx, cz, rx, rz, 0, h, hex);
-      // Garis strata di muka depan tebing.
-      yBox(yardFlat, cx - rx * 0.12, h * 0.44, cz + rz + 0.03, rx * 1.5, 0.2, 0.07, 0xc9853f);
-      yBox(yardFlat, cx + rx * 0.18, h * 0.72, cz + rz + 0.03, rx * 1.15, 0.18, 0.07, 0xc9853f);
-      // Kap rumput menjorok + scallop di bibir depan.
-      cliffSlab(cx, cz, rx + 0.24, rz + 0.24, h - 0.06, 0.54, 0x5cb85e);
-      for (var sc = 0; sc < 3; sc++) {
-        yIco(yardFlat, cx - rx + 0.9 + sc * (rx - 0.9), h + 0.02,
-          cz + rz + 0.22, 0.58, sc % 2 ? 0x66c465 : 0x55b05a, 0.55);
+      // V1: muka tebing bertekstur garis vertikal + strata (rok
+      // mengelilingi kontur, sedikit di luar massa slab).
+      var contour = roundedRectShape(rx + 0.05, rz + 0.05,
+        Math.min(rx, rz) * 0.55).getPoints(10);
+      if (contour.length > 1 &&
+          Math.hypot(contour[0].x - contour[contour.length - 1].x,
+            contour[0].y - contour[contour.length - 1].y) < 0.01) {
+        contour.pop();
       }
+      var bot = [], top = [];
+      contour.forEach(function (p) {
+        bot.push([cx + p.x, -0.05, cz - p.y]);
+        top.push([cx + p.x, h - 0.02, cz - p.y]);
+      });
+      cliffSkirt(bot, top, [cx, cz], true);
+      // Bibir rumput menggantung: lapisan bawah gelap menjorok lebih
+      // jauh dari kap, scallop menjuntai di muka depan dan samping.
+      cliffSlab(cx, cz, rx + 0.36, rz + 0.36, h - 0.2, 0.18, 0x4c7a3f);
+      cliffSlab(cx, cz, rx + 0.24, rz + 0.24, h - 0.06, 0.54, 0x5cb85e);
+      for (var sc = 0; sc < 5; sc++) {
+        yIco(yardFlat, cx - rx + 0.7 + sc * ((rx - 0.7) / 2), h - 0.04,
+          cz + rz + 0.34, 0.56, sc % 2 ? 0x66c465 : 0x55b05a, 0.58);
+      }
+      [-1, 1].forEach(function (side) {
+        for (var ss = 0; ss < 2; ss++) {
+          yIco(yardFlat, cx + side * (rx + 0.3), h - 0.04,
+            cz + rz - 0.8 - ss * (rz - 0.8), 0.52,
+            ss % 2 ? 0x55b05a : 0x66c465, 0.58);
+        }
+      });
       obstacles.push({ x: cx, z: cz, r: Math.min(rx, rz) + 1.0 });
       camBlockers.push({ x: cx, y: h / 2, z: cz, r: Math.max(rx, rz) * 0.85 });
     }
@@ -2902,8 +3143,18 @@
     cliffTier(45.8, -17.8, 4.0, 3.2, 5.6, 0xd9934a);
     cliffTier(46.2, -11.8, 3.2, 2.8, 3.9, 0xe2a55c);
     obstacles.push({ x: 40.2, z: -19.6, r: 1.6 }); // kaki air terjun
-    // Aliran di kap tebing menuju mulut air terjun + bunga kecil di kap.
-    yBox(yardFlat, 40.1, 7.66, -21.9, 1.7, 0.1, 3.4, 0x8fd8f2);
+    // Aliran di kap tebing menuju mulut air terjun: permukaan air
+    // beranimasi yang sama dengan danau, tepian krem di kedua sisi
+    // (V1; sebelumnya kotak biru tenggelam di dalam kap).
+    yBox(yardFlat, 39.14, 7.92, -21.95, 0.24, 0.16, 3.5, 0xf7e8c8);
+    yBox(yardFlat, 41.06, 7.92, -21.95, 0.24, 0.16, 3.5, 0xf7e8c8);
+    var streamGeo = new THREE.PlaneGeometry(1.72, 3.5);
+    streamGeo.rotateX(-Math.PI / 2);
+    var streamUv = streamGeo.getAttribute('uv');
+    for (var suv = 0; suv < streamUv.count; suv++) {
+      streamUv.setXY(suv, streamUv.getX(suv) * 0.8, streamUv.getY(suv) * 1.8);
+    }
+    waterGeos.push(xform(streamGeo, 40.1, 7.93, -21.95, 0, 1, 1, 1));
     [[38.6, -25.6, 0xe94f4f], [43.8, -25.2, 0xf2c94c], [45.2, -20.6, 0xeb6fb0]
     ].forEach(function (f) {
       yIco(yardFlat, f[0], 7.85, f[1], 0.16, f[2], 1.1);
@@ -2925,9 +3176,23 @@
         g.rotateX(-Math.PI / 2);
         yAdd(yardFlat, g, hex, 37.9 + (ox || 0), y, -16.9 + (oz || 0), -0.35, rx, 1, rz);
       }
-      pondDisc(4.95, 3.75, 0xeaddba, 0.055);
-      pondDisc(4.6, 3.4, 0x7fd4f2, 0.07);
-      pondDisc(3.1, 2.1, 0xa8e6f5, 0.082, -0.8, 0.55);
+      // V1: tepian krem lebar, dasar biru dalam, permukaan air
+      // semi-transparan beranimasi di atasnya, cincin busa di tepi.
+      pondDisc(5.05, 3.85, 0xf7e8c8, 0.055);
+      pondDisc(4.62, 3.42, 0x2e8fbf, 0.062);
+      var pondGeo = new THREE.CircleGeometry(1, 30);
+      pondGeo.rotateX(-Math.PI / 2);
+      var pondUv = pondGeo.getAttribute('uv');
+      for (var puv = 0; puv < pondUv.count; puv++) {
+        pondUv.setXY(puv, pondUv.getX(puv) * 2.4, pondUv.getY(puv) * 2.4);
+      }
+      waterGeos.push(xform(pondGeo, 37.9, 0.088, -16.9, -0.35, 4.58, 1, 3.38));
+      var foamRingGeo = new THREE.RingGeometry(0.935, 1.0, 42);
+      foamRingGeo.rotateX(-Math.PI / 2);
+      var foamRing = new THREE.Mesh(
+        xform(foamRingGeo, 37.9, 0.098, -16.9, -0.35, 4.66, 1, 3.46), foamMat);
+      foamRing.renderOrder = 3;
+      scene.add(foamRing);
       [[35.9, -15.3], [37.4, -14.9]].forEach(function (sp) {
         yIco(yardFlat, sp[0], 0.1, sp[1], 0.3, 0xffffff, 0.18);
       });
@@ -2952,16 +3217,32 @@
       var cv = document.createElement('canvas');
       cv.width = 128; cv.height = 256;
       var x = cv.getContext('2d');
-      x.fillStyle = 'rgba(126,206,240,0.92)';
+      // V1: lembar air lebih pekat di tengah, busa putih rapat di
+      // tepi dan kaki lembar.
+      var fallGrad = x.createLinearGradient(0, 0, 128, 0);
+      fallGrad.addColorStop(0, 'rgba(190,236,250,0.95)');
+      fallGrad.addColorStop(0.5, 'rgba(86,182,232,0.95)');
+      fallGrad.addColorStop(1, 'rgba(190,236,250,0.95)');
+      x.fillStyle = fallGrad;
       x.fillRect(0, 0, 128, 256);
-      for (var i = 0; i < 26; i++) {
+      for (var i = 0; i < 40; i++) {
         var sx = (i * 37) % 128;
-        x.strokeStyle = i % 3 ? 'rgba(255,255,255,0.75)' : 'rgba(190,236,250,0.9)';
+        x.strokeStyle = i % 3 ? 'rgba(255,255,255,0.8)' : 'rgba(210,244,253,0.95)';
         x.lineWidth = 2 + (i % 3);
+        x.lineCap = 'round';
         x.beginPath();
         x.moveTo(sx, -10);
         x.bezierCurveTo(sx + 5, 70, sx - 5, 170, sx + 3, 266);
         x.stroke();
+      }
+      for (var f = 0; f < 90; f++) {
+        var fx = v1rnd(f, 51) * 128;
+        var fy = 196 + v1rnd(f, 52) * 60;
+        x.fillStyle = 'rgba(255,255,255,' + (0.5 + v1rnd(f, 53) * 0.5) + ')';
+        x.beginPath();
+        x.ellipse(fx, fy, 3 + v1rnd(f, 54) * 7, 2 + v1rnd(f, 55) * 4,
+          0, 0, Math.PI * 2);
+        x.fill();
       }
       waterfallTex = new THREE.CanvasTexture(cv);
       waterfallTex.wrapS = waterfallTex.wrapT = THREE.RepeatWrapping;
@@ -2991,6 +3272,27 @@
         waterfallMat);
       falls.renderOrder = 2;
       scene.add(falls);
+      // V1: gumpalan busa berdenyut di kaki air terjun dan langkan
+      // tengah (2 mesh, denyut di loop bersama animasi air).
+      function foamCluster(cx, cy, cz, blobs, ph) {
+        var geos = blobs.map(function (b) {
+          var g = new THREE.SphereGeometry(b[3], 9, 7);
+          return xform(g, b[0], b[1], b[2], 0, 1, 0.42, 1);
+        });
+        var mesh = new THREE.Mesh(
+          THREE.BufferGeometryUtils.mergeGeometries(geos, false), foamMat);
+        mesh.position.set(cx, cy, cz);
+        mesh.renderOrder = 3;
+        scene.add(mesh);
+        foamPuffs.push({ mesh: mesh, ph: ph });
+      }
+      foamCluster(39.8, 0.1, -18.0, [
+        [0, 0.05, 0, 0.95], [0.85, 0.02, 0.4, 0.62], [-0.8, 0.02, 0.35, 0.58],
+        [0.3, 0.1, -0.45, 0.55], [-0.35, 0.08, -0.4, 0.48]
+      ], 0);
+      foamCluster(40.1, 3.92, -19.1, [
+        [0, 0.03, 0, 0.68], [0.55, 0.0, 0.25, 0.45], [-0.5, 0.0, 0.2, 0.42]
+      ], 1.9);
       // Langkan rumput + buih di tingkat tengah.
       yAdd(yardFlat, new THREE.CylinderGeometry(1, 0.82, 1, 8), 0x5cb85e,
         40.05, 3.72, -19.85, 0, 2.0, 0.34, 0.95);
@@ -3634,9 +3936,12 @@
     ringCorner(-39, -21, Math.PI);
     function ringH(i) { return 1 + 0.12 * Math.sin(i * 2.3); }
     (function () {
+      // V1: profil berbibir rumput menggantung — kap menjorok ke
+      // dalam melewati muka tebing (titik 0,28) dengan sisi bawah
+      // gelap, kaki tepian krem. Muka tanahnya sendiri digambar rok
+      // bertekstur di bawah, bukan pita warna polos lagi.
       var profile = [[-0.55, 0.02], [-0.18, 0.14], [0.55, 1.58],
-        [0.98, 1.8], [2.7, 1.88], [5.4, 0.02]];
-      var faceTones = [0xdd9a52, 0xd9934a, 0xe2a55c];
+        [0.28, 1.74], [0.98, 1.86], [2.7, 1.88], [5.4, 0.02]];
       var capTones = [0x5cb85e, 0x66c465, 0x55b05a];
       var pos = [], col = [], cTmp = new THREE.Color();
       function ringPt(i, k) {
@@ -3647,10 +3952,11 @@
       }
       for (var i = 0; i < ring.length; i++) {
         for (var k = 0; k < profile.length - 1; k++) {
-          var hex = k === 0 ? 0xc9a06b
-            : k === 1 ? faceTones[i % 3]
-            : k === 2 ? capTones[i % 3]
-            : k === 3 ? capTones[(i + 1) % 3] : 0x6db457;
+          if (k === 1) continue; // muka tebing = rok bertekstur V1
+          var hex = k === 0 ? 0xf7e8c8
+            : k === 2 ? 0x4c7a3f
+            : k === 3 ? capTones[i % 3]
+            : k === 4 ? capTones[(i + 1) % 3] : 0x6db457;
           cTmp.setHex(hex);
           var a = ringPt(i, k), b = ringPt(i + 1, k);
           var c = ringPt(i + 1, k + 1), d2 = ringPt(i, k + 1);
@@ -3667,13 +3973,35 @@
       g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 3));
       g.computeVertexNormals();
       yardFlat.push(g);
+      // Rok muka tebing bertekstur mengelilingi dunia, disisipi
+      // titik tiap ±1,6 m supaya garis vertikalnya tidak melar.
+      var bot = [], top = [];
+      for (var ri = 0; ri < ring.length; ri++) {
+        var ra = ring[ri], rb = ring[(ri + 1) % ring.length];
+        var segLen = Math.hypot(rb.x - ra.x, rb.z - ra.z);
+        var steps = Math.max(1, Math.round(segLen / 1.6));
+        for (var rs = 0; rs < steps; rs++) {
+          var rt = rs / steps;
+          var rx2 = ra.x + (rb.x - ra.x) * rt;
+          var rz2 = ra.z + (rb.z - ra.z) * rt;
+          var rnx = ra.nx + (rb.nx - ra.nx) * rt;
+          var rnz = ra.nz + (rb.nz - ra.nz) * rt;
+          var rnl = Math.hypot(rnx, rnz) || 1;
+          rnx /= rnl; rnz /= rnl;
+          var rh = ringH(ri) + (ringH((ri + 1) % ring.length) - ringH(ri)) * rt;
+          bot.push([rx2 - rnx * 0.2, 0.1, rz2 - rnz * 0.2]);
+          top.push([rx2 + rnx * 0.53, 1.58 * rh, rz2 + rnz * 0.53]);
+        }
+      }
+      cliffSkirt(bot, top, [0, 0], false);
     })();
-    // Scallop rumput di bibir tebing, pinus + bunga di atasnya, semak
-    // pagar alami di kakinya.
+    // Scallop rumput menjuntai di bibir tebing (V1: di ujung bibir
+    // menggantung, bukan di atas kap), pinus + bunga di atasnya,
+    // semak pagar alami di kakinya.
     ring.forEach(function (pt, i) {
       if (i % 2 === 0) {
-        yOcta(yardFlat, pt.x + pt.nx * 0.95, 1.8 * ringH(i), pt.z + pt.nz * 0.95,
-          0.72, i % 4 ? 0x66c465 : 0x55b05a, 0.5, 1.25, 1.25);
+        yOcta(yardFlat, pt.x + pt.nx * 0.3, 1.7 * ringH(i), pt.z + pt.nz * 0.3,
+          0.68, i % 4 ? 0x66c465 : 0x55b05a, 0.52, 1.25, 1.25);
       }
       if (i % 4 === 1) {
         yOcta(yardFlat, pt.x + pt.nx * 1.7, 1.98 * ringH(i), pt.z + pt.nz * 1.7,
@@ -3943,6 +4271,23 @@
   buildYard(yardCast, true, false);
   buildYard(yardFlat, false, false);
   buildYard(yardGlow, false, true);
+
+  // V1: muka tebing bertekstur + permukaan air, masing-masing 1 mesh.
+  if (cliffGeos.length) {
+    var cliffMesh = new THREE.Mesh(
+      THREE.BufferGeometryUtils.mergeGeometries(cliffGeos, false),
+      new THREE.MeshStandardMaterial({
+        map: cliffTex, roughness: 1, metalness: 0, side: THREE.DoubleSide
+      }));
+    cliffMesh.receiveShadow = true;
+    scene.add(cliffMesh);
+  }
+  if (waterGeos.length) {
+    var waterMesh = new THREE.Mesh(
+      THREE.BufferGeometryUtils.mergeGeometries(waterGeos, false), waterMat);
+    waterMesh.renderOrder = 2;
+    scene.add(waterMesh);
+  }
 
   // ---------- Tahap 9: bangun interior rumah ----------
   // Acuan golden3/interior-clean.png + acuan-interior: kursi Carl
@@ -11177,6 +11522,16 @@
       if (!reduced && waterfallMat) {
         waterfallMat.opacity = 0.84 + Math.sin(elapsed * 2.6) * 0.08;
         if (waterfallTex) waterfallTex.offset.y -= dt * 0.55; // air mengalir turun
+      }
+      // V1: danau bergeser pelan, busa berdenyut.
+      if (!reduced) {
+        waterTex.offset.x += dt * 0.014;
+        waterTex.offset.y += dt * 0.009;
+        foamMat.opacity = 0.6 + Math.sin(elapsed * 2.2) * 0.14;
+        foamPuffs.forEach(function (fp) {
+          var fs = 1 + Math.sin(elapsed * 2.6 + fp.ph) * 0.07;
+          fp.mesh.scale.set(fs, 1, fs);
+        });
       }
 
       // --- balon: lahir/terbang/menetap + goyangan pelan, ikut rumah di 104 ---
