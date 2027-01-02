@@ -646,6 +646,19 @@
      Semua digabung ke mesh lama tanpa draw call baru berarti;
      posisi, tabrakan gerbang, interaksi, dan mekanik setor tidak
      berubah.</p>
+  <h3>Visual V4 karakter, Safa &amp; prop</h3>
+  <p>Tahap keempat urutan visual riset Animal Crossing: Faris dan
+     Saiba digemukkan ke skala mainan dengan wajah, rambut, hijab,
+     dan kerah yang lebih terbaca dari kamera normal; Safa dibuat
+     ulang lebih besar dengan bulu pipi dan dada, telinga dan ekor
+     berujung jelas, mata serta ekspresi yang terbaca tanpa label.
+     Set prop inti diseragamkan bahasanya — bangku berlengan dan
+     berujung krem, lampu taman berbingkai, papan penunjuk bertepi
+     terang, peti bersilang, tong berstave — lalu dilengkapi ayunan
+     halaman yang bisa diketuk untuk berayun dan meja piknik
+     berbangku yang bisa diduduki. Posisi, tabrakan lama, data
+     tabungan, dan mekanik tidak berubah; dua benda baru punya
+     tabrakan dan interaksi sendiri.</p>
   <h3>Visual V2 pohon, bunga &amp; rumput</h3>
   <p>Tahap kedua urutan visual riset Animal Crossing: tiga varian
      pohon (buah, rindang termasuk sakura, cemara berscallop)
@@ -1418,6 +1431,7 @@
   var canGroup = null, canAnim = { t: 99 };
   var gardenCanGroup = null, gardenCanAnim = { t: 99 }; // penyiram pink taman (tahap 7)
   var picnicBasketHinge = null, picnicBasketState = { open: false, angle: 0 }; // keranjang piknik (tahap 8)
+  var swingPivot = null, swingState = { on: false, amp: 0.035 }; // ayunan halaman (visual V4)
   var waterfallMat = null, waterfallTex = null; // air terjun piknik (tahap 8)
   var streamMesh = null, fxPoints = null, fxState = { mode: null, t: 0, vel: [] };
   // Tahap 11: petak tulip taman dinamis (tumbuh bertahap + panen).
@@ -4528,6 +4542,287 @@
     }
   })();
 
+  // ---------- Visual V4: set prop inti ----------
+  // Satu bahasa bentuk untuk bangku, lampu taman, papan penunjuk,
+  // peti, dan tong yang sudah ada: gemuk, membulat, bertepi krem,
+  // terbaca dari kamera HP. Detailnya digabung ke mesh yard yang
+  // sama (nol draw call baru untuk prop lama); ayunan dan meja
+  // piknik adalah dua prop inti yang memang belum ada.
+  (function buildV4Props() {
+    function localPoint(cx, cz, ry, lx, lz) {
+      var cos = Math.cos(ry), sin = Math.sin(ry);
+      return [cx + lx * cos + lz * sin, cz - lx * sin + lz * cos];
+    }
+    function localBox(list, cx, cz, ry, lx, y, lz, sx, sy, sz, hex, extraRy) {
+      var p = localPoint(cx, cz, ry, lx, lz);
+      yBox(list, p[0], y, p[1], sx, sy, sz, hex, ry + (extraRy || 0));
+    }
+
+    // Bangku: sandaran tangan gemuk + ujung bilah krem di semua spot.
+    [[-5.7, -0.7, 0.45], [0, -13.55, 0], [-35.8, 11.8, -2.76],
+     [-27.4, 13.1, -2.08], [25.4, -14.2, 2.2], [-17.6, 15.9, Math.PI],
+     [20.6, 4.8, -2.74]].forEach(function (b) {
+      [-0.86, 0.86].forEach(function (lx) {
+        localBox(yardFlat, b[0], b[1], b[2], lx, 0.72, 0, 0.15, 0.09, 0.74, 0x8a623d);
+        localBox(yardFlat, b[0], b[1], b[2], lx, 0.58, 0.28, 0.11, 0.3, 0.11, 0x7a5233);
+        localBox(yardFlat, b[0], b[1], b[2], lx, 0.58, -0.28, 0.11, 0.3, 0.11, 0x7a5233);
+      });
+      [-0.99, 0.99].forEach(function (lx) {
+        [-0.22, 0, 0.22].forEach(function (lz) {
+          localBox(yardFlat, b[0], b[1], b[2], lx, 0.46, lz, 0.09, 0.13, 0.23, 0xf3e6c8);
+        });
+        [0.78, 1.02].forEach(function (hy) {
+          localBox(yardFlat, b[0], b[1], b[2], lx, hy, -0.34, 0.09, 0.21, 0.1, 0xf3e6c8);
+        });
+      });
+    });
+
+    // Lampu taman: alas krem, kerah emas, bingkai kaca, keranjang bunga.
+    function lampDetail(x, z, glassY) {
+      yCyl(yardFlat, x, 0.045, z, 0.23, 0.27, 0.09, 0xf3e6c8, 8);
+      yAdd(yardFlat, new THREE.TorusGeometry(0.105, 0.027, 6, 12), 0xf2c94c,
+        x, glassY - 0.29, z, 0, 1, 1, 1, Math.PI / 2, 0);
+      [[-0.165, -0.165], [0.165, -0.165], [-0.165, 0.165], [0.165, 0.165]].forEach(function (c) {
+        yBox(yardFlat, x + c[0], glassY, z + c[1], 0.04, 0.4, 0.04, 0x2f5d4a);
+      });
+      yBox(yardFlat, x + 0.16, glassY - 0.34, z, 0.34, 0.045, 0.045, 0x2f5d4a);
+      yCyl(yardFlat, x + 0.34, glassY - 0.48, z, 0.14, 0.095, 0.17, 0xb08954, 7);
+      yBall(yardFlat, x + 0.34, glassY - 0.36, z, 0.13, 0x55b05a, 0.72);
+      yOcta(yardFlat, x + 0.28, glassY - 0.29, z + 0.07, 0.055, 0xeb6fb0, 0.9);
+      yOcta(yardFlat, x + 0.41, glassY - 0.3, z - 0.05, 0.05, 0xf2c94c, 0.9);
+    }
+    [[-1.75, 4.4], [1.75, 4.4], [-25.8, 6.9], [-40.9, 6.3],
+     [-13.9, 4.6], [15.4, -4.2], [-3.1, 14.8]].forEach(function (lp) {
+      lampDetail(lp[0], lp[1], 1.66);
+    });
+    lampDetail(26.57, -12.28, 2.2); // lentera piknik
+
+    // Papan penunjuk: kerah tiang, tepi atas krem, paku, ujung panah.
+    [[-7.7, 11.4], [12.4, 4.9], [-2.6, 8.6], [-27.1, 11], [26.8, -9.2]].forEach(function (sp) {
+      yCyl(yardFlat, sp[0], 0.05, sp[1], 0.2, 0.24, 0.1, 0xf3e6c8, 7);
+      yAdd(yardFlat, new THREE.TorusGeometry(0.095, 0.024, 6, 11), 0xf2c94c,
+        sp[0], 0.88, sp[1], 0, 1, 1, 1, Math.PI / 2, 0);
+      yTuft(yardFlat, sp[0] + 0.34, sp[1] + 0.22, 0.72, sp[0] * 3);
+      yFlower(yardFlat, sp[0] - 0.34, sp[1] + 0.26, 0xeb6fb0, 0.72, 0);
+    });
+    [[-7.7, 11.4, [[-2.75, 1.32], [0.32, 1.05]]],
+     [12.4, 4.9, [[0.53, 1.32], [-2.93, 1.05]]]].forEach(function (sp) {
+      sp[2].forEach(function (bd) {
+        var dirx = Math.cos(bd[0]), dirz = -Math.sin(bd[0]);
+        yBox(yardFlat, sp[0] + dirx * 0.34, bd[1] + 0.125, sp[1] + dirz * 0.34,
+          0.94, 0.05, 0.085, 0xf3e6c8, bd[0]);
+        yOcta(yardFlat, sp[0] + dirx * 0.62, bd[1], sp[1] + dirz * 0.62,
+          0.035, 0x6e4f30, 1);
+      });
+    });
+    // Ujung panah krem papan percabangan halaman + atap papan spot.
+    yAdd(yardFlat, new THREE.ConeGeometry(0.15, 0.34, 4), 0xf3e6c8,
+      -3.42, 1.32, 8.86, 0.5, 1, 1, 0.45, 0, Math.PI / 2);
+    yAdd(yardFlat, new THREE.ConeGeometry(0.15, 0.34, 4), 0xf3e6c8,
+      -1.78, 1.05, 8.86, -0.5, 1, 1, 0.45, 0, -Math.PI / 2);
+    yBox(yardFlat, -27.1, 1.5, 11, 0.18, 0.09, 1.44, 0x8a623d);
+    yBox(yardFlat, 26.8, 1.5, -9.2, 1.44, 0.09, 0.18, 0x8a623d, -0.785);
+
+    // Tong: garis stave vertikal + band tengah + bibir krem.
+    function barrelDetail(x, z, topY) {
+      for (var i = 0; i < 8; i++) {
+        var a = i / 8 * Math.PI * 2 + 0.2;
+        yBox(yardFlat, x + Math.cos(a) * 0.455, 0.45, z + Math.sin(a) * 0.455,
+          0.04, 0.78, 0.04, 0x8a623d, -a);
+      }
+      yAdd(yardFlat, new THREE.TorusGeometry(0.465, 0.03, 6, 16), 0x6e4f30,
+        x, 0.48, z, 0, 1, 1, 1, Math.PI / 2, 0);
+      yAdd(yardFlat, new THREE.TorusGeometry(0.435, 0.033, 6, 16), 0xf3e6c8,
+        x, topY, z, 0, 1, 1, 1, Math.PI / 2, 0);
+    }
+    barrelDetail(6.4, -0.8, 0.93);
+    barrelDetail(-41.3, 12.6, 0.9);
+    barrelDetail(35.6, -7.2, 0.9);
+
+    // Peti: silang atas + sudut tebal. Peti dermaga yang sudah ada
+    // diperdetail, lalu tumpukan peti bunga di samping ayunan.
+    function crateDetail(cx, cz, ry, s, yBase) {
+      localBox(yardFlat, cx, cz, ry, 0, yBase + 0.6 * s, 0,
+        0.82 * s, 0.07 * s, 0.09 * s, 0x8a623d, 0.62);
+      localBox(yardFlat, cx, cz, ry, 0, yBase + 0.6 * s, 0,
+        0.82 * s, 0.07 * s, 0.09 * s, 0x8a623d, -0.62);
+      [[-0.37, -0.29], [0.37, -0.29], [-0.37, 0.29], [0.37, 0.29]].forEach(function (c) {
+        localBox(yardFlat, cx, cz, ry, c[0] * s, yBase + 0.29 * s, c[1] * s,
+          0.09 * s, 0.6 * s, 0.09 * s, 0x7a5233);
+      });
+      [-0.325, 0.325].forEach(function (lz) {
+        localBox(yardFlat, cx, cz, ry, 0, yBase + 0.3 * s, lz * s,
+          0.8 * s, 0.09 * s, 0.05 * s, 0xc9a06b);
+      });
+    }
+    var dockCrate = [DOCK.ax + DOCK.dx * 0.14 + DOCK.px * 0.55,
+                     DOCK.az + DOCK.dz * 0.14 + DOCK.pz * 0.55];
+    crateDetail(dockCrate[0], dockCrate[1], DOCK.ry + 0.18, 0.66, 0.3);
+    yBox(yardCast, -5.2, 0.29, 9.55, 0.78, 0.58, 0.62, 0xb08954, 0.32);
+    crateDetail(-5.2, 9.55, 0.32, 1, 0);
+    yBox(yardCast, -5.05, 0.79, 9.48, 0.56, 0.42, 0.45, 0xc9a06b, -0.18);
+    crateDetail(-5.05, 9.48, -0.18, 0.72, 0.58);
+    yFlower(yardFlat, -5.22, 9.5, 0xeb6fb0, 0.78, 0.98);
+    yFlower(yardFlat, -4.92, 9.62, 0xf2c94c, 0.68, 0.98);
+    obstacles.push({ x: -5.15, z: 9.55, r: 0.48 });
+
+    // Ayunan halaman: rangka A gemuk, dudukan berayun pelan, ketuk
+    // untuk mengayun lebih kencang / menenangkannya lagi.
+    var swingGroup = new THREE.Group();
+    swingGroup.position.set(-6.9, 0, 8.7);
+    swingGroup.rotation.y = 0.32;
+    var frameParts = [];
+    [-1.32, 1.32].forEach(function (lx) {
+      [-1, 1].forEach(function (side) {
+        yAdd(frameParts, new THREE.CylinderGeometry(0.075, 0.095, 2.42, 8),
+          0x8a623d, lx, 1.12, side * 0.48, 0, 1, 1, 1, -side * 0.4, 0);
+        var padGeo = new THREE.CircleGeometry(0.25, 9);
+        padGeo.rotateX(-Math.PI / 2);
+        yAdd(frameParts, padGeo, 0xf3e6c8, lx, 0.045, side * 0.94, 0, 1, 1, 0.82);
+      });
+      yAdd(frameParts, new THREE.CylinderGeometry(0.045, 0.045, 1.28, 7),
+        0xa87c4a, lx, 0.62, 0, 0, 1, 1, 1, Math.PI / 2, 0);
+      ySph(frameParts, lx, 2.28, 0, 0.13, 0xf2c94c, 1, 1, 1);
+      // Keranjang bunga gantung di kedua ujung palang.
+      yAdd(frameParts, new THREE.CylinderGeometry(0.018, 0.018, 0.34, 5),
+        0x6e4f30, lx * 0.88, 2.08, 0.3, 0, 1, 1, 1);
+      yAdd(frameParts, new THREE.CylinderGeometry(0.16, 0.11, 0.19, 8),
+        0xd97b5f, lx * 0.88, 1.84, 0.3, 0, 1, 1, 1);
+      yBall(frameParts, lx * 0.88, 1.98, 0.3, 0.16, 0x55b05a, 0.72);
+      yOcta(frameParts, lx * 0.88 - 0.09, 2.06, 0.38, 0.06, 0xeb6fb0, 0.9);
+      yOcta(frameParts, lx * 0.88 + 0.1, 2.05, 0.24, 0.055, 0xf2c94c, 0.9);
+    });
+    yAdd(frameParts, new THREE.CylinderGeometry(0.085, 0.085, 3.05, 9),
+      0xa87c4a, 0, 2.28, 0, 0, 1, 1, 1, 0, Math.PI / 2);
+    var frameMesh = new THREE.Mesh(
+      THREE.BufferGeometryUtils.mergeGeometries(frameParts, false),
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 }));
+    frameMesh.castShadow = true;
+    frameMesh.receiveShadow = true;
+    swingGroup.add(frameMesh);
+    swingPivot = new THREE.Group();
+    swingPivot.position.set(0, 2.2, 0);
+    var seatParts = [];
+    [-0.54, 0.54].forEach(function (lx) {
+      [-0.2, 0.2].forEach(function (lz) {
+        yAdd(seatParts, new THREE.CylinderGeometry(0.025, 0.025, 1.52, 6),
+          0xd9c8a8, lx, -0.76, lz, 0, 1, 1, 1);
+      });
+      yBox(seatParts, lx * 1.22, -1.28, 0, 0.09, 0.07, 0.62, 0x8a623d);
+      yBox(seatParts, lx, -1.3, -0.3, 0.08, 0.62, 0.08, 0x8a623d);
+    });
+    [-0.18, 0, 0.18].forEach(function (lz) {
+      yBox(seatParts, 0, -1.58, lz, 1.28, 0.09, 0.16, 0xb08954);
+    });
+    yBox(seatParts, 0, -1.58, 0.3, 1.34, 0.1, 0.08, 0xf3e6c8);
+    yBox(seatParts, 0, -1.49, 0, 1.05, 0.09, 0.42, 0xf2a7bb);
+    [-1.28, -1.05].forEach(function (hy) {
+      yBox(seatParts, 0, hy, -0.3, 1.28, 0.16, 0.07, 0xb08954);
+    });
+    var seatMesh = new THREE.Mesh(
+      THREE.BufferGeometryUtils.mergeGeometries(seatParts, false),
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 }));
+    seatMesh.castShadow = true;
+    seatMesh.receiveShadow = true;
+    swingPivot.add(seatMesh);
+    swingGroup.add(swingPivot);
+    scene.add(swingGroup);
+    rectObstacles.push({ x: -6.9, z: 8.7, hx: 1.5, hz: 0.8, ry: 0.32 });
+    var swingApproach = localPoint(-6.9, 8.7, 0.32, 0, 1.6);
+    addInteract({
+      id: 'ayunan-halaman', kind: 'anim',
+      pos: [-6.9, 8.7], hit: [-6.9, 1.2, 8.7], hitR: 1.4,
+      approach: swingApproach,
+      hint: function () {
+        return swingState.on ? 'Ketuk ayunan untuk menenangkannya'
+          : 'Ketuk ayunan untuk mengayun';
+      },
+      action: function () {
+        swingState.on = !swingState.on;
+        sfx('pop');
+        spawnFx('sparkle', -6.9, 1.5, 8.7, 0, 0);
+        toast(swingState.on
+          ? 'Ayunannya bergerak pelan — tempat santai berdua.'
+          : 'Ayunannya tenang lagi.', 3200);
+      }
+    });
+
+    // Meja piknik berbangku + payung pink: bangku selatannya bisa
+    // diduduki menghadap meja, alas piknik tetap lapang.
+    var table = { x: 34.9, z: -12.35, ry: -0.38 };
+    [-0.38, 0, 0.38].forEach(function (lz, i) {
+      localBox(yardCast, table.x, table.z, table.ry, 0, 0.8, lz,
+        2.4, 0.11, 0.34, [0xc9a06b, 0xbd9257, 0xd2ab74][i]);
+    });
+    [-0.58, 0.58].forEach(function (lz) {
+      localBox(yardCast, table.x, table.z, table.ry, 0, 0.76, lz,
+        2.48, 0.07, 0.08, 0xf3e6c8);
+    });
+    [-0.88, 0.88].forEach(function (lx) {
+      [-0.42, 0.42].forEach(function (lz) {
+        localBox(yardCast, table.x, table.z, table.ry, lx, 0.39, lz,
+          0.17, 0.78, 0.17, 0x8a623d);
+      });
+      localBox(yardCast, table.x, table.z, table.ry, lx, 0.62, 0,
+        0.14, 0.12, 1.08, 0xa87c4a);
+    });
+    localBox(yardCast, table.x, table.z, table.ry, 0, 0.32, 0,
+      1.9, 0.1, 0.12, 0xa87c4a);
+    [-1, 1].forEach(function (side) {
+      [-0.12, 0.12].forEach(function (off) {
+        localBox(yardCast, table.x, table.z, table.ry, 0, 0.47, side * 0.86 + off,
+          2.4, 0.1, 0.2, 0xb08954);
+      });
+      [-0.88, 0.88].forEach(function (lx) {
+        localBox(yardCast, table.x, table.z, table.ry, lx, 0.235, side * 0.86,
+          0.15, 0.47, 0.44, 0x8a623d);
+      });
+      [-1.24, 1.24].forEach(function (lx) {
+        localBox(yardCast, table.x, table.z, table.ry, lx, 0.47, side * 0.86,
+          0.09, 0.13, 0.46, 0xf3e6c8);
+      });
+    });
+    // Payung pink berscallop + isi meja mungil.
+    yCyl(yardCast, table.x, 1.62, table.z, 0.045, 0.055, 1.72, 0xfff3df, 7);
+    yAdd(yardCast, new THREE.ConeGeometry(1.38, 0.5, 10), 0xf2a7bb,
+      table.x, 2.52, table.z, table.ry, 1, 1, 1);
+    yAdd(yardCast, new THREE.ConeGeometry(0.92, 0.36, 10), 0xf7c3d4,
+      table.x, 2.66, table.z, table.ry + 0.31, 1, 1, 1);
+    for (var sc = 0; sc < 8; sc++) {
+      var sa = sc / 8 * Math.PI * 2 + table.ry;
+      yBall(yardCast, table.x + Math.cos(sa) * 1.34, 2.3,
+        table.z + Math.sin(sa) * 1.34, 0.11, sc % 2 ? 0xfff3df : 0xeb6fb0, 0.72);
+    }
+    yBall(yardCast, table.x, 2.92, table.z, 0.09, 0xf2c94c, 1.15);
+    var vase = localPoint(table.x, table.z, table.ry, -0.62, -0.12);
+    yCyl(yardCast, vase[0], 0.98, vase[1], 0.09, 0.12, 0.26, 0x9fd4e8, 8);
+    yBall(yardCast, vase[0], 1.2, vase[1], 0.14, 0x55b05a, 0.78);
+    yOcta(yardCast, vase[0] - 0.1, 1.3, vase[1] + 0.05, 0.065, 0xeb6fb0, 0.95);
+    yOcta(yardCast, vase[0] + 0.1, 1.32, vase[1] - 0.04, 0.06, 0xf2c94c, 0.95);
+    var cakeStand = localPoint(table.x, table.z, table.ry, 0.58, 0.14);
+    yCyl(yardCast, cakeStand[0], 0.9, cakeStand[1], 0.2, 0.14, 0.08, 0xffffff, 9);
+    yCyl(yardCast, cakeStand[0], 1.02, cakeStand[1], 0.19, 0.19, 0.16, 0xf2a7bb, 9);
+    yOcta(yardCast, cakeStand[0], 1.15, cakeStand[1], 0.055, 0xd7263d, 1);
+    [[0.18, -0.34, 0xffffff], [-0.18, 0.36, 0xf2a7bb]].forEach(function (cup) {
+      var cp = localPoint(table.x, table.z, table.ry, cup[0], cup[1]);
+      yCyl(yardCast, cp[0], 0.92, cp[1], 0.075, 0.06, 0.11, cup[2], 7);
+    });
+    rectObstacles.push({ x: table.x, z: table.z, hx: 1.3, hz: 1.14, ry: table.ry });
+    var tableSeat = localPoint(table.x, table.z, table.ry, 0, 0.86);
+    var tableApproach = localPoint(table.x, table.z, table.ry, 0, 1.78);
+    addInteract({
+      id: 'meja-piknik', kind: 'sit',
+      pos: [table.x, table.z], hit: [table.x, 0.85, table.z], hitR: 1.5,
+      approach: tableApproach,
+      seat: [tableSeat[0], 0.52, tableSeat[1]], seatRot: table.ry + Math.PI, pose: 'sit',
+      hint: function () {
+        return sitState && sitState.it === this
+          ? 'Ketuk meja piknik untuk berdiri'
+          : 'Ketuk meja piknik untuk duduk';
+      }
+    });
+  })();
+
   // Gabung jadi 3 mesh: bayangan, datar, glow lampu.
   function buildYard(list, cast, glow) {
     if (!list.length) return;
@@ -5974,8 +6269,8 @@
   player.rotation.y = Math.PI; // menghadap rumah (-z)
   scene.add(player);
 
-  var capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.85, 4, 10), mat(0x3f7fbf, 0.7));
-  capsule.position.y = 0.85;
+  var capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 0.72, 4, 10), mat(0x3f7fbf, 0.7));
+  capsule.position.y = 0.8;
   capsule.castShadow = true;
   player.add(capsule);
 
@@ -5984,8 +6279,8 @@
   saiba.position.set(1.9, 0, -0.6);
   saiba.rotation.y = 0.18; // menghadap arah datangnya Faris
   scene.add(saiba);
-  var saibaCapsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.85, 4, 10), mat(0xf2a7bb, 0.7));
-  saibaCapsule.position.y = 0.85;
+  var saibaCapsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 0.72, 4, 10), mat(0xf2a7bb, 0.7));
+  saibaCapsule.position.y = 0.8;
   saibaCapsule.castShadow = true;
   saiba.add(saibaCapsule);
   var saibaObstacle = { x: 1.9, z: -0.6, r: 0.34 }; // mengikuti Saiba (tahap 11)
@@ -5998,7 +6293,7 @@
   // budget 100 rb saat rumah terlihat. Di resolusi shadow-map dunia
   // ini blob lembut terbaca sama seperti bayangan aslinya.
   function avatarBlob(x, z) {
-    var blob = new THREE.Mesh(new THREE.CircleGeometry(0.4, 18),
+    var blob = new THREE.Mesh(new THREE.CircleGeometry(0.46, 18),
       new THREE.MeshBasicMaterial({ color: 0x2c4a22, transparent: true, opacity: 0.2, depthWrite: false }));
     blob.rotation.x = -Math.PI / 2;
     blob.scale.set(1, 1.3, 1);
@@ -6270,49 +6565,60 @@
       parts.push(paint(geo, hex));
     }
     if (!isFaris) {
-      sphere(0.46, 0, 0.34, -0.16, hijab, 1.0, 0.99, 1.0); // cangkang hijab
-      sphere(0.2, -0.39, 0.0, -0.04, hijab, 0.5, 1.2, 0.8);
-      sphere(0.2, 0.39, 0.0, -0.04, hijab, 0.5, 1.2, 0.8);
-      raw(new THREE.TorusGeometry(0.355, 0.042, 8, 24), hijabDark,
-        0, 0.33, 0.14, 0.32, 0, 0, 0.96, 1.04, 1); // band dalam hijab
+      // V4: cangkang dan juntaian hijab lebih gemuk, band dalam lebih
+      // tebal, pin tulip kecil — Saiba terbaca dari kamera normal.
+      sphere(0.48, 0, 0.34, -0.17, hijab, 1.02, 1.0, 1.0); // cangkang hijab
+      sphere(0.22, -0.41, -0.01, -0.04, hijab, 0.54, 1.28, 0.84);
+      sphere(0.22, 0.41, -0.01, -0.04, hijab, 0.54, 1.28, 0.84);
+      raw(new THREE.TorusGeometry(0.365, 0.056, 8, 24), hijabDark,
+        0, 0.33, 0.14, 0.32, 0, 0, 0.97, 1.05, 1); // band dalam hijab
+      sphere(0.072, -0.36, 0.5, 0.29, 0xeb6fb0, 0.82, 1.18, 0.55); // pin tulip
+      sphere(0.045, -0.315, 0.43, 0.31, 0x55b05a, 1.15, 0.55, 0.45);
     }
-    sphere(0.42, 0, 0.34, 0, SKIN, 1.02, 0.94, 0.96); // wajah membulat besar
+    sphere(0.42, 0, 0.34, 0, SKIN, 1.04, 0.95, 0.97); // wajah membulat besar
+    sphere(0.16, -0.24, 0.16, 0.27, SKIN, 1.05, 0.78, 0.72); // pipi gemuk
+    sphere(0.16, 0.24, 0.16, 0.27, SKIN, 1.05, 0.78, 0.72);
     if (isFaris) {
-      sphere(0.09, -0.425, 0.3, 0, SKIN, 0.55, 0.85, 0.7); // telinga
-      sphere(0.09, 0.425, 0.3, 0, SKIN, 0.55, 0.85, 0.7);
-      sphere(0.445, 0, 0.46, -0.1, hair, 1.03, 0.92, 1.0); // cap rambut hitam
-      var fringe = [[-0.3, 0.58, 0.27, 0.145], [-0.16, 0.64, 0.33, 0.16], [0, 0.62, 0.35, 0.165],
-        [0.16, 0.65, 0.32, 0.155], [0.3, 0.58, 0.26, 0.14]];
-      fringe.forEach(function (f) { sphere(f[3], f[0], f[1], f[2], hair, 1.12, 0.55, 0.95); });
-      sphere(0.19, -0.14, 0.79, 0.05, hair, 1, 0.53, 0.9); // jambul atas
-      sphere(0.2, 0.1, 0.81, -0.02, hair, 1, 0.55, 0.85);
-      sphere(0.13, -0.41, 0.42, 0.02, hair, 1, 1.3, 1.08); // sisi rambut
-      sphere(0.13, 0.41, 0.42, 0.02, hair, 1, 1.3, 1.08);
+      sphere(0.1, -0.44, 0.3, 0, SKIN, 0.56, 0.88, 0.72); // telinga
+      sphere(0.1, 0.44, 0.3, 0, SKIN, 0.56, 0.88, 0.72);
+      sphere(0.46, 0, 0.47, -0.11, hair, 1.05, 0.94, 1.01); // cap rambut hitam
+      var fringe = [[-0.31, 0.58, 0.28, 0.155], [-0.16, 0.65, 0.34, 0.17], [0, 0.63, 0.36, 0.175],
+        [0.16, 0.66, 0.33, 0.165], [0.31, 0.58, 0.27, 0.15]];
+      fringe.forEach(function (f) { sphere(f[3], f[0], f[1], f[2], hair, 1.16, 0.62, 0.98); });
+      sphere(0.2, -0.15, 0.81, 0.05, hair, 1.08, 0.56, 0.92); // jambul atas
+      sphere(0.21, 0.11, 0.83, -0.02, hair, 1.05, 0.58, 0.88);
+      sphere(0.17, -0.05, 0.74, 0.27, hair, 1.3, 0.52, 0.9); // swoop poni
+      sphere(0.14, -0.43, 0.42, 0.02, hair, 1, 1.38, 1.1); // sisi rambut
+      sphere(0.14, 0.43, 0.42, 0.02, hair, 1, 1.38, 1.1);
+      // Kerah krem sweater emerald, terbaca sebagai ciri Faris.
+      raw(new THREE.TorusGeometry(0.29, 0.072, 8, 20), cream,
+        0, -0.09, 0.03, 1.32, 0, 0, 1, 1, 1);
     }
     var brow = isFaris ? 0x3a2c24 : 0x6b4636;
-    raw(new THREE.BoxGeometry(0.13, 0.028, 0.03), brow, -0.16, 0.53, 0.375, 0, -0.15, 0.14);
-    raw(new THREE.BoxGeometry(0.13, 0.028, 0.03), brow, 0.16, 0.53, 0.375, 0, 0.15, -0.14);
-    raw(new THREE.ConeGeometry(0.038, 0.085, 8), NOSE,
-      0, 0.28, 0.415, Math.PI / 2 + 0.35, 0, 0, 1, 1, 0.75);
-    raw(new THREE.TorusGeometry(0.068, 0.013, 6, 14, Math.PI * 0.72), 0x9a5a44,
-      0, 0.215, 0.4, 0.12, 0, Math.PI * 1.14, 1, 0.8, 1);
-    sphere(0.078, -0.27, 0.22, 0.335, BLUSH, 1.15, 0.62, 0.35);
-    sphere(0.078, 0.27, 0.22, 0.335, BLUSH, 1.15, 0.62, 0.35);
+    raw(new THREE.BoxGeometry(0.155, 0.042, 0.038), brow, -0.165, 0.545, 0.385, 0, -0.15, 0.14);
+    raw(new THREE.BoxGeometry(0.155, 0.042, 0.038), brow, 0.165, 0.545, 0.385, 0, 0.15, -0.14);
+    raw(new THREE.ConeGeometry(0.046, 0.1, 8), NOSE,
+      0, 0.28, 0.425, Math.PI / 2 + 0.35, 0, 0, 1, 1, 0.75);
+    raw(new THREE.TorusGeometry(0.082, 0.019, 6, 16, Math.PI * 0.72), 0x9a5a44,
+      0, 0.21, 0.41, 0.12, 0, Math.PI * 1.14, 1, 0.82, 1);
+    sphere(0.09, -0.285, 0.22, 0.345, BLUSH, 1.18, 0.64, 0.36);
+    sphere(0.09, 0.285, 0.22, 0.345, BLUSH, 1.18, 0.64, 0.36);
     [-1, 1].forEach(function (sx) {
-      sphere(0.078, sx * 0.158, 0.37, 0.385, EYE, 0.74, 1.18, 0.45);
-      sphere(0.026, sx * 0.14, 0.412, 0.425, 0xffffff, 1, 1, 0.5);
-      sphere(0.013, sx * 0.175, 0.33, 0.42, 0xffffff, 1, 1, 0.5);
+      // V4: mata lebih besar dengan dua kilau, ekspresi terbaca di HP.
+      sphere(0.09, sx * 0.165, 0.375, 0.392, EYE, 0.78, 1.24, 0.48);
+      sphere(0.031, sx * 0.145, 0.422, 0.435, 0xffffff, 1, 1, 0.5);
+      sphere(0.016, sx * 0.185, 0.332, 0.43, 0xffffff, 1, 1, 0.5);
     });
     if (!isFaris) {
       // Juntaian hijab ke dada + pita krem (badan KayKit tidak punya juntaian)
-      var pts = [[0.395, -0.26], [0.385, -0.16], [0.345, -0.04], [0.29, 0.07], [0.2, 0.14]]
+      var pts = [[0.425, -0.28], [0.415, -0.17], [0.37, -0.04], [0.31, 0.07], [0.21, 0.14]]
         .map(function (p) { return new THREE.Vector2(p[0], p[1]); });
       raw(new THREE.LatheGeometry(pts, 16), hijab, 0, 0, -0.02);
-      raw(new THREE.BoxGeometry(0.09, 0.36, 0.06), hijabDark, -0.1, -0.12, 0.33, 0.12, 0, 0.42);
-      raw(new THREE.BoxGeometry(0.09, 0.36, 0.06), hijabDark, 0.1, -0.12, 0.33, 0.12, 0, -0.42);
-      sphere(0.05, -0.06, -0.24, 0.39, cream, 1.3, 0.75, 0.6);
-      sphere(0.05, 0.06, -0.24, 0.39, cream, 1.3, 0.75, 0.6);
-      sphere(0.038, 0, -0.24, 0.41, 0xf7d9a8, 1, 1, 0.7);
+      raw(new THREE.BoxGeometry(0.11, 0.4, 0.07), hijabDark, -0.11, -0.13, 0.35, 0.12, 0, 0.42);
+      raw(new THREE.BoxGeometry(0.11, 0.4, 0.07), hijabDark, 0.11, -0.13, 0.35, 0.12, 0, -0.42);
+      sphere(0.06, -0.07, -0.26, 0.41, cream, 1.35, 0.78, 0.62);
+      sphere(0.06, 0.07, -0.26, 0.41, cream, 1.35, 0.78, 0.62);
+      sphere(0.045, 0, -0.26, 0.43, 0xf7d9a8, 1, 1, 0.72);
     }
     var merged = THREE.BufferGeometryUtils.mergeGeometries(parts, false);
     var mesh = new THREE.Mesh(merged,
@@ -6377,8 +6683,8 @@
     var headBone = root.getObjectByName('head');
     if (headBone) {
       var ourHead = buildAcnhHead(who);
-      ourHead.scale.setScalar(1.28);
-      ourHead.position.set(0, -0.04, 0.01);
+      ourHead.scale.setScalar(1.3);
+      ourHead.position.set(0, -0.03, 0.01);
       headBone.add(ourHead);
     }
     var mixer = new THREE.AnimationMixer(root);
@@ -6415,7 +6721,10 @@
     }
     mixer.update(0.9);
     var group = new THREE.Group();
-    root.scale.setScalar(0.7); // tinggi akhir ~1,55 unit, setara avatar prosedural
+    // V4 skala mainan: badan KayKit dilebarkan dan dipendekkan
+    // (0,70 seragam -> 0,80/0,67/0,80) supaya tangan-kaki terbaca
+    // pendek membulat ala ACNH; tinggi akhir tetap ±1,5 unit.
+    root.scale.set(0.8, 0.67, 0.8);
     group.add(root);
     return {
       group: group,
@@ -9934,11 +10243,11 @@
   };
   safa.group.position.set(3.3, 0, -0.8); // halaman timur terbuka, dekat Saiba
   safa.group.rotation.y = safa.heading;
-  safa.group.scale.setScalar(0.94);
+  safa.group.scale.setScalar(1.07); // V4: Safa aset bintang, terbaca dari kamera normal
   scene.add(safa.group);
   safa.group.add(safa.body);
   // Bayangan blob lembut (tanpa castShadow, hemat draw call bayangan).
-  var safaBlob = new THREE.Mesh(new THREE.CircleGeometry(0.34, 18),
+  var safaBlob = new THREE.Mesh(new THREE.CircleGeometry(0.4, 18),
     new THREE.MeshBasicMaterial({ color: 0x2e5d33, transparent: true, opacity: 0.18, depthWrite: false }));
   safaBlob.rotation.x = -Math.PI / 2;
   safaBlob.position.y = 0.035;
@@ -9948,113 +10257,148 @@
   // Badan + syal (syal selalu dipakai).
   (function buildSafaBody() {
     var l = [];
-    sSph(l, 0, 0.30, -0.02, 0.20, SAFA_WHITE, 0.94, 0.84, 1.2);          // torso
-    sSph(l, 0, 0.27, 0.13, 0.155, SAFA_CREAM, 0.92, 0.96, 0.92);         // dada
-    sSph(l, 0.145, 0.37, -0.10, 0.125, SAFA_PINK, 0.55, 0.82, 1.05);     // bercak pink badan
-    sSph(l, -0.13, 0.22, -0.15, 0.115, SAFA_WHITE, 0.9, 1, 1.1);         // paha kiri
-    sSph(l, 0.13, 0.22, -0.15, 0.115, SAFA_WHITE, 0.9, 1, 1.1);          // paha kanan
+    // V4: torso lebih gemuk, dada berbulu, bercak pink lebih jelas.
+    sSph(l, 0, 0.31, -0.02, 0.22, SAFA_WHITE, 0.98, 0.88, 1.24);         // torso
+    sSph(l, 0, 0.28, 0.14, 0.17, SAFA_CREAM, 0.96, 1.0, 0.95);          // dada
+    sSph(l, 0.16, 0.39, -0.10, 0.14, SAFA_PINK, 0.58, 0.86, 1.08);      // bercak pink badan
+    sSph(l, -0.145, 0.23, -0.16, 0.13, SAFA_WHITE, 0.94, 1.04, 1.14);   // paha kiri
+    sSph(l, 0.145, 0.23, -0.16, 0.13, SAFA_WHITE, 0.94, 1.04, 1.14);    // paha kanan
+    [-0.07, 0, 0.07].forEach(function (fx, fi) {                          // bulu dada
+      yAdd(l, new THREE.ConeGeometry(0.055, 0.16, 6), SAFA_CREAM,
+        fx, 0.2 - (fi === 1 ? 0.035 : 0), 0.29, 0, 1, 1, 0.62, Math.PI - 0.35, fx * 2.2);
+    });
+    [-0.1, 0.02, 0.13].forEach(function (fx, fi) {                        // jambul punggung
+      yAdd(l, new THREE.ConeGeometry(0.045, 0.13, 6), fi === 1 ? SAFA_PINK : SAFA_WHITE,
+        fx, 0.5, -0.13 - fi * 0.035, 0, 1, 1, 0.7, -0.45, fx * 1.8);
+    });
     // Syal pink: lingkar leher, simpul, juntaian + rumbai.
-    yAdd(l, new THREE.TorusGeometry(0.145, 0.052, 7, 14), SAFA_SCARF,
-      0, 0.445, 0.10, 0, 1, 1, 1, 1.22, 0);
-    sSph(l, 0.105, 0.425, 0.225, 0.056, SAFA_SCARF_DARK, 1, 0.9, 0.8);   // simpul
-    yAdd(l, new THREE.BoxGeometry(0.115, 0.25, 0.038), SAFA_SCARF,
-      0.105, 0.29, 0.245, 0, 1, 1, 1, 0.1, 0.04);                       // juntaian
-    [-0.038, 0, 0.038].forEach(function (fx) {
-      yAdd(l, new THREE.BoxGeometry(0.026, 0.055, 0.03), SAFA_SCARF_DARK,
-        0.105 + fx, 0.145, 0.258, 0, 1, 1, 1, 0.1, 0);
+    yAdd(l, new THREE.TorusGeometry(0.16, 0.062, 7, 16), SAFA_SCARF,
+      0, 0.46, 0.11, 0, 1, 1, 1, 1.22, 0);
+    sSph(l, 0.12, 0.44, 0.245, 0.066, SAFA_SCARF_DARK, 1, 0.92, 0.82);  // simpul
+    yAdd(l, new THREE.BoxGeometry(0.135, 0.29, 0.045), SAFA_SCARF,
+      0.12, 0.295, 0.265, 0, 1, 1, 1, 0.1, 0.04);                      // juntaian
+    [-0.045, 0, 0.045].forEach(function (fx) {
+      yAdd(l, new THREE.BoxGeometry(0.032, 0.065, 0.036), SAFA_SCARF_DARK,
+        0.12 + fx, 0.135, 0.28, 0, 1, 1, 1, 0.1, 0);
     });
     safa.bodyMesh = safaMesh(l);
     safa.body.add(safa.bodyMesh);
     // Garis syal (aksesori 78 balon): garis krem di lingkar + juntaian.
     var sl = [];
-    yAdd(sl, new THREE.TorusGeometry(0.148, 0.017, 6, 14), 0xfff3df,
-      0, 0.462, 0.088, 0, 1, 1, 1, 1.22, 0);
-    yAdd(sl, new THREE.BoxGeometry(0.12, 0.035, 0.042), 0xfff3df,
-      0.105, 0.335, 0.252, 0, 1, 1, 1, 0.1, 0.04);
-    yAdd(sl, new THREE.BoxGeometry(0.12, 0.035, 0.042), SAFA_GOLD,
-      0.105, 0.225, 0.258, 0, 1, 1, 1, 0.1, 0.04);
+    yAdd(sl, new THREE.TorusGeometry(0.163, 0.019, 6, 16), 0xfff3df,
+      0, 0.478, 0.098, 0, 1, 1, 1, 1.22, 0);
+    yAdd(sl, new THREE.BoxGeometry(0.14, 0.04, 0.05), 0xfff3df,
+      0.12, 0.345, 0.272, 0, 1, 1, 1, 0.1, 0.04);
+    yAdd(sl, new THREE.BoxGeometry(0.14, 0.04, 0.05), SAFA_GOLD,
+      0.12, 0.23, 0.28, 0, 1, 1, 1, 0.1, 0.04);
     safa.stripes = safaMesh(sl);
     safa.stripes.visible = false;
     safa.body.add(safa.stripes);
     // Lonceng emas (aksesori 52 balon) di depan syal.
     var bl = [];
-    sSph(bl, 0, 0.365, 0.265, 0.046, SAFA_GOLD, 1, 0.95, 1);
-    yAdd(bl, new THREE.BoxGeometry(0.055, 0.011, 0.02), 0x8a5a1d,
-      0, 0.345, 0.3, 0, 1, 1, 1, 0.3, 0);
-    yAdd(bl, new THREE.TorusGeometry(0.02, 0.007, 5, 9), 0xd99a2b,
-      0, 0.415, 0.25, 0, 1, 1, 1, 0.4, 0);
+    sSph(bl, 0, 0.375, 0.29, 0.054, SAFA_GOLD, 1, 0.95, 1);
+    yAdd(bl, new THREE.BoxGeometry(0.065, 0.013, 0.024), 0x8a5a1d,
+      0, 0.352, 0.33, 0, 1, 1, 1, 0.3, 0);
+    yAdd(bl, new THREE.TorusGeometry(0.024, 0.008, 5, 9), 0xd99a2b,
+      0, 0.432, 0.275, 0, 1, 1, 1, 0.4, 0);
     safa.bell = safaMesh(bl);
     safa.bell.visible = false;
     safa.body.add(safa.bell);
     // Kaki pasangan diagonal (trot): A = depan-kiri + belakang-kanan.
     function legPair(frontX, backX) {
       var ll = [];
-      [[frontX, 0.14], [backX, -0.16]].forEach(function (p) {
-        yAdd(ll, new THREE.CylinderGeometry(0.042, 0.052, 0.2, 7), SAFA_WHITE,
+      [[frontX, 0.15], [backX, -0.17]].forEach(function (p) {
+        yAdd(ll, new THREE.CylinderGeometry(0.052, 0.064, 0.21, 8), SAFA_WHITE,
           p[0], -0.10, p[1], 0, 1, 1, 1);
-        sSph(ll, p[0], -0.185, p[1] + 0.025, 0.055, SAFA_WHITE, 1, 0.62, 1.3);
+        sSph(ll, p[0], -0.19, p[1] + 0.03, 0.067, SAFA_WHITE, 1.05, 0.62, 1.38);
+        // Bantalan jari pink + garis kaki, terbaca saat Safa dekat.
+        sSph(ll, p[0], -0.205, p[1] + 0.105, 0.03, SAFA_BLUSH, 1.25, 0.5, 0.55);
+        yAdd(ll, new THREE.TorusGeometry(0.056, 0.011, 5, 10), SAFA_PINK,
+          p[0], -0.055, p[1], 0, 1, 1, 1, Math.PI / 2, 0);
       });
       var m = safaMesh(ll);
       m.position.y = 0.21;
       safa.body.add(m);
       return m;
     }
-    safa.legA = legPair(-0.095, 0.115);
-    safa.legB = legPair(0.095, -0.115);
-    // Ekor melingkar ke atas, ujung pink.
-    safa.tail.position.set(0, 0.34, -0.23);
+    safa.legA = legPair(-0.105, 0.125);
+    safa.legB = legPair(0.105, -0.125);
+    // Ekor melingkar ke atas lebih tebal, cincin pink, ujung pink tua.
+    safa.tail.position.set(0, 0.35, -0.26);
     var tl = [];
-    [[0, 0, 0, 0.056, SAFA_WHITE], [0.02, 0.10, -0.09, 0.053, SAFA_WHITE],
-     [0.05, 0.22, -0.12, 0.05, SAFA_PINK], [0.09, 0.33, -0.08, 0.049, SAFA_PINK],
-     [0.11, 0.42, -0.01, 0.045, SAFA_PINK_DEEP]].forEach(function (p) {
-      sSph(tl, p[0], p[1], p[2], p[3], p[4], 1, 1.15, 1);
+    [[0, 0, 0, 0.072, SAFA_WHITE], [0.025, 0.11, -0.1, 0.068, SAFA_WHITE],
+     [0.06, 0.24, -0.135, 0.064, SAFA_PINK], [0.105, 0.37, -0.09, 0.06, SAFA_PINK],
+     [0.135, 0.48, -0.005, 0.056, SAFA_PINK_DEEP]].forEach(function (p) {
+      sSph(tl, p[0], p[1], p[2], p[3], p[4], 1, 1.18, 1);
     });
+    sSph(tl, 0.04, 0.175, -0.125, 0.066, SAFA_PINK_DEEP, 1, 0.62, 1);
+    sSph(tl, 0.12, 0.43, -0.045, 0.058, 0xfff3df, 1, 0.6, 1);
     safa.tail.add(safaMesh(tl));
     safa.body.add(safa.tail);
   })();
   // Kepala besar chibi + mata + aksesori kepala.
   (function buildSafaHead() {
-    safa.head.position.set(0, 0.46, 0.12);
+    safa.head.position.set(0, 0.5, 0.13);
     safa.body.add(safa.head);
     var l = [];
-    sSph(l, 0, 0.07, 0.04, 0.21, SAFA_WHITE, 1.04, 0.95, 0.94, [11, 8]); // kepala
-    sSph(l, 0.12, 0.145, 0.01, 0.14, SAFA_PINK, 0.78, 0.82, 0.92);         // bercak pink kepala
-    sSph(l, 0, -0.02, 0.185, 0.095, SAFA_CREAM, 1.18, 0.72, 0.8);          // moncong
-    sSph(l, -0.135, -0.025, 0.125, 0.075, SAFA_WHITE, 1, 0.9, 0.9);        // pipi kiri
-    sSph(l, 0.135, -0.025, 0.125, 0.075, SAFA_WHITE, 1, 0.9, 0.9);         // pipi kanan
-    // Telinga: kiri putih, kanan pink menyatu bercak; dalam pink.
-    yAdd(l, new THREE.ConeGeometry(0.088, 0.18, 8), SAFA_WHITE,
-      -0.13, 0.265, -0.005, 0, 1, 1, 0.72, 0, 0.2);
-    yAdd(l, new THREE.ConeGeometry(0.088, 0.18, 8), SAFA_PINK,
-      0.13, 0.265, -0.005, 0, 1, 1, 0.72, 0, -0.2);
-    yAdd(l, new THREE.ConeGeometry(0.05, 0.11, 7), SAFA_PINK_DEEP,
-      -0.122, 0.25, 0.045, 0, 1, 1, 0.4, 0, 0.2);
-    yAdd(l, new THREE.ConeGeometry(0.05, 0.11, 7), SAFA_PINK_DEEP,
-      0.122, 0.25, 0.045, 0, 1, 1, 0.4, 0, -0.2);
-    sSph(l, 0, 0.002, 0.262, 0.023, SAFA_NOSE, 1.35, 0.72, 0.62);          // hidung
-    [-0.021, 0.021].forEach(function (mx) {                                 // mulut kucing
-      yAdd(l, new THREE.TorusGeometry(0.02, 0.0055, 5, 8, Math.PI), 0x9a5a4a,
-        mx, -0.028, 0.258, 0, 1, 1, 1, 0, Math.PI);
+    // V4: kepala, pipi, telinga, dan ekspresi diperbesar; bulu pipi
+    // dan jambul dahi membuat siluet kucing terbaca dari jauh.
+    sSph(l, 0, 0.075, 0.04, 0.235, SAFA_WHITE, 1.06, 0.98, 0.96, [12, 9]); // kepala
+    sSph(l, 0.135, 0.16, 0.01, 0.155, SAFA_PINK, 0.8, 0.84, 0.94);        // bercak pink kepala
+    sSph(l, 0, -0.025, 0.205, 0.107, SAFA_CREAM, 1.22, 0.74, 0.82);       // moncong
+    sSph(l, -0.155, -0.03, 0.14, 0.088, SAFA_WHITE, 1, 0.92, 0.92);       // pipi kiri
+    sSph(l, 0.155, -0.03, 0.14, 0.088, SAFA_WHITE, 1, 0.92, 0.92);        // pipi kanan
+    [-1, 1].forEach(function (sgn) {                                        // bulu pipi
+      yAdd(l, new THREE.ConeGeometry(0.065, 0.2, 6), SAFA_WHITE,
+        sgn * 0.25, -0.045, 0.08, 0, 1, 1, 0.62, 0, sgn * 1.72);
+      yAdd(l, new THREE.ConeGeometry(0.05, 0.15, 6), SAFA_CREAM,
+        sgn * 0.235, -0.13, 0.1, 0, 1, 1, 0.6, 0, sgn * 1.95);
     });
-    sSph(l, -0.15, -0.035, 0.16, 0.04, SAFA_BLUSH, 1.3, 0.55, 0.35);       // blush
-    sSph(l, 0.15, -0.035, 0.16, 0.04, SAFA_BLUSH, 1.3, 0.55, 0.35);
+    [-0.055, 0, 0.055].forEach(function (fx, fi) {                          // jambul dahi
+      yAdd(l, new THREE.ConeGeometry(0.042, 0.14, 6), fi === 2 ? SAFA_PINK : SAFA_WHITE,
+        fx, 0.31, 0.08, 0, 1, 1, 0.68, -0.28, fx * 3.2);
+    });
+    // Telinga: kiri putih, kanan pink menyatu bercak; dalam pink.
+    yAdd(l, new THREE.ConeGeometry(0.105, 0.235, 9), SAFA_WHITE,
+      -0.15, 0.305, -0.005, 0, 1, 1, 0.74, 0, 0.2);
+    yAdd(l, new THREE.ConeGeometry(0.105, 0.235, 9), SAFA_PINK,
+      0.15, 0.305, -0.005, 0, 1, 1, 0.74, 0, -0.2);
+    yAdd(l, new THREE.ConeGeometry(0.062, 0.145, 8), SAFA_PINK_DEEP,
+      -0.14, 0.29, 0.052, 0, 1, 1, 0.42, 0, 0.2);
+    yAdd(l, new THREE.ConeGeometry(0.062, 0.145, 8), SAFA_PINK_DEEP,
+      0.14, 0.29, 0.052, 0, 1, 1, 0.42, 0, -0.2);
+    [-1, 1].forEach(function (sgn) {                                        // tuft ujung telinga
+      yAdd(l, new THREE.ConeGeometry(0.026, 0.11, 5), sgn < 0 ? SAFA_WHITE : SAFA_PINK_DEEP,
+        sgn * 0.19, 0.45, -0.01, 0, 1, 1, 0.65, 0, sgn * -0.28);
+    });
+    sSph(l, 0, 0.002, 0.292, 0.029, SAFA_NOSE, 1.38, 0.74, 0.64);         // hidung
+    [-0.026, 0.026].forEach(function (mx) {                                 // mulut kucing
+      yAdd(l, new THREE.TorusGeometry(0.026, 0.0075, 5, 10, Math.PI), 0x9a5a4a,
+        mx, -0.034, 0.288, 0, 1, 1, 1, 0, Math.PI);
+    });
+    sSph(l, -0.172, -0.04, 0.18, 0.049, SAFA_BLUSH, 1.32, 0.58, 0.36);    // blush
+    sSph(l, 0.172, -0.04, 0.18, 0.049, SAFA_BLUSH, 1.32, 0.58, 0.36);
+    [-0.095, 0.095].forEach(function (ex) {                                 // garis kelopak
+      yAdd(l, new THREE.TorusGeometry(0.058, 0.009, 5, 12, Math.PI), SAFA_PINK_DEEP,
+        ex, 0.132, 0.232, 0, 1, 0.72, 1, 0, 0);
+    });
     [-1, 1].forEach(function (sgn) {                                        // kumis
-      [0.02, -0.018].forEach(function (wy, wi) {
-        yAdd(l, new THREE.CylinderGeometry(0.0035, 0.0035, 0.115, 4), 0xd8cfc4,
-          sgn * 0.17, wy - 0.01, 0.21, sgn * (0.25 + wi * 0.18), 1, 1, 1, 0, sgn * 1.42);
+      [0.025, -0.022].forEach(function (wy, wi) {
+        yAdd(l, new THREE.CylinderGeometry(0.0045, 0.0045, 0.15, 4), 0xd8cfc4,
+          sgn * 0.2, wy - 0.012, 0.235, sgn * (0.25 + wi * 0.18), 1, 1, 1, 0, sgn * 1.42);
       });
     });
     safa.headMesh = safaMesh(l);
     safa.head.add(safa.headMesh);
     // Mata cokelat besar berkilau (mesh sendiri untuk berkedip).
     var el = [];
-    [-0.084, 0.084].forEach(function (ex) {
-      sSph(el, ex, 0, 0.125, 0.043, SAFA_EYE, 0.84, 1.28, 0.55);
-      sSph(el, ex - 0.014, 0.022, 0.148, 0.0135, 0xffffff, 1, 1, 0.6);
-      sSph(el, ex + 0.012, -0.02, 0.146, 0.007, 0xffffff, 1, 1, 0.6);
+    [-0.095, 0.095].forEach(function (ex) {
+      sSph(el, ex, 0, 0.14, 0.053, SAFA_EYE, 0.86, 1.34, 0.58);
+      sSph(el, ex - 0.017, 0.027, 0.167, 0xffffff, 1, 1, 0.6);
+      sSph(el, ex + 0.015, -0.025, 0.165, 0.009, 0xffffff, 1, 1, 0.6);
     });
     safa.eyes = safaMesh(el);
-    safa.eyes.position.set(0, 0.075, 0.075);
+    safa.eyes.position.set(0, 0.082, 0.082);
     safa.head.add(safa.eyes);
     // Pita emas (aksesori 26 balon) di telinga kiri.
     var bw = [];
@@ -10066,7 +10410,8 @@
     yAdd(bw, new THREE.BoxGeometry(0.04, 0.085, 0.014), SAFA_GOLD,
       0.03, -0.065, -0.005, 0, 1, 1, 1, 0, -0.25);
     safa.bow = safaMesh(bw);
-    safa.bow.position.set(-0.145, 0.245, 0.075);
+    safa.bow.position.set(-0.165, 0.285, 0.085);
+    safa.bow.scale.setScalar(1.12);
     safa.bow.rotation.z = 0.32;
     safa.bow.visible = false;
     safa.head.add(safa.bow);
@@ -10087,7 +10432,8 @@
     yAdd(cw, new THREE.ConeGeometry(0.028, 0.07, 6), 0x55b05a,
       0.05, 0.045, 0.03, 0, 1, 1, 0.6, 0, -0.55);
     safa.crown = safaMesh(cw);
-    safa.crown.position.set(0, 0.265, 0.015);
+    safa.crown.position.set(0, 0.305, 0.015);
+    safa.crown.scale.setScalar(1.1);
     safa.crown.rotation.x = 0.08;
     safa.crown.visible = false;
     safa.head.add(safa.crown);
@@ -10546,7 +10892,7 @@
     safa.head.rotation.x += (headPitch - safa.head.rotation.x) * hk;
     safa.head.rotation.z = safa.happyT > 0 ? Math.sin(elapsed * 9) * 0.09
       : Math.sin(elapsed * 0.9) * 0.03;
-    safa.head.position.y = 0.46 - safa.sleepK * 0.07;
+    safa.head.position.y = 0.5 - safa.sleepK * 0.07;
     // Berkedip; mata terpejam saat tidur / senang dielus.
     safa.blinkT -= dt;
     if (safa.blinkT <= 0) { safa.blinkT = 2.3 + Math.random() * 2.4; safa.blink = 0.22; }
@@ -11905,7 +12251,7 @@
         _myAv.setMove(sitState || sitTween ? 0 : speedNow / SPEED_MAX);
       } else {
         var bob = moving && !reduced ? Math.abs(Math.sin(walkPhase)) * 0.055 : 0;
-        capsule.position.y = 0.85 + bob;
+        capsule.position.y = 0.8 + bob;
       }
       if (farisAvatar) farisAvatar.update(dt);
       if (saibaAvatar) saibaAvatar.update(dt);
@@ -11967,6 +12313,12 @@
 
       // --- benda interaktif: pintu, tutup, teko, penyiram, petunjuk ---
       updateInteractives(dt);
+      // V4: ayunan halaman berayun pelan; diketuk = amplitudo naik.
+      if (swingPivot) {
+        var swingTarget = reduced ? 0 : swingState.on ? 0.3 : 0.04;
+        swingState.amp += (swingTarget - swingState.amp) * Math.min(1, dt * 1.6);
+        swingPivot.rotation.x = Math.sin(elapsed * 1.65) * swingState.amp;
+      }
 
       // --- Safa berkeliling / mengikuti / tidur santai (tahap 10) ---
       updateSafa(dt);
