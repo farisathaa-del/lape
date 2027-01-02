@@ -634,6 +634,18 @@
      semi-transparan beranimasi UV, air terjun berbusa. Tambahan
      5 draw call, budget tetap di bawah 50 draw call dan 100 rb
      segitiga; mekanik 0.03 utuh.</p>
+  <h3>Visual V3 rumah Up &amp; interior</h3>
+  <p>Tahap ketiga urutan visual riset Animal Crossing: lengkung
+     gerbang berpagar final dengan rambat bunga dan lentera, lis
+     scallop krem di tepi atap teras dan lisplang, karangan daun di
+     pintu, lentera teras mengapit pintu, keranjang bunga gantung,
+     tepian krem fondasi rumah, interior lebih hangat (lampu untai
+     di fascia mezanin, karangan di mantel perapian, sconce dinding,
+     bantal lantai, piring dinding), dan balon berujung simpul
+     dengan sorotan atas supaya gugusannya terbaca dari jauh.
+     Semua digabung ke mesh lama tanpa draw call baru berarti;
+     posisi, tabrakan gerbang, interaksi, dan mekanik setor tidak
+     berubah.</p>
   <h3>Visual V2 pohon, bunga &amp; rumput</h3>
   <p>Tahap kedua urutan visual riset Animal Crossing: tiga varian
      pohon (buah, rindang termasuk sakura, cemara berscallop)
@@ -2234,6 +2246,72 @@
     yBox(yardCast, hinge.x + dir.x * 0.55, 0.56, hinge.z + dir.z * 0.55, 1.1, 0.08, 0.045, 0xf7f3e8, ry);
     rectObstacles.push({
       x: hinge.x + dir.x * 0.55, z: hinge.z + dir.z * 0.55, hx: 0.55, hz: 0.08, ry: ry
+    });
+  })();
+
+  // ---------- Visual V3: pagar depan final + fondasi rumah ----------
+  // Lengkung gerbang pergola putih di atas bukaan gerbang (tiang di
+  // luar bukaan ±1,25 jadi lebar jalan & tabrakan gerbang tidak
+  // berubah), rambat daun-bunga di balok atas, lentera gantung
+  // tengah, dan tepian krem fondasi keliling rumah ala bingkai
+  // diorama. Semua masuk mesh yard yang sama: nol draw call baru.
+  (function gateArch() {
+    [-1.42, 1.42].forEach(function (gx) {
+      yBox(yardCast, gx, 1.1, 2.6, 0.15, 2.2, 0.15, 0xfffaf0);
+      yBox(yardCast, gx, 2.26, 2.6, 0.24, 0.12, 0.24, 0xf3e6c8);
+      yOcta(yardCast, gx, 2.44, 2.6, 0.11, 0xf2c94c, 1.15);
+      // Rambat daun naik di tiang.
+      for (var v = 0; v < 4; v++) {
+        yLeaf(yardCast, gx + (v % 2 ? 0.14 : -0.14), 0.45 + v * 0.5,
+          2.6 + (v % 2 ? -0.1 : 0.12), 0.17, v % 2 ? 0x55b05a : 0x43934c, 0.8);
+        yOcta(yardCast, gx + (v % 2 ? 0.2 : -0.2), 0.62 + v * 0.5, 2.72,
+          0.07, v2FlowerCols[v % v2FlowerCols.length], 0.85);
+      }
+      obstacles.push({ x: gx, z: 2.6, r: 0.2 });
+    });
+    // Balok atas ganda + bilah silang pergola.
+    yBox(yardCast, 0, 2.34, 2.6, 3.3, 0.12, 0.14, 0xfffaf0);
+    yBox(yardCast, 0, 2.5, 2.6, 3.05, 0.09, 0.11, 0xf7f3e8);
+    for (var sl = 0; sl < 7; sl++) {
+      yBox(yardCast, -1.35 + sl * 0.45, 2.43, 2.6, 0.08, 0.06, 0.58, 0xf3e6c8);
+    }
+    // Rambat bunga menyusuri balok atas, menjuntai di tengah.
+    for (var rv = 0; rv < 9; rv++) {
+      var rx2 = -1.5 + rv * 0.375;
+      yLeaf(yardCast, rx2, 2.6 - Math.abs(rv - 4) * 0.02 + (rv % 2) * 0.05, 2.6,
+        0.16, rv % 2 ? 0x66c465 : 0x4da653, 0.72);
+      yOcta(yardCast, rx2 + 0.1, 2.54, 2.74, 0.07,
+        v2FlowerCols[rv % v2FlowerCols.length], 0.85);
+    }
+    yLeaf(yardCast, -0.36, 2.16, 2.62, 0.13, 0x55b05a, 0.9);
+    yLeaf(yardCast, 0.38, 2.12, 2.58, 0.12, 0x43934c, 0.9);
+    // Lentera gantung tengah gerbang (glow hangat).
+    yCyl(yardCast, 0, 2.2, 2.6, 0.018, 0.018, 0.18, 0x2f5d4a, 5);
+    yCone(yardCast, 0, 2.13, 2.6, 0.14, 0.12, 0x2f5d4a, 6);
+    yBox(yardGlow, 0, 1.98, 2.6, 0.14, 0.19, 0.14, 0xffd98a);
+    yBox(yardCast, 0, 1.86, 2.6, 0.17, 0.05, 0.17, 0x2f5d4a);
+    // Tepian krem fondasi rumah + pot bunga mengapit tangga teras.
+    yBox(yardFlat, 0, 0.07, -2.62, 7.5, 0.14, 0.34, 0xf3e6c8);
+    yBox(yardFlat, -3.62, 0.07, -6.9, 0.34, 0.14, 8.9, 0xf3e6c8);
+    yBox(yardFlat, 3.62, 0.07, -6.9, 0.34, 0.14, 8.9, 0xf3e6c8);
+    yBox(yardFlat, 0, 0.07, -11.25, 7.5, 0.14, 0.34, 0xeaddba);
+    [-0.85, 1.55].forEach(function (px, pi2) {
+      yCyl(yardCast, px, 0.26, -1.95, 0.34, 0.26, 0.52, 0xd97b5f, 9);
+      yCyl(yardCast, px, 0.55, -1.95, 0.38, 0.35, 0.12, 0xe88ca0, 9);
+      yLeaf(yardCast, px, 0.78, -1.95, 0.36, 0x4da653, 0.72);
+      for (var pf2 = 0; pf2 < 5; pf2++) {
+        var pa2 = pf2 * 1.26 + pi2;
+        yOcta(yardCast, px + Math.cos(pa2) * 0.26, 0.92,
+          -1.95 + Math.sin(pa2) * 0.26, 0.09,
+          v2FlowerCols[(pf2 + pi2 * 2) % v2FlowerCols.length], 0.85);
+      }
+      obstacles.push({ x: px, z: -1.95, r: 0.4 });
+    });
+    // Lentera tanah mungil mengapit jalan batu di dalam gerbang.
+    [[-0.95, 1.4], [0.95, 0.2], [-0.95, -1.0]].forEach(function (lp) {
+      yBox(yardCast, lp[0], 0.16, lp[1], 0.2, 0.32, 0.2, 0x8a623d);
+      yBox(yardGlow, lp[0], 0.42, lp[1], 0.16, 0.2, 0.16, 0xffd98a);
+      yCone(yardCast, lp[0], 0.58, lp[1], 0.17, 0.13, 0x2f5d4a, 4);
     });
   })();
 
@@ -5749,6 +5827,61 @@
     pendant(-5.4, 6.7, -4.2, 0.9);
     pendant(3.1, 6.7, -3.4, 1.0);
 
+    // ----- Visual V3: interior hangat (prop dinding & cahaya) -----
+    // Lampu untai di fascia mezanin, karangan daun di rak mantel,
+    // sconce mengapit lukisan perapian, piring dinding, bantal
+    // lantai di karpet, dan bunting pastel di dinding foyer.
+    // Semua masuk daftar mesh interior yang sama: nol draw call baru,
+    // tabrakan & interaksi tidak berubah.
+    (function interiorV3() {
+      var bulbCols = [0xffd98a, 0xf7c8d8, 0xbfe3ff, 0xffe9a8];
+      for (var mb = 0; mb < 25; mb++) {
+        var mx3 = -8.4 + mb * 0.7;
+        var sag = Math.sin((mb % 4) / 4 * Math.PI) * 0.09;
+        yOcta(inGlow, mx3, 3.1 - sag, -1.04, 0.04,
+          bulbCols[mb % bulbCols.length], 1.25);
+      }
+      // Karangan daun + buah menyusuri rak mantel perapian.
+      for (var mg = 0; mg < 9; mg++) {
+        var mz3 = -0.05 + mg * 0.25;
+        yLeaf(inCast, -8.32, 2.3, mz3, 0.14, mg % 2 ? 0x55b05a : 0x43934c, 0.62);
+        if (mg % 2 === 0) yOcta(inCast, -8.24, 2.34, mz3 + 0.08, 0.05,
+          mg % 4 ? 0xe94f4f : 0xf2c94c, 0.9);
+      }
+      // Sconce dinding mengapit lukisan di atas mantel.
+      [-0.35, 2.25].forEach(function (sz3) {
+        yBox(inCast, -8.9, 3.35, sz3, 0.16, 0.3, 0.12, 0xc9a35e);
+        yCone(inCast, -8.78, 3.56, sz3, 0.15, 0.16, 0x3e7d74, 8);
+        yOcta(inGlow, -8.78, 3.42, sz3, 0.07, 0xffd98a, 1.2);
+      });
+      // Piring dinding dekoratif di dinding barat utara perapian.
+      [[-8.96, 2.6, -2.6, 0.3, 0x7fb3c8], [-8.96, 3.15, -3.25, 0.24, 0xeb6fb0],
+       [-8.96, 2.45, -3.35, 0.2, 0xf2c94c]].forEach(function (pl) {
+        yCyl(inCast, pl[0], pl[1], pl[2], pl[3], pl[3], 0.05, 0xfffaf0, 14, 0, Math.PI / 2);
+        yCyl(inFlat, pl[0] + 0.04, pl[1], pl[2], pl[3] * 0.62, pl[3] * 0.62,
+          0.03, pl[4], 12, 0, Math.PI / 2);
+      });
+      // Bantal lantai di tepi karpet bundar ruang keluarga.
+      [[-6.9, -0.35, 0xeb6fb0, 0.4], [-5.35, -0.55, 0x7fb3c8, -0.3]].forEach(function (cu) {
+        ySph(inCast, cu[0], 0.17, cu[1], 0.42, cu[2], 1, 0.42, 1);
+        yOcta(inCast, cu[0], 0.36, cu[1], 0.07, 0xfff6e3, 0.6);
+        inCirc(cu[0], cu[1], 0.42, 0, 0.4);
+      });
+      // Bunting pastel melengkung di dinding selatan foyer.
+      var flagCols = [0xeb6fb0, 0xf2c94c, 0x7fb3c8, 0x8fd473, 0xf2994a];
+      for (var bf = 0; bf < 11; bf++) {
+        var bx3 = -2.75 + bf * 0.55;
+        var by3 = 3.62 - Math.sin(bf / 10 * Math.PI) * 0.34;
+        yAdd(inCast, new THREE.ConeGeometry(0.17, 0.34, 4),
+          flagCols[bf % flagCols.length], bx3, by3, 6.9, Math.PI / 4,
+          1, 1, 0.32, Math.PI, 0);
+      }
+      // Karangan pintu dari dalam + keset hati foyer.
+      yAdd(inCast, new THREE.TorusGeometry(0.27, 0.1, 6, 14), 0x357a44,
+        0, 1.62, 6.93, 0, 1, 1, 0.55);
+      yOcta(inCast, 0, 1.3, 6.86, 0.08, 0xc65b63, 0.9);
+    })();
+
     // ----- Gabung mesh interior per material -----
     function buildIn(list, cast, glow) {
       if (!list.length) return;
@@ -5957,6 +6090,69 @@
     houseGroup.add(house);
     houseGroup.remove(housePlaceholder);
   });
+
+  // ---------- Visual V3: detail eksterior rumah Up ----------
+  // Overlay prosedural menempel di houseGroup (ikut terbang di
+  // 104/104): lis scallop krem di tepi atap teras & lisplang
+  // segitiga, karangan daun berbuah di pintu, lentera teras
+  // mengapit pintu, keranjang bunga gantung di sudut teras.
+  // Digabung jadi 2 mesh (cast + glow), fasad GLB tidak diubah.
+  (function houseTrimV3() {
+    var cast = [], glow = [];
+    var CREAM = 0xfff6e3, GREEN = 0x2f5d4a;
+    // Lis scallop tepi depan atap teras.
+    for (var sc3 = 0; sc3 < 17; sc3++) {
+      yBall(cast, -2.72 + sc3 * 0.34, 2.86, -2.38, 0.13,
+        sc3 % 2 ? CREAM : 0xf3e6c8, 0.72);
+    }
+    yBox(cast, 0, 2.97, -2.4, 5.85, 0.09, 0.1, CREAM);
+    // Lis scallop lisplang segitiga depan (dua sisi miring ke puncak).
+    for (var g3 = 0; g3 <= 10; g3++) {
+      var gt = g3 / 10;
+      yBall(cast, -2.95 + gt * 2.95, 4.62 + gt * 2.62, -4.62, 0.12, CREAM, 0.8);
+      yBall(cast, 2.95 - gt * 2.95, 4.62 + gt * 2.62, -4.62, 0.12, CREAM, 0.8);
+    }
+    yOcta(cast, 0, 7.42, -4.62, 0.17, 0xf2c94c, 1.25);
+    // Karangan daun di pintu teal (di bawah jendela oval).
+    yAdd(cast, new THREE.TorusGeometry(0.3, 0.11, 6, 14), 0x357a44,
+      0.35, 1.18, -2.74, 0, 1, 1, 0.62);
+    for (var b3 = 0; b3 < 8; b3++) {
+      var ba3 = b3 / 8 * Math.PI * 2 + 0.3;
+      yOcta(cast, 0.35 + Math.cos(ba3) * 0.3, 1.18 + Math.sin(ba3) * 0.3,
+        -2.66, 0.055, b3 % 2 ? 0xe94f4f : 0xf2c94c, 0.9);
+    }
+    yCone(cast, 0.24, 0.82, -2.66, 0.09, 0.2, 0xc65b63, 5, 0, 0.7);
+    yCone(cast, 0.46, 0.82, -2.66, 0.09, 0.2, 0xc65b63, 5, 0, -0.7);
+    // Lentera teras mengapit pintu + keranjang bunga sudut teras.
+    [-0.62, 1.32].forEach(function (lx3) {
+      yBox(cast, lx3, 2.42, -2.78, 0.07, 0.07, 0.3, GREEN);
+      yCone(cast, lx3, 2.34, -2.62, 0.16, 0.14, GREEN, 6);
+      yBox(glow, lx3, 2.16, -2.62, 0.16, 0.22, 0.16, 0xffd98a);
+      yBox(cast, lx3, 2.02, -2.62, 0.19, 0.05, 0.19, GREEN);
+    });
+    [-2.45, 2.75].forEach(function (hx3, hi3) {
+      yCyl(cast, hx3, 2.62, -2.5, 0.018, 0.018, 0.34, 0x8a623d, 5);
+      yCyl(cast, hx3, 2.36, -2.5, 0.3, 0.2, 0.26, 0xa87c4a, 8);
+      yLeaf(cast, hx3, 2.56, -2.5, 0.32, 0x4da653, 0.66);
+      for (var hf = 0; hf < 5; hf++) {
+        var ha = hf * 1.26 + hi3 * 0.7;
+        yOcta(cast, hx3 + Math.cos(ha) * 0.24, 2.66,
+          -2.5 + Math.sin(ha) * 0.24, 0.075,
+          v2FlowerCols[(hf + hi3 * 3) % v2FlowerCols.length], 0.85);
+      }
+      yLeaf(cast, hx3 + 0.2, 2.18, -2.44, 0.13, 0x55b05a, 1.1);
+    });
+    [[cast, false], [glow, true]].forEach(function (pair) {
+      var mesh = new THREE.Mesh(
+        THREE.BufferGeometryUtils.mergeGeometries(pair[0], false),
+        pair[1]
+          ? new THREE.MeshBasicMaterial({ vertexColors: true })
+          : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 }));
+      mesh.castShadow = !pair[1];
+      mesh.receiveShadow = !pair[1];
+      houseGroup.add(mesh);
+    });
+  })();
 
   // ---------- Avatar resmi gabungan (port dari golden3 KayKitAvatar.ts) ----------
   // Badan KayKit Adventurers (CC0, Kay Lousberg) hasil edit dari leher ke
@@ -6287,9 +6483,30 @@
     }
     balloonGeo.computeVertexNormals();
   })();
+  // V3: simpul kerucut di ujung bawah + sorotan atas lewat vertex
+  // color (dikalikan warna instans), supaya tiap balon terbaca
+  // bulat dan gugusan 104 terbaca dari jauh. Tetap 1 draw call.
+  (function balloonV3() {
+    var knot = new THREE.ConeGeometry(0.13, 0.2, 6);
+    knot.rotateX(Math.PI);
+    knot.translate(0, -0.68, 0);
+    var merged = THREE.BufferGeometryUtils.mergeGeometries(
+      [balloonGeo, knot], false);
+    var pos2 = merged.getAttribute('position');
+    var cols = new Float32Array(pos2.count * 3);
+    for (var ci = 0; ci < pos2.count; ci++) {
+      var t2 = Math.max(0, Math.min(1, (pos2.getY(ci) + 0.75) / 1.45));
+      var f2 = 0.8 + t2 * 0.45;
+      cols[ci * 3] = f2; cols[ci * 3 + 1] = f2; cols[ci * 3 + 2] = f2;
+    }
+    merged.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    balloonGeo = merged;
+  })();
   var balloonsMesh = new THREE.InstancedMesh(
     balloonGeo,
-    new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0 }),
+    new THREE.MeshStandardMaterial({
+      roughness: 0.24, metalness: 0, vertexColors: true
+    }),
     BALLOON_TOTAL
   );
   balloonsMesh.castShadow = false; // hemat: tidak digambar di shadow-map
@@ -6307,12 +6524,12 @@
   var slots = [];
   for (var bi2 = 0; bi2 < BALLOON_TOTAL; bi2++) {
     var ang2 = bi2 * 2.39996;
-    var rad2 = 0.35 + 3.15 * Math.sqrt((bi2 + 0.5) / BALLOON_TOTAL);
+    var rad2 = 0.35 + 3.45 * Math.sqrt((bi2 + 0.5) / BALLOON_TOTAL);
     slots.push({
       x: Math.cos(ang2) * rad2,
-      y: 0.8 + 1.9 * (1 - Math.pow(rad2 / 3.7, 2)) + ((bi2 * 37) % 10) / 10 * 0.4,
+      y: 0.8 + 2.05 * (1 - Math.pow(rad2 / 4.0, 2)) + ((bi2 * 37) % 10) / 10 * 0.4,
       z: Math.sin(ang2) * rad2,
-      s: 0.95 + ((bi2 * 29) % 10) / 10 * 0.32
+      s: 1.05 + ((bi2 * 29) % 10) / 10 * 0.34
     });
   }
   // status: 0 sembunyi, 1 menunggu giliran lahir, 2 terbang, 3 menetap
