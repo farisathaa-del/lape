@@ -659,6 +659,20 @@
      berbangku yang bisa diduduki. Posisi, tabrakan lama, data
      tabungan, dan mekanik tidak berubah; dua benda baru punya
      tabrakan dan interaksi sendiri.</p>
+  <h3>Visual V5 cahaya &amp; polish akhir</h3>
+  <p>Tahap terakhir urutan visual riset Animal Crossing: empat fase
+     cahaya mengikuti jam WIB — pagi keemasan dengan matahari rendah
+     di timur, siang cerah, senja oranye dengan matahari rendah di
+     barat, malam biru tua yang tidak pekat dengan bulan besar dan
+     bintang. Matahari menyusuri busurnya dan bayangan ikut bergeser;
+     langit, kabut, awan, dan eksposur dikalibrasi satu palet untuk
+     keempat fase. Menjelang senja semua lampu dan lentera menyala
+     hangat berhalo (titik cahaya palsu, bukan lampu sungguhan,
+     supaya HP tetap ringan), cahaya teras menguat, dan
+     kunang-kunang melayang di taman, piknik, dan halaman. Demo
+     waktu di sheet Berdua kini punya tombol Pagi. Fungsi siang dan
+     malam tetap sama persis; posisi, tabrakan, interaksi, data
+     tabungan, dan mekanik tidak berubah.</p>
   <h3>Visual V2 pohon, bunga &amp; rumput</h3>
   <p>Tahap kedua urutan visual riset Animal Crossing: tiga varian
      pohon (buah, rindang termasuk sakura, cemara berscallop)
@@ -1155,6 +1169,7 @@
   <h3>Waktu &amp; musim (demo)</h3>
   <div class="chipRow" id="timeRow">
     <button type="button" data-time="wib" class="on">Ikuti WIB</button>
+    <button type="button" data-time="pagi">Pagi</button>
     <button type="button" data-time="siang">Siang</button>
     <button type="button" data-time="senja">Senja</button>
     <button type="button" data-time="malam">Malam</button>
@@ -1366,7 +1381,7 @@
   // ---------- Cahaya ----------
   var hemiLight = new THREE.HemisphereLight(0xfff2d8, 0x86b364, 0.95);
   scene.add(hemiLight);
-  var skyMesh = null; // diisi kubah langit; ditinting siang/malam tahap 11
+  var skyMesh = null, skyT = null; // kubah langit; gradasinya dilukis ulang per fase (V5)
   var sun = new THREE.DirectionalLight(0xffe0ae, 2.5);
   sun.position.set(30, 42, 22);
   sun.castShadow = true;
@@ -1425,7 +1440,8 @@
   // Ref mesh benda bergerak (diisi saat dibangun di halaman rumah).
   var mailboxDoorPivot = null, mailboxEnvelope = null;
   var mailboxState = { open: false, angle: 0 };
-  var lampParts = [];    // {mesh, on}
+  var lampParts = [];    // {mesh, on, at?} kaca lampu hidup-mati
+  var yardGlowMesh = null, houseGlowMesh = null; // lentera tetap (V5 ditinting senja-malam)
   var teapotGroup = null, teapotAnim = { t: 99 };
   var barrelLidPivot = null, barrelState = { open: false, angle: 0 };
   var canGroup = null, canAnim = { t: 99 };
@@ -1978,8 +1994,10 @@
     var cols = new Float32Array(sp.count * 3);
     var horizon = new THREE.Color(0xdff3e2), mid = new THREE.Color(0x93d4f0),
         top = new THREE.Color(0x4fb2e6), tmpC = new THREE.Color();
+    skyT = [];
     for (var i = 0; i < sp.count; i++) {
       var t = Math.max(0, Math.min(1, sp.getY(i) / 175 * 0.5 + 0.5));
+      skyT.push(t);
       if (t < 0.55) tmpC.copy(horizon).lerp(mid, t / 0.55);
       else tmpC.copy(mid).lerp(top, (t - 0.55) / 0.45);
       cols[i * 3] = tmpC.r; cols[i * 3 + 1] = tmpC.g; cols[i * 3 + 2] = tmpC.b;
@@ -2640,7 +2658,7 @@
       hint: function () { return lamp.on ? 'Ketuk lampu untuk mematikan' : 'Ketuk lampu untuk menyalakan'; },
       action: function () {
         lamp.on = !lamp.on;
-        lamp.mesh.material.color.setHex(lamp.on ? 0xffd98a : 0x8fa8ad);
+        refreshLampVisual(lamp);
         sfx(lamp.on ? 'lampOn' : 'lampOff');
       }
     });
@@ -3133,7 +3151,8 @@
       }), false);
     var gardenLamp = {
       mesh: new THREE.Mesh(gardenGlowGeo, new THREE.MeshBasicMaterial({ color: 0xffd98a })),
-      on: true
+      on: true,
+      at: gardenLampPos.map(function (lp) { return [lp[0], 1.66, lp[1]]; })
     };
     scene.add(gardenLamp.mesh);
     lampParts.push(gardenLamp);
@@ -3145,7 +3164,7 @@
         hint: function () { return gardenLamp.on ? 'Ketuk lampu taman untuk mematikan' : 'Ketuk lampu taman untuk menyalakan'; },
         action: function () {
           gardenLamp.on = !gardenLamp.on;
-          gardenLamp.mesh.material.color.setHex(gardenLamp.on ? 0xffd98a : 0x8fa8ad);
+          refreshLampVisual(gardenLamp);
           sfx(gardenLamp.on ? 'lampOn' : 'lampOff');
         }
       });
@@ -3865,7 +3884,7 @@
         hint: function () { return glow.on ? 'Ketuk lentera piknik untuk mematikan' : 'Ketuk lentera piknik untuk menyalakan'; },
         action: function () {
           glow.on = !glow.on;
-          glow.mesh.material.color.setHex(glow.on ? 0xffd98a : 0x8fa8ad);
+          refreshLampVisual(glow);
           sfx(glow.on ? 'lampOn' : 'lampOff');
         }
       });
@@ -4351,7 +4370,7 @@
         },
         action: function () {
           lamp.on = !lamp.on;
-          lamp.mesh.material.color.setHex(lamp.on ? 0xffd98a : 0x8fa8ad);
+          refreshLampVisual(lamp);
           sfx(lamp.on ? 'lampOn' : 'lampOff');
         }
       });
@@ -4833,6 +4852,7 @@
         : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 }));
     mesh.castShadow = cast;
     mesh.receiveShadow = !glow;
+    if (glow) yardGlowMesh = mesh;
     scene.add(mesh);
   }
   buildYard(yardCast, true, false);
@@ -6445,6 +6465,7 @@
           : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 }));
       mesh.castShadow = !pair[1];
       mesh.receiveShadow = !pair[1];
+      if (pair[1]) houseGlowMesh = mesh;
       houseGroup.add(mesh);
     });
   })();
@@ -8675,11 +8696,51 @@
     scene.add(m);
     return m;
   })();
-  var SKY_DAY = new THREE.Color(0xffffff), SKY_DUSK = new THREE.Color(0xf6c39a),
-      SKY_NIGHT = new THREE.Color(0x33456e);
-  var FOG_DAY = new THREE.Color(0xd6efe4), FOG_DUSK = new THREE.Color(0xf2cda6),
-      FOG_NIGHT = new THREE.Color(0x27364f);
-  var SUN_DAY = new THREE.Color(0xffe0ae), SUN_NIGHT = new THREE.Color(0xa9c2e8);
+  // ----- Visual V5: cahaya empat fase WIB + polish akhir -----
+  // Pagi keemasan (matahari rendah di timur), siang cerah, senja
+  // oranye (matahari rendah di barat), malam biru tua tidak pekat
+  // dengan bulan besar, lampu emissive berhalo, dan kunang-kunang.
+  // Semua titik cahaya palsu (emissive + halo Points aditif, 1 draw
+  // call), bukan point light sungguhan — budget HP tetap aman.
+  // Gradasi kubah dilukis ulang per fase (tint saja membuat biru
+  // langit jadi abu-abu, bukan oranye).
+  var SKY_PAL = {
+    day:   [0xdff3e2, 0x93d4f0, 0x4fb2e6],
+    dawn:  [0xffcf8f, 0xf0a868, 0x6fa8d8],
+    dusk:  [0xffab4a, 0xee7434, 0x4a6fb5],
+    night: [0x2c3e5e, 0x22355c, 0x16264a]
+  };
+  Object.keys(SKY_PAL).forEach(function (k) {
+    SKY_PAL[k] = SKY_PAL[k].map(function (hex) { return new THREE.Color(hex); });
+  });
+  var _skyA = new THREE.Color(), _skyB = new THREE.Color();
+  function paintSky(d, n, dawn) {
+    if (!skyMesh || !skyT) return;
+    var warm = dawn ? SKY_PAL.dawn : SKY_PAL.dusk;
+    var cols = skyMesh.geometry.getAttribute('color');
+    for (var i = 0; i < skyT.length; i++) {
+      var t = skyT[i], band = t < 0.55 ? 0 : 1;
+      var f = t < 0.55 ? t / 0.55 : (t - 0.55) / 0.45;
+      _skyA.copy(SKY_PAL.day[band]).lerp(SKY_PAL.day[band + 1], f);
+      _skyB.copy(warm[band]).lerp(warm[band + 1], f);
+      _skyA.lerp(_skyB, d);
+      _skyB.copy(SKY_PAL.night[band]).lerp(SKY_PAL.night[band + 1], f);
+      _skyA.lerp(_skyB, n);
+      cols.setXYZ(i, _skyA.r, _skyA.g, _skyA.b);
+    }
+    cols.needsUpdate = true;
+  }
+  var FOG_DAY = new THREE.Color(0xd6efe4), FOG_DAWN = new THREE.Color(0xf2ddba),
+      FOG_DUSK = new THREE.Color(0xf0b47e), FOG_NIGHT = new THREE.Color(0x27364f);
+  var SUN_DAY = new THREE.Color(0xffe7bd), SUN_LOW = new THREE.Color(0xff9448),
+      SUN_NIGHT = new THREE.Color(0xa9c2e8);
+  var HEMI_DAY = new THREE.Color(0xfff2d8), HEMI_DUSK = new THREE.Color(0xffd9b0),
+      HEMI_NIGHT = new THREE.Color(0x8fa8d8);
+  var GND_DAY = new THREE.Color(0x86b364), GND_NIGHT = new THREE.Color(0x3d5a4a);
+  var CLOUD_DAY = new THREE.Color(0xffffff), CLOUD_DUSK = new THREE.Color(0xf7c0a8),
+      CLOUD_NIGHT = new THREE.Color(0x54688f);
+  var LAMP_PALE = new THREE.Color(0xf3e3bb), LAMP_WARM = new THREE.Color(0xffd98a),
+      LAMP_OFF = new THREE.Color(0x8fa8ad);
   var _c1 = new THREE.Color(), _c2 = new THREE.Color();
   function phaseOf(hourFloat) {
     var night = hourFloat < 4.5 ? 1
@@ -8687,35 +8748,201 @@
       : hourFloat < 17 ? 0
       : hourFloat < 19.5 ? (hourFloat - 17) / 2.5 : 1;
     var dusk = Math.max(
-      Math.exp(-Math.pow(hourFloat - 6, 2) / 1.4),
-      Math.exp(-Math.pow(hourFloat - 18.1, 2) / 1.4));
+      Math.exp(-Math.pow(hourFloat - 6.2, 2) / 1.5),
+      Math.exp(-Math.pow(hourFloat - 18.15, 2) / 1.5));
     var label = night > 0.75 ? 'Malam' : dusk > 0.45 ? (hourFloat < 12 ? 'Pagi' : 'Senja')
       : hourFloat < 10 ? 'Pagi' : hourFloat < 15 ? 'Siang' : 'Sore';
     return { night: night, dusk: dusk * (1 - night * 0.55), label: label };
   }
-  function applyDayNight() {
-    var n = mech.nightness, d = mech.duskness;
-    if (skyMesh) {
-      _c1.copy(SKY_DAY).lerp(SKY_DUSK, d).lerp(SKY_NIGHT, n);
-      skyMesh.material.color.copy(_c1);
+  // Tekstur halo lembut bersama (lampu, bulan, matahari rendah).
+  var haloTex = (function () {
+    var cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    var x = cv.getContext('2d');
+    var g = x.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.35, 'rgba(255,255,255,.45)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(cv);
+  })();
+  // Halo semua lampu dalam satu Points aditif: warna titik hitam =
+  // padam, jadi lampu yang dimatikan ikut kehilangan halonya.
+  var haloOwners = []; // lamp ref atau null (lentera tetap selalu menyala)
+  var haloPts = (function () {
+    var pos = [];
+    lampParts.forEach(function (l) {
+      var at = l.at || [[l.mesh.position.x, l.mesh.position.y, l.mesh.position.z]];
+      at.forEach(function (p) { pos.push(p[0], p[1], p[2]); haloOwners.push(l); });
+    });
+    // Lentera tetap: gerbang + tanah di dalam gerbang.
+    [[0, 1.98, 2.6], [-0.95, 0.42, 1.4], [0.95, 0.42, 0.2], [-0.95, 0.42, -1.0]]
+      .forEach(function (p) { pos.push(p[0], p[1], p[2]); haloOwners.push(null); });
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(
+      new Float32Array(pos.length), 3));
+    var m = new THREE.Points(g, new THREE.PointsMaterial({
+      map: haloTex, size: 2.6, vertexColors: true, transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+    }));
+    m.frustumCulled = false;
+    m.visible = false;
+    scene.add(m);
+    return m;
+  })();
+  // Halo lentera teras ikut houseGroup (ikut terbang di 104/104).
+  var porchHaloPts = (function () {
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(
+      new Float32Array([-0.62, 2.16, -2.62, 1.32, 2.16, -2.62]), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(6), 3));
+    var m = new THREE.Points(g, haloPts.material);
+    m.frustumCulled = false;
+    m.visible = false;
+    houseGroup.add(m);
+    return m;
+  })();
+  function refreshHalos(glow) {
+    var col = haloPts.geometry.getAttribute('color');
+    for (var i = 0; i < haloOwners.length; i++) {
+      var on = !haloOwners[i] || haloOwners[i].on;
+      var k = on ? glow * 0.95 : 0;
+      col.setXYZ(i, k, k * 0.72, k * 0.38);
     }
-    _c1.copy(FOG_DAY).lerp(FOG_DUSK, d).lerp(FOG_NIGHT, n);
+    col.needsUpdate = true;
+    var pc = porchHaloPts.geometry.getAttribute('color');
+    for (var j = 0; j < 2; j++) pc.setXYZ(j, glow * 0.95, glow * 0.68, glow * 0.36);
+    pc.needsUpdate = true;
+    haloPts.visible = porchHaloPts.visible = glow > 0.03;
+  }
+  function refreshLampVisual(l) {
+    var glow = mech.glowNow || 0;
+    if (l.on) {
+      l.mesh.material.color.copy(LAMP_PALE).lerp(LAMP_WARM, glow)
+        .multiplyScalar(1 + glow * 0.4);
+    } else {
+      l.mesh.material.color.copy(LAMP_OFF);
+    }
+    refreshHalos(glow);
+  }
+  // Bulan besar aksen malam + halo; matahari rendah berhalo pagi/senja.
+  var moonMesh = (function () {
+    var grp = new THREE.Group();
+    var disc = new THREE.Mesh(new THREE.CircleGeometry(9.5, 24),
+      new THREE.MeshBasicMaterial({ color: 0xf6efdb, transparent: true,
+        opacity: 0, fog: false, depthWrite: false }));
+    var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex,
+      color: 0xbdd2f2, transparent: true, opacity: 0, fog: false,
+      depthWrite: false, blending: THREE.AdditiveBlending }));
+    halo.scale.set(46, 46, 1);
+    grp.add(halo); grp.add(disc);
+    grp.position.set(-62, 42, -132);
+    grp.lookAt(0, 0, 0);
+    grp.visible = false;
+    scene.add(grp);
+    return grp;
+  })();
+  var sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex,
+    color: 0xffa050, transparent: true, opacity: 0, fog: false,
+    depthWrite: false, blending: THREE.AdditiveBlending }));
+  sunGlow.scale.set(64, 64, 1);
+  sunGlow.visible = false;
+  scene.add(sunGlow);
+  // Kunang-kunang di taman, piknik, halaman, dan tikungan jalan.
+  var fireflyBase = [];
+  var fireflyPts = (function () {
+    var centers = [[-33, 13], [30, -11], [0, 6], [-14, 6], [16, -3], [-3, 15]];
+    var pos = [];
+    for (var i = 0; i < 90; i++) {
+      var c = centers[i % centers.length];
+      var bx = c[0] + (Math.random() - 0.5) * 11;
+      var by = 0.5 + Math.random() * 1.5;
+      var bz = c[1] + (Math.random() - 0.5) * 9;
+      fireflyBase.push([bx, by, bz, Math.random() * Math.PI * 2]);
+      pos.push(bx, by, bz);
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+    var m = new THREE.Points(g, new THREE.PointsMaterial({
+      map: haloTex, color: 0xffe9a0, size: 0.32, transparent: true,
+      opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    m.frustumCulled = false;
+    m.visible = false;
+    scene.add(m);
+    return m;
+  })();
+  function applyDayNight() {
+    var n = mech.nightness, d = mech.duskness, h = mech.hourFloat || 11;
+    var dawn = h < 12;
+    if (Math.abs(d - (mech._skyD || 0)) > 0.01 ||
+        Math.abs(n - (mech._skyN || 0)) > 0.01 || mech._skyDawn !== dawn) {
+      mech._skyD = d; mech._skyN = n; mech._skyDawn = dawn;
+      paintSky(d, n, dawn);
+    }
+    _c1.copy(FOG_DAY).lerp(dawn ? FOG_DAWN : FOG_DUSK, d).lerp(FOG_NIGHT, n);
     scene.fog.color.copy(_c1);
     scene.background.copy(_c1);
-    sun.intensity = 2.5 - n * 1.95 - d * 0.5;
-    sun.color.copy(_c2.copy(SUN_DAY).lerp(SUN_NIGHT, n));
-    hemiLight.intensity = 0.95 - n * 0.52;
-    clouds.material.color.setScalar(1 - n * 0.62);
-    clouds.material.opacity = 0.94 - n * 0.25;
-    starsMesh.material.opacity = n * 0.9;
-    starsMesh.visible = n > 0.02; // siang: hemat 1 draw call
-    // Lampu lebih hangat terang di malam; fungsi sama persis.
-    if (Math.abs(n - mech.lampNight) > 0.03) {
-      mech.lampNight = n;
+    // Matahari menyusuri busur timur-barat; malam diganti cahaya bulan.
+    var ang = (h - 6) / 12 * Math.PI;
+    var elev = Math.max(0, Math.sin(ang));
+    var dayX = Math.cos(ang) * 42, dayY = 13 + elev * 34;
+    sun.position.set(
+      dayX * (1 - n) + (-26) * n,
+      dayY * (1 - n) + 36 * n,
+      22 * (1 - n) + (-14) * n);
+    sun.intensity = (2.35 - d * 0.6) * (1 - n) + n * 0.7;
+    sun.color.copy(_c2.copy(SUN_DAY).lerp(SUN_LOW, d).lerp(SUN_NIGHT, n));
+    hemiLight.intensity = 1.0 - n * 0.38 - d * 0.05;
+    hemiLight.color.copy(_c2.copy(HEMI_DAY).lerp(HEMI_DUSK, d).lerp(HEMI_NIGHT, n));
+    hemiLight.groundColor.copy(_c2.copy(GND_DAY).lerp(GND_NIGHT, n));
+    renderer.toneMappingExposure = 1.09 - n * 0.06 - d * 0.02;
+    clouds.material.color.copy(
+      _c2.copy(CLOUD_DAY).lerp(CLOUD_DUSK, d).lerp(CLOUD_NIGHT, n));
+    clouds.material.opacity = 0.94 - n * 0.3;
+    starsMesh.material.opacity = n * 0.95;
+    starsMesh.visible = n > 0.02; // siang: hemat draw call
+    moonMesh.visible = n > 0.03;
+    if (moonMesh.visible) {
+      moonMesh.children[0].material.opacity = n * 0.5;
+      moonMesh.children[1].material.opacity = n;
+    }
+    sunGlow.visible = d > 0.04 && n < 0.85;
+    if (sunGlow.visible) {
+      var gl = Math.sqrt(dayX * dayX + dayY * dayY + 22 * 22);
+      // Halo matahari ditaruh di langit utara supaya terlihat kamera;
+      // arah cahaya/bayangan tetap dari busur sebenarnya.
+      sunGlow.position.set(dayX / gl * 150, Math.max(6, dayY / gl * 150), -22 / gl * 150);
+      sunGlow.material.opacity = d * 0.8 * (1 - n);
+      sunGlow.material.color.setHex(dawn ? 0xffb066 : 0xff8a42);
+    }
+    // Lampu menyala senja-malam: kaca menghangat, halo muncul,
+    // lentera tetap ikut terang, cahaya teras menguat.
+    var glow = Math.min(1, d * 0.9 + n);
+    mech.glowNow = glow;
+    if (porchLight) porchLight.intensity = 1.2 + glow * 7;
+    if (Math.abs(glow - mech.lampNight) > 0.02) {
+      mech.lampNight = glow;
       lampParts.forEach(function (l) {
-        l.mesh.material.color.setHex(l.on
-          ? (n > 0.5 ? 0xffe9a8 : 0xffd98a) : 0x8fa8ad);
+        if (l.on) {
+          l.mesh.material.color.copy(LAMP_PALE).lerp(LAMP_WARM, glow)
+            .multiplyScalar(1 + glow * 0.4);
+        } else {
+          l.mesh.material.color.copy(LAMP_OFF);
+        }
       });
+      var boost = 0.8 + glow * 0.45;
+      if (yardGlowMesh) yardGlowMesh.material.color.setRGB(boost, boost * 0.92, boost * 0.78);
+      if (houseGlowMesh) houseGlowMesh.material.color.setRGB(boost, boost * 0.92, boost * 0.78);
+      refreshHalos(glow);
+    }
+    // Kunang-kunang muncul menjelang malam, berdenyut lembut.
+    var ff = Math.max(0, Math.min(1, n * 1.25 + d * 0.3 - 0.18));
+    fireflyPts.visible = ff > 0.02 && !inside;
+    if (fireflyPts.visible) {
+      fireflyPts.material.opacity =
+        ff * (0.72 + 0.28 * Math.sin(elapsed * 2.1));
     }
   }
   document.getElementById('timeRow').addEventListener('click', function (e) {
@@ -8746,17 +8973,20 @@
     if (mech.clockT <= 0) {
       mech.clockT = 0.5;
       var w = wibNow();
-      var hourFloat = mech.timeMode === 'siang' ? 11
-        : mech.timeMode === 'senja' ? 18.1
+      var hourFloat = mech.timeMode === 'pagi' ? 6.2
+        : mech.timeMode === 'siang' ? 11
+        : mech.timeMode === 'senja' ? 18.15
         : mech.timeMode === 'malam' ? 21.5
         : w.hour + w.minute / 60;
       var ph = phaseOf(hourFloat);
       mech._nightT = ph.night;
       mech._duskT = ph.dusk;
+      mech._hourT = hourFloat;
       if (!mech._phaseInit) { // frame pertama: langsung sesuai jam WIB
         mech._phaseInit = true;
         mech.nightness = ph.night;
         mech.duskness = ph.dusk;
+        mech.hourFloat = hourFloat;
       }
       clockLineEl.textContent = wibClockStr(w) + ' · ' + ph.label +
         ' · ' + seasonOf(w.month) +
@@ -8770,7 +9000,24 @@
     var lk = 1 - Math.exp(-1.6 * dt);
     mech.nightness += ((mech._nightT || 0) - mech.nightness) * lk;
     mech.duskness += ((mech._duskT || 0) - mech.duskness) * lk;
+    // Jam visual ikut bergeser halus (jalur melingkar terpendek)
+    // supaya matahari menyusuri busurnya, tidak melompat.
+    if (mech.hourFloat == null) mech.hourFloat = mech._hourT || 11;
+    var dh = ((mech._hourT || 11) - mech.hourFloat + 36) % 24 - 12;
+    mech.hourFloat = (mech.hourFloat + dh * lk + 24) % 24;
     applyDayNight();
+    // Kunang-kunang melayang pelan di sekitar titik kumpulnya.
+    if (fireflyPts.visible) {
+      var fp = fireflyPts.geometry.getAttribute('position');
+      for (var fi = 0; fi < fireflyBase.length; fi++) {
+        var fb = fireflyBase[fi];
+        fp.setXYZ(fi,
+          fb[0] + Math.sin(elapsed * 0.45 + fb[3]) * 0.9,
+          fb[1] + Math.sin(elapsed * 0.8 + fb[3] * 2) * 0.28,
+          fb[2] + Math.cos(elapsed * 0.38 + fb[3]) * 0.9);
+      }
+      fp.needsUpdate = true;
+    }
 
     // Cuaca lembut di sekitar Faris (hanya di luar rumah).
     weatherPts.visible = !inside;
