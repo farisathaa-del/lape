@@ -28,42 +28,26 @@
     box-shadow: 0 4px 18px rgba(34,64,84,.16);
   }
 
-  /* ---- HUD performa (kiri atas) ---- */
+  /* ---- HUD pemain (kiri atas): balon, total, minggu, jam, mood, sinkron ---- */
   #hud {
     position: fixed; z-index: 5;
     top: calc(10px + env(safe-area-inset-top, 0px));
     left: calc(10px + env(safe-area-inset-left, 0px));
-    padding: 9px 12px 10px; width: min(262px, calc(100vw - 20px)); pointer-events: none;
+    padding: 9px 12px 10px; width: min(238px, calc(100vw - 20px)); pointer-events: none;
   }
-  #hud .stage { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #2e7d5b; text-transform: uppercase; }
-  #fpsRow { display: flex; align-items: baseline; gap: 7px; margin-top: 1px; }
-  #fps { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  #fpsUnit { font-size: 12px; font-weight: 700; color: #5a6b76; }
-  #frameMs { font-size: 12px; color: #5a6b76; font-variant-numeric: tabular-nums; }
-  .budget { margin-top: 7px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
-  .budget .row { display: flex; justify-content: space-between; gap: 14px; margin-top: 3px; }
-  .budget .bar { height: 5px; border-radius: 3px; background: rgba(34,48,58,.12); margin-top: 2px; overflow: hidden; }
-  .budget .fill { height: 100%; width: 0%; border-radius: 3px; background: #35a06b; transition: width .3s; }
-  .budget .fill.warn { background: #e09a2b; }
-  .budget .fill.over { background: #d9534f; }
-  #posLine { margin-top: 7px; font-size: 11px; color: #5a6b76; font-variant-numeric: tabular-nums; }
-  #moveLine { margin-top: 2px; font-size: 11px; font-weight: 700; color: #2e7d5b; font-variant-numeric: tabular-nums; }
-  #saveLine { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(34,48,58,.12);
+  #saveLine { margin-top: 3px;
     font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
   #saveBarWrap { height: 6px; border-radius: 3px; background: rgba(34,48,58,.12); margin-top: 4px; overflow: hidden; }
   #saveBar { height: 100%; width: 0%; border-radius: 3px; background: #e2607a; transition: width .5s; }
   #saveSub { margin-top: 3px; font-size: 11px; color: #5a6b76; font-variant-numeric: tabular-nums; }
   #dataLine { margin-top: 5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     font-size: 11px; font-weight: 700; color: #48606e; font-variant-numeric: tabular-nums; }
-  #dataBadge { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; border-radius: 999px;
-    padding: 2px 7px; border: 1px solid rgba(34,48,58,.25); background: rgba(34,48,58,.08); color: #48606e; }
-  #dataBadge.real { background: #dff3e8; border-color: #2e7d5b; color: #1e5c40; }
-  #dataBadge.mock { background: #fdeec3; border-color: #ecd28f; color: #8a5a08; }
   #dataErr { margin-top: 3px; font-size: 10.5px; line-height: 1.35; color: #9a4a12; display: none; overflow-wrap: break-word; }
   #mockBadge.real { background: #dff3e8; border-color: #2e7d5b; color: #1e5c40; }
 
   /* ---- Tombol kanan atas ---- */
   #conceptBtn {
+    display: none;
     position: fixed; z-index: 6;
     top: calc(10px + env(safe-area-inset-top, 0px));
     right: calc(10px + env(safe-area-inset-right, 0px));
@@ -227,8 +211,8 @@
     top: calc(10px + env(safe-area-inset-top, 0px));
     padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
   }
-  @media (orientation: portrait) { #rotateHint { display: block; top: calc(398px + env(safe-area-inset-top, 0px)); } #spotLabel { top: calc(356px + env(safe-area-inset-top, 0px)); } #toast { top: calc(440px + env(safe-area-inset-top, 0px)); } #hud { width: min(262px, calc(100vw - 132px)); } #fps { font-size: 28px; } }
-  @media (max-height: 500px) { #hud { padding: 7px 10px 8px; } #fps { font-size: 24px; } .budget { margin-top: 4px; } #saveLine { margin-top: 5px; padding-top: 5px; } #moodRow { margin-top: 5px; } #moodRow button { min-height: 26px; } }
+  @media (orientation: portrait) { #rotateHint { display: block; top: calc(398px + env(safe-area-inset-top, 0px)); } #spotLabel { top: calc(356px + env(safe-area-inset-top, 0px)); } #toast { top: calc(440px + env(safe-area-inset-top, 0px)); } #hud { width: min(238px, calc(100vw - 132px)); } }
+  @media (max-height: 500px) { #hud { padding: 7px 10px 8px; } #saveLine { margin-top: 2px; } #moodRow { margin-top: 5px; } #moodRow button { min-height: 26px; } }
 
   /* ---- Loading & error ---- */
   #loading {
@@ -443,23 +427,13 @@
 <div id="fade"></div>
 
 <div id="hud" class="plate" aria-live="off">
-  <div class="stage" id="stageLine">Tahap 13 · Sinkron Dua HP</div>
   <div id="clockLine">– WIB</div>
-  <div id="fpsRow"><span id="fps">–</span><span id="fpsUnit">FPS</span><span id="frameMs"></span></div>
-  <div class="budget">
-    <div class="row"><span>Draw call</span><span id="drawVal">– / 50</span></div>
-    <div class="bar"><div class="fill" id="drawBar"></div></div>
-    <div class="row"><span>Segitiga</span><span id="triVal">– / 100 rb</span></div>
-    <div class="bar"><div class="fill" id="triBar"></div></div>
-  </div>
-  <div id="posLine">Posisi – · Kamera Ikut</div>
-  <div id="moveLine">Diam · 0,0 m/dtk</div>
   <div id="saveLine">Balon 0 / 104</div>
   <div id="saveBarWrap"><div id="saveBar"></div></div>
-  <div id="saveSub">Memuat data tabungan asli…</div>
-  <div id="dataLine"><span id="dataBadge">MEMUAT DATA…</span><span id="dataWho"></span></div>
+  <div id="saveSub">Memuat tabungan…</div>
+  <div id="dataLine"><span id="dataWho"></span></div>
   <div id="dataErr" role="status"></div>
-  <div id="syncLine">Sinkron: menghubungkan Firebase…</div>
+  <div id="syncLine">Sinkron: menghubungkan…</div>
   <div id="moodRow">
     <button id="moodFaris" type="button" aria-label="Ganti mood Faris"><span class="mi">☺</span>Faris Senang</button>
     <button id="moodSaiba" type="button" aria-label="Ganti mood Saiba"><span class="mi">❀</span>Saiba Santai</button>
@@ -865,7 +839,7 @@
 <section id="setor" class="plate" aria-label="Tabungan bersama">
   <button id="setorClose" type="button" aria-label="Tutup">×</button>
   <h2>Tabungan bersama <span id="mockBadge">MEMUAT…</span></h2>
-  <p class="sub" id="setorSub">Memuat data tabungan asli…</p>
+  <p class="sub" id="setorSub">Memuat tabungan…</p>
   <div id="whoRow">
     <button id="whoFaris" type="button">Faris<small id="whoFarisSub">0 balon · Minggu 1</small></button>
     <button id="whoSaiba" type="button">Saiba<small id="whoSaibaSub">0 balon · Minggu 1</small></button>
@@ -881,8 +855,8 @@
   <p id="setorStatus">Pilih siapa yang setor, unggah buktinya, lalu balonnya lahir
      dan terbang menetap di rumah.</p>
   <div id="demoRow">
-    <button id="reloadData" type="button">Muat ulang data asli</button>
-    <span id="demoLabel">Demo mock:</span>
+    <button id="reloadData" type="button">Muat ulang tabungan</button>
+    <span id="demoLabel">Latihan:</span>
     <button id="demo10" type="button">+10 balon</button>
     <button id="demo103" type="button">Ke 103</button>
     <button id="demoReset" type="button">Ulang dari 0</button>
@@ -892,12 +866,11 @@
 <button id="berduaBtn" type="button">Berdua<span class="dot"></span></button>
 <button id="charBtn" type="button" aria-label="Ganti karakter HP ini">Karakter: Faris · Ganti</button>
 
-<section id="berdua" class="plate" aria-label="Mekanik berdua (mock)">
+<section id="berdua" class="plate" aria-label="Berdua">
   <button id="berduaClose" type="button" aria-label="Tutup">×</button>
-  <h2>Berdua <span id="mockBadge2" style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#8a5a08;background:#fdeec3;border:1px solid #ecd28f;border-radius:999px;padding:2px 8px;">MEKANIK MOCK</span></h2>
-  <p class="sub">Mekanik berdua — tersinkron dua HP lewat Firebase yang sudah
-     tertanam permanen (tahap 13, di bawah). Angka tabungan asli baca saja ada di HUD &amp; panel Tabungan.
-     Tanpa streak, tanpa decay, tanpa notifikasi.</p>
+  <h2>Berdua <span id="mockBadge2" style="font-size:10px;font-weight:800;letter-spacing:.06em;color:#8a5a08;background:#fdeec3;border:1px solid #ecd28f;border-radius:999px;padding:2px 8px;">SENDIRI</span></h2>
+  <p class="sub">Main berdua dari dua HP: avatar, mood, chat, dan taman
+     tersinkron otomatis. Tanpa streak, tanpa hukuman, tanpa notifikasi.</p>
 
   <h3>Pilih karakter HP ini</h3>
   <div class="chipRow" id="identityRow">
@@ -932,10 +905,10 @@
      lari naik kap tebing bertingkat, lompat dari bibir air terjun ke kolam
      dengan cipratan, berenang ke tepi. Bisa diulang kapan saja.</p>
 
-  <h3>Sinkron dua HP · tahap 13</h3>
-  <p id="syncStatus">Menghubungkan ke Firebase tabungan-bersama-paradise-fall…</p>
+  <h3>Sinkron dua HP</h3>
+  <p id="syncStatus">Menghubungkan sinkron…</p>
   <textarea id="syncConfig" rows="4" spellcheck="false"
-    placeholder="Config Firebase sudah tertanam permanen — kotak ini hanya bila mau mengganti config."></textarea>
+    placeholder="Sudah tersambung otomatis — kotak ini hanya bila mau mengganti sambungan."></textarea>
   <input id="syncRoom" type="text" value="" maxlength="40"
     autocomplete="off" aria-label="Kode ruang sinkron" />
   <div class="chipRow" style="margin-top:8px">
@@ -948,7 +921,7 @@
   </div>
   <p class="sub">Yang tersinkron: posisi avatar pasangan, mood, chat bubble,
      taman, kartu harian, kabar jejak. Setor tetap terkunci — tidak ada data
-     tabungan yang dikirim ke Firebase. Kode ruang di atas sama otomatis di
+     tabungan yang ikut tersinkron. Kode ruang di atas sama otomatis di
      dua HP; yang perlu dipilih hanya “HP ini: Faris / Saiba”.</p>
   <details id="syncSteps">
     <summary>Aturan database Firebase — sudah terpasang (pemulihan bila ditolak)</summary>
@@ -5700,41 +5673,38 @@
     stringsMesh.geometry.setDrawRange(0, mock.count * 2);
     saveLine.textContent = 'Balon ' + mock.count + ' / ' + BALLOON_TOTAL;
     saveBar.style.width = (mock.count / BALLOON_TOTAL * 100) + '%';
-    var badge = document.getElementById('dataBadge');
     var whoLine = document.getElementById('dataWho');
     var errLine = document.getElementById('dataErr');
     var panelBadge = document.getElementById('mockBadge');
     var setorSub = document.getElementById('setorSub');
     if (dataState.mode === 'real') {
-      saveSub.textContent = 'Total asli ' + fmtRp(dataState.total) +
+      saveSub.textContent = 'Total ' + fmtRp(dataState.total) +
         ' · Minggu ' + currentWeek() + ' dari ' + WEEKS +
         (mock.count >= BALLOON_TOTAL ? ' · rumah terbang' : '');
-      badge.textContent = 'DATA ASLI'; badge.className = 'real';
       whoLine.textContent = 'Faris ' + dataState.faris + ' balon · Saiba ' +
-        dataState.saiba + ' balon' + (dataState.loadedAt ? ' · dimuat ' + dataState.loadedAt : '');
-      panelBadge.textContent = 'DATA ASLI · BACA SAJA'; panelBadge.className = 'real';
-      setorSub.textContent = 'Angka asli dari aplikasi tabungan live, hanya dibaca. ' +
-        'Setor dari game terkunci — setor tetap di aplikasi live.';
+        dataState.saiba + ' balon';
+      panelBadge.textContent = 'TABUNGAN ASLI'; panelBadge.className = 'real';
+      setorSub.textContent = 'Angka tabungan kalian yang sebenarnya. ' +
+        'Setor tetap di aplikasi tabungan, balonnya lahir di sini.';
     } else if (dataState.mode === 'mock') {
       saveSub.textContent = mock.count >= BALLOON_TOTAL
-        ? 'Total mock ' + fmtRp(mock.count * DEPOSIT) + ' · rumah terbang'
-        : 'Total mock ' + fmtRp(mock.count * DEPOSIT) + ' · Minggu ' + currentWeek() + ' dari ' + WEEKS;
-      badge.textContent = 'MOCK LOKAL'; badge.className = 'mock';
+        ? 'Total latihan ' + fmtRp(mock.count * DEPOSIT) + ' · rumah terbang'
+        : 'Total latihan ' + fmtRp(mock.count * DEPOSIT) + ' · Minggu ' + currentWeek() + ' dari ' + WEEKS;
       whoLine.textContent = 'Faris ' + personCount('faris') + ' · Saiba ' + personCount('saiba') + ' (latihan)';
-      panelBadge.textContent = 'MOCK LOKAL'; panelBadge.className = '';
-      setorSub.textContent = 'Latihan core loop — bukan data asli, tidak tersimpan. ' +
-        'Setoran asli tetap di aplikasi tabungan live.';
+      panelBadge.textContent = 'LATIHAN'; panelBadge.className = '';
+      setorSub.textContent = 'Mode latihan — bukan angka tabungan sebenarnya, tidak tersimpan. ' +
+        'Setoran asli tetap di aplikasi tabungan.';
     } else {
-      saveSub.textContent = 'Memuat data tabungan asli…';
-      badge.textContent = 'MEMUAT DATA…'; badge.className = '';
+      saveSub.textContent = 'Memuat tabungan…';
       whoLine.textContent = '';
       panelBadge.textContent = 'MEMUAT…'; panelBadge.className = '';
-      setorSub.textContent = 'Memuat data tabungan asli…';
+      setorSub.textContent = 'Memuat tabungan…';
     }
-    if (dataState.loading && dataState.mode !== 'loading') {
-      badge.textContent = 'MEMUAT ULANG…';
-    }
-    errLine.textContent = dataState.error || '';
+    errLine.textContent = dataState.error
+      ? (dataState.mode === 'real'
+        ? 'Tabungan belum bisa dimuat ulang — menampilkan angka terakhir.'
+        : 'Tabungan belum termuat — ini mode latihan, bukan angka sebenarnya.')
+      : '';
     errLine.style.display = dataState.error ? 'block' : 'none';
     document.getElementById('setorBtn').textContent =
       dataState.mode === 'real' ? 'Tabungan bersama' : 'Setor Rp100.000';
@@ -5785,17 +5755,16 @@
   function statusForSelection() {
     var info = refreshSetorUI();
     if (dataState.mode === 'real') {
-      setorStatus.textContent = 'Data asli: Faris ' + dataState.faris + ' balon, Saiba ' +
+      setorStatus.textContent = 'Faris ' + dataState.faris + ' balon, Saiba ' +
         dataState.saiba + ' balon, total ' + fmtRp(dataState.total) + ', Minggu ' +
-        currentWeek() + ' berjalan. Game hanya membaca — tidak ada setoran yang ' +
-        'dikirim dari sini. Setor tetap di aplikasi tabungan live, lalu ketuk ' +
-        '“Muat ulang data asli” untuk melihat balon barunya.' +
-        (dataState.error ? ' ' + dataState.error : '');
+        currentWeek() + ' berjalan. Setor tetap di aplikasi tabungan, lalu ketuk ' +
+        '“Muat ulang tabungan” untuk melihat balon barunya.' +
+        (dataState.error ? ' Tabungan belum bisa dimuat ulang — ini angka terakhir.' : '');
     } else if (dataState.mode === 'loading' || dataState.loading) {
-      setorStatus.textContent = 'Memuat data tabungan asli dari aplikasi live…';
+      setorStatus.textContent = 'Memuat tabungan kalian…';
     } else if (mock.count >= BALLOON_TOTAL) {
       setorStatus.textContent = '104 balon lengkap dan rumah sudah terbang. ' +
-        'Pakai “Ulang dari 0” di demo mock kalau mau mengulang latihannya.';
+        'Pakai “Ulang dari 0” kalau mau mengulang latihannya.';
     } else if (info.kind === 'susulan') {
       setorStatus.textContent = info.whoName + ' menyusul Minggu ' + info.wk +
         ' — santai, bisa kapan saja, tanpa penalti. Unggah bukti untuk melahirkan balonnya.';
@@ -5902,13 +5871,13 @@
   document.getElementById('demo10').addEventListener('click', function () {
     var n = demoAdd(10, false);
     frameHouse();
-    if (n) toast('Demo mock: ' + n + ' balon lahir berurutan · sekarang ' + mock.count + ' / 104');
+    if (n) toast('Latihan: ' + n + ' balon lahir berurutan · sekarang ' + mock.count + ' / 104');
     setorPanel.classList.remove('open');
   });
   document.getElementById('demo103').addEventListener('click', function () {
     demoAdd((BALLOON_TOTAL - 1) - mock.count, true);
     frameHouse();
-    toast('Demo mock: 103 / 104 — setor satu lagi lewat bukti untuk menerbangkan rumah.', 6000);
+    toast('Latihan: 103 / 104 — setor satu lagi lewat bukti untuk menerbangkan rumah.', 6000);
     statusForSelection();
   });
   document.getElementById('demoReset').addEventListener('click', function () {
@@ -6008,7 +5977,7 @@
       addHistory('Data asli dimuat · Faris ' + faris + ' · Saiba ' + saiba +
         ' · total ' + fmtRp(total) + ' · Minggu ' + currentWeek());
     }
-    toast('Data asli: ' + mock.count + ' balon · ' + fmtRp(total) +
+    toast('Tabungan kalian: ' + mock.count + ' balon · ' + fmtRp(total) +
       ' · Minggu ' + currentWeek() + ' berjalan ❀', 5200);
   }
   function applyMockFallback(message) {
@@ -7104,9 +7073,8 @@
       refreshSyncUI();
       if (!sync.blockedToasted) {
         sync.blockedToasted = true;
-        toast('Sinkron belum jalan: aturan database Firebase masih ' +
-          'terkunci. Buka Berdua → Sinkron dua HP untuk aturan yang ' +
-          'harus dipublish di konsol.', 8000);
+        toast('Sinkron belum jalan — game tetap bisa dimainkan sendiri. ' +
+          'Detailnya ada di Berdua → Sinkron dua HP.', 8000);
       }
       return;
     }
@@ -7644,7 +7612,7 @@
     var txt, hud;
     if (!identityChosen) {
       txt = 'Pilih karakter dulu di layar “Siapa yang main di HP ini?” ' +
-        '— sesudah itu sinkron Firebase aktif otomatis sebagai ' +
+        '— sesudah itu kalian tersinkron otomatis sebagai ' +
         'karakter pilihanmu.';
       hud = 'Sinkron: pilih karakter dulu';
     } else if (sync.blocked) {
@@ -7652,24 +7620,22 @@
         'aturan di bawah ini di konsol Firebase (Realtime Database ' +
         '→ Rules → Publish), lalu klik “Aktifkan / coba lagi”. ' +
         'Game tetap jalan sendiri penuh.';
-      hud = 'Sinkron: aturan database terkunci';
+      hud = 'Sinkron: belum tersambung';
     } else if (sync.status === 'connecting') {
       txt = 'Menghubungkan sinkron…';
       hud = 'Sinkron: menghubungkan…';
     } else if (sync.active && sync.kind === 'firebase' &&
         !sync.connected) {
-      txt = 'Sinkron Firebase menyambung ulang… HP ini ' + myName() +
+      txt = 'Sinkron menyambung ulang… HP ini ' + myName() +
         '. Game tetap jalan sendiri penuh sementara.';
-      hud = 'Sinkron Firebase: menyambung ulang…';
+      hud = 'Sinkron: menyambung ulang…';
     } else if (sync.active && sync.kind === 'firebase') {
-      txt = 'Terhubung ke Firebase' +
-        (sync.transport && sync.transport.mode === 'polling'
-          ? ' (polling REST — SSE tidak terbuka di HP ini)' : '') +
+      txt = 'Tersinkron' +
         ' · HP ini ' + myName() + ' · ' +
         partnerName() + (sync.partnerOnline
           ? ' online — jalan berdua sekarang ❀'
           : ' belum online — ia menunggu di dunia, mekanik lokal tetap jalan.');
-      hud = 'Sinkron Firebase: ' + myName() + ' · ' + partnerName() +
+      hud = 'Sinkron: ' + myName() + ' · ' + partnerName() +
         (sync.partnerOnline ? ' online' : ' offline');
     } else if (sync.active && sync.kind === 'local') {
       txt = 'Sinkron lokal dua tab aktif · tab ini ' + myName() + ' · ' +
@@ -7680,7 +7646,7 @@
       hud = 'Sinkron lokal: ' + myName() + ' · ' + partnerName() +
         (sync.partnerOnline ? ' online' : ' offline');
     } else if (sync.active && sync.kind === 'sim') {
-      txt = 'Simulasi lokal aktif (bukan Firebase): ' + partnerName() +
+      txt = 'Simulasi aktif: ' + partnerName() +
         ' virtual bergerak, chat, mood, taman, dan kartu lewat jalur ' +
         'sinkron yang sama seperti dua HP sungguhan.';
       hud = 'Sinkron: simulasi lokal';
@@ -7689,7 +7655,7 @@
         ' Game tetap jalan sendiri penuh.';
       hud = 'Sinkron: belum aktif';
     } else {
-      txt = 'Dimatikan — config Firebase sudah tertanam permanen, ' +
+      txt = 'Dimatikan — sambungan sudah siap otomatis, ' +
         'klik “Aktifkan / coba lagi” untuk menyinkronkan dua HP. ' +
         'Game tetap jalan sendiri penuh.';
       hud = 'Sinkron: dimatikan';
@@ -7697,11 +7663,11 @@
     st.textContent = txt;
     if (line) line.textContent = hud;
     if (badge) {
-      badge.textContent = sync.blocked ? 'ATURAN TERKUNCI'
+      badge.textContent = sync.blocked ? 'BELUM TERSINKRON'
         : sync.active
         ? (sync.kind === 'firebase' ? 'SINKRON AKTIF'
-          : sync.kind === 'sim' ? 'SIMULASI LOKAL' : 'SINKRON LOKAL')
-        : 'MEKANIK MOCK';
+          : sync.kind === 'sim' ? 'SIMULASI' : 'SINKRON LOKAL')
+        : 'SENDIRI';
       badge.style.background = (sync.active && !sync.blocked)
         ? '#dff3e8' : '#fdeec3';
       badge.style.borderColor = (sync.active && !sync.blocked)
@@ -7754,8 +7720,8 @@
       startSimPartner();
       setPartnerOnline(true, true);
       refreshSyncUI();
-      toast('Simulasi pasangan lokal aktif — ' + partnerName() +
-        ' virtual untuk uji sinkron (bukan Firebase).', 5200);
+      toast('Simulasi aktif — ' + partnerName() +
+        ' virtual menemanimu di dunia ini.', 5200);
       return;
     }
     if (kind === 'local') {
@@ -7788,14 +7754,14 @@
           sync.status = 'error';
           sync.errorMsg = err.message || String(err);
           refreshSyncUI();
-          toast('Sinkron Firebase gagal: ' + sync.errorMsg, 6000);
+          toast('Sinkron belum tersambung — game tetap bisa dimainkan sendiri.', 6000);
           return;
         }
         sync.active = true;
         sync.status = 'on';
         publishInitial();
         refreshSyncUI();
-        toast('Sinkron Firebase aktif — HP ini ' + myName() +
+        toast('Sinkron aktif — HP ini ' + myName() +
           '. Menunggu ' + partnerName() + ' online…', 5200);
       });
     }
@@ -9064,8 +9030,6 @@
   function setInsideUI() {
     document.getElementById('setorBtn').style.display = inside ? 'none' : '';
     document.getElementById('autoBtn').style.display = inside ? 'none' : '';
-    document.getElementById('stageLine').textContent = inside
-      ? 'Tahap 9 · Interior Rumah' : 'Tahap 13 · Sinkron Dua HP';
     if (inside) setorPanel.classList.remove('open');
   }
   function enterInterior() {
@@ -9510,10 +9474,6 @@
     }
   }
 
-  setTimeout(function () {
-    toast('Tahap 13: Firebase tertanam, sinkron dua HP aktif otomatis. Bila statusnya aturan terkunci, aturannya ada di sheet Berdua — bertani tulip & lompat air terjun juga di sana.', 7000);
-  }, 1600);
-
   // Hook audit/playtest: keadaan + pemicu yang sama persis dengan ketukan.
   window.__paradiseFalls = {
     state: function () {
@@ -9844,57 +9804,6 @@
     }
   }
 
-  // ---------- HUD performa ----------
-  var fpsEl = document.getElementById('fps');
-  var msEl = document.getElementById('frameMs');
-  var drawVal = document.getElementById('drawVal'), drawBar = document.getElementById('drawBar');
-  var triVal = document.getElementById('triVal'), triBar = document.getElementById('triBar');
-  var posLine = document.getElementById('posLine');
-  var DRAW_BUDGET = 50, TRI_BUDGET = 100000;
-
-  function fmtTri(n) {
-    return n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + ' rb' : String(n);
-  }
-  function setBar(bar, ratio) {
-    bar.style.width = Math.min(100, ratio * 100) + '%';
-    bar.className = 'fill' + (ratio > 1 ? ' over' : ratio > 0.8 ? ' warn' : '');
-  }
-
-  var fpsTimer = 0, emaMs = 0, fpsShown = false, hudFrames = 0;
-  function updateHud(dtRaw) {
-    // FPS dari waktu nyata (bukan delta gerak ter-clamp), konsisten dengan ms/frame.
-    // Frame pertama dilewati (isinya waktu muat aset, bukan waktu render).
-    hudFrames++;
-    if (dtRaw > 0 && hudFrames > 1) {
-      var sample = Math.min(dtRaw, 1) * 1000;
-      // Jeda muat aset / pindah tab bukan waktu render: jangan racuni rata-rata.
-      if (emaMs > 0) sample = Math.min(sample, emaMs * 4 + 50);
-      emaMs = emaMs === 0 ? sample : emaMs * 0.9 + sample * 0.1;
-      fpsTimer += Math.min(dtRaw, 0.25);
-    }
-    if (fpsTimer < 0.4 && fpsShown) return;
-    if (emaMs > 0) {
-      fpsTimer = 0;
-      var fps = Math.round(1000 / emaMs);
-      fpsEl.textContent = fps;
-      fpsEl.style.color = fps >= 50 ? '#2e7d5b' : fps >= 28 ? '#b57a14' : '#c0392b';
-      msEl.textContent = emaMs.toFixed(1).replace('.', ',') + ' ms/frame';
-      fpsShown = true;
-    }
-    var calls = renderer.info.render.calls;
-    var tris = renderer.info.render.triangles;
-    drawVal.textContent = calls + ' / ' + DRAW_BUDGET;
-    triVal.textContent = fmtTri(tris) + ' / 100 rb';
-    setBar(drawBar, calls / DRAW_BUDGET);
-    setBar(triBar, tris / TRI_BUDGET);
-    posLine.textContent = inside
-      ? 'Interior x ' + player.position.x.toFixed(1).replace('.', ',') +
-        ' · z ' + player.position.z.toFixed(1).replace('.', ',') +
-        ' · ' + (player.position.y > 2.6 ? 'Lantai atas' : player.position.y > 0.4 ? 'Tangga' : 'Lantai bawah')
-      : 'Posisi x ' + player.position.x.toFixed(1).replace('.', ',') +
-        ' · z ' + player.position.z.toFixed(1).replace('.', ',') + ' · Kamera Ikut';
-  }
-
   // ---------- Loop utama (delta di-clamp, gerak berakselerasi) ----------
   var SPEED_MAX = 5.6; // dorongan penuh joystick = lari
   var vel = { x: 0, z: 0 };
@@ -9903,10 +9812,8 @@
   var camTarget = new THREE.Vector3();
   var camPos = new THREE.Vector3(SPAWN.x, 6, SPAWN.z + 10);
   var lookPos = new THREE.Vector3(SPAWN.x, 1.55, SPAWN.z);
-  var moveLine = document.getElementById('moveLine');
   var spotLabel = document.getElementById('spotLabel');
   var spotNow = 'Rumah Up';
-  var moveLineCache = '';
   function snapCam() {
     var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
     camPos.set(
@@ -10097,10 +10004,6 @@
       }
       if (farisAvatar) farisAvatar.update(dt);
       if (saibaAvatar) saibaAvatar.update(dt);
-      var stateTxt = jumpSeq ? 'Lompat air terjun'
-        : speedNow < 0.15 ? 'Diam' : speedNow < 3.1 ? 'Jalan' : 'Lari';
-      var lineTxt = stateTxt + ' · ' + speedNow.toFixed(1).replace('.', ',') + ' m/dtk';
-      if (lineTxt !== moveLineCache) { moveLineCache = lineTxt; moveLine.textContent = lineTxt; }
       playerBlob.position.x = player.position.x;
       playerBlob.position.z = player.position.z;
 
@@ -10245,7 +10148,6 @@
       camera.lookAt(lookPos);
 
       renderer.render(inside ? inScene : scene, camera);
-      updateHud(dtRaw);
     } catch (e) {
       showError(e.message || String(e));
     }
