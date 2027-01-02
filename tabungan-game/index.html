@@ -634,6 +634,16 @@
      semi-transparan beranimasi UV, air terjun berbusa. Tambahan
      5 draw call, budget tetap di bawah 50 draw call dan 100 rb
      segitiga; mekanik 0.03 utuh.</p>
+  <h3>Visual V2 pohon, bunga &amp; rumput</h3>
+  <p>Tahap kedua urutan visual riset Animal Crossing: tiga varian
+     pohon (buah, rindang termasuk sakura, cemara berscallop)
+     berkanopi gumpalan daun berlapis dengan batang berakar, semak
+     bulat berbunga di semua spot, bunga berkepala bulat berinti,
+     bedeng dua baris lebih rapat, petak tulip dirapatkan jadi
+     6–8 kuntum per petak, rumpun rumput dan bunga liar pengisi
+     celah di seluruh peta, dan motif rumput dilunakkan. Semua
+     digabung ke mesh lama tanpa draw call baru; posisi, tabrakan,
+     interaksi, dan mekanik bertani/setor tidak berubah.</p>
   <h3>Versi 0.03 setor asli + mancing</h3>
   <p>Tema 0.03 setor dari dalam dunia: loop inti utuh dan ada alasan
      santai untuk mampir tiap hari. Setor asli dibuka dari panel
@@ -1461,11 +1471,13 @@
       var v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
       return v - Math.floor(v);
     }
-    var tones = ['rgba(111,191,106,0.26)', 'rgba(143,212,115,0.30)',
-      'rgba(255,255,255,0.32)', 'rgba(76,153,80,0.22)'];
-    for (var i = 0; i < 130; i++) {
+    // V2: motif segitiga dilunakkan (lebih kecil, lebih transparan)
+    // supaya rumput terbaca sebagai hamparan daun, bukan pola keras.
+    var tones = ['rgba(111,191,106,0.15)', 'rgba(143,212,115,0.17)',
+      'rgba(255,255,255,0.18)', 'rgba(76,153,80,0.13)'];
+    for (var i = 0; i < 95; i++) {
       var px = rnd(i, 1) * 256, py = rnd(i, 2) * 256;
-      var s = 8 + rnd(i, 3) * 15, a = rnd(i, 4) * Math.PI * 2;
+      var s = 5 + rnd(i, 3) * 9, a = rnd(i, 4) * Math.PI * 2;
       ctx.fillStyle = tones[i % tones.length];
       for (var ox = -1; ox <= 1; ox++) for (var oy = -1; oy <= 1; oy++) {
         ctx.beginPath();
@@ -1475,6 +1487,22 @@
           if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
         }
         ctx.closePath(); ctx.fill();
+      }
+    }
+    // V2: goresan helai rumput mungil dua nada di atas motif.
+    ctx.lineCap = 'round';
+    for (var b = 0; b < 300; b++) {
+      var bx2 = rnd(b, 11) * 256, by2 = rnd(b, 12) * 256;
+      var bh = 4 + rnd(b, 13) * 5, lean = (rnd(b, 14) - 0.5) * 4;
+      ctx.strokeStyle = b % 2 ? 'rgba(76,153,80,0.30)' : 'rgba(143,212,115,0.38)';
+      ctx.lineWidth = 1.6;
+      for (var ox3 = -1; ox3 <= 1; ox3++) for (var oy3 = -1; oy3 <= 1; oy3++) {
+        ctx.beginPath();
+        ctx.moveTo(bx2 + ox3 * 256, by2 + oy3 * 256);
+        ctx.quadraticCurveTo(bx2 + ox3 * 256 + lean * 0.4,
+          by2 + oy3 * 256 - bh * 0.6, bx2 + ox3 * 256 + lean,
+          by2 + oy3 * 256 - bh);
+        ctx.stroke();
       }
     }
     // Bintik semanggi mungil.
@@ -2013,6 +2041,81 @@
       sx || 1, sy || 1, sz || 1);
   }
 
+  // ---------- Visual V2: pohon, bunga & rumput ----------
+  // Tahap kedua urutan visual riset Animal Crossing: kanopi pohon
+  // gumpalan daun berlapis (bukan bola faset), batang gemuk berakar,
+  // cemara berscallop, semak bulat berbunga, bunga berkepala bulat
+  // berinti, rumpun rumput dan bunga liar pengisi celah, petak tulip
+  // lebih rapat. Semua digabung ke mesh yardCast/yardFlat yang sama
+  // (nol draw call baru); posisi, tabrakan, dan interaksi tidak
+  // berubah — yang diganti hanya bentuk asetnya.
+  // Gumpalan daun: bola rendah segmen dipipihkan, jauh lebih lembut
+  // siluetnya daripada ikosahedron faset lama.
+  function yLeaf(l, x, y, z, r, hex, sy) {
+    yAdd(l, new THREE.SphereGeometry(r, 6, 4), hex, x, y, z,
+      x * 1.7 + z, 1, sy || 0.82, 1);
+  }
+  // Buah/bunga aksen bulat mungil.
+  function yBall(l, x, y, z, r, hex, sy, sxz) {
+    yAdd(l, new THREE.SphereGeometry(r, 5, 4), hex, x, y, z, 0,
+      sxz || 1, sy || 1, sxz || 1);
+  }
+  // Semak bulat berbunga: tiga gumpalan daun tumpang tindih + titik
+  // bunga di permukaan atas/depan. s = skala (radius dasar ±0,66*s).
+  var v2FlowerCols = [0xe94f4f, 0xf2c94c, 0xeb6fb0, 0xffffff, 0xf2994a];
+  function yBush(l, x, z, s, hex, seed) {
+    var sd = seed || 0;
+    yLeaf(l, x, 0.4 * s, z, 0.62 * s, hex, 0.74);
+    yLeaf(l, x - 0.34 * s, 0.32 * s, z + 0.18 * s, 0.42 * s,
+      hex === 0x43934c ? 0x4da653 : 0x66c465, 0.74);
+    yLeaf(l, x + 0.36 * s, 0.34 * s, z - 0.14 * s, 0.44 * s,
+      hex === 0x43934c ? 0x357a44 : 0x4da653, 0.74);
+    yLeaf(l, x + 0.05 * s, 0.62 * s, z + 0.08 * s, 0.4 * s,
+      hex === 0x43934c ? 0x55b05a : 0x7ed37e, 0.7);
+    for (var d = 0; d < 5; d++) {
+      var da = sd * 1.9 + d * 1.26;
+      yOcta(l, x + Math.cos(da) * 0.46 * s, (0.62 + (d % 2) * 0.16) * s,
+        z + Math.sin(da) * 0.42 * s, 0.09 * s,
+        v2FlowerCols[(sd + d) % v2FlowerCols.length], 0.85);
+    }
+  }
+  // Bunga liar/bedeng: tangkai + daun miring + kepala bulat berinti
+  // kuning pucat, terbaca sebagai bunga dari kamera HP.
+  function yFlower(l, x, z, hex, s, baseY) {
+    var by = baseY || 0, sc = s || 1;
+    yCone(l, x, by + 0.21 * sc, z, 0.035 * sc, 0.42 * sc, 0x3f9150, 4);
+    yCone(l, x - 0.11 * sc, by + 0.22 * sc, z, 0.075 * sc, 0.38 * sc,
+      0x55b05a, 4, 0, 0.55);
+    yCone(l, x + 0.1 * sc, by + 0.18 * sc, z + 0.04 * sc, 0.065 * sc,
+      0.32 * sc, 0x4da653, 4, 0, -0.6);
+    yBall(l, x, by + 0.52 * sc, z, 0.15 * sc, hex, 0.76, 1.18);
+    yOcta(l, x, by + 0.63 * sc, z, 0.065 * sc,
+      hex === 0xf2c94c ? 0xfff3df : 0xffe9a8, 0.7);
+  }
+  // Rumpun rumput: lima helai kerucut pipih miring ke luar, dua nada.
+  function yTuft(l, x, z, s, seed) {
+    var sd = seed || 0;
+    for (var b = 0; b < 5; b++) {
+      var ba = sd * 1.7 + b * 1.257;
+      var lean = 0.34 + (b % 3) * 0.14;
+      var bh = (0.34 + ((sd + b * 7) % 4) * 0.07) * s;
+      yAdd(l, new THREE.ConeGeometry(0.075 * s, bh, 3),
+        b % 2 ? 0x66c465 : 0x4da653,
+        x + Math.cos(ba) * 0.09 * s, bh / 2, z + Math.sin(ba) * 0.09 * s,
+        ba, 1, 1, 0.55, Math.sin(ba) * lean, -Math.cos(ba) * lean);
+    }
+  }
+  // Akar melebar di kaki batang pohon (ciri pohon ACNH).
+  function yRoots(l, x, z, s, baseY) {
+    var by = baseY || 0;
+    for (var rI = 0; rI < 4; rI++) {
+      var ra = rI * 1.57 + x * 0.3;
+      yAdd(l, new THREE.ConeGeometry(0.16 * s, 0.62 * s, 5), 0x7a5233,
+        x + Math.cos(ra) * 0.34 * s, by + 0.13 * s, z + Math.sin(ra) * 0.34 * s,
+        ra, 1, 1, 1, Math.sin(ra) * 1.15, -Math.cos(ra) * 1.15);
+    }
+  }
+
   // Tanah bermotif sekarang menyeluruh satu dunia (lihat grassTex di
   // atas): petak tanah per spot tahap 6-8 dicabut supaya tidak ada
   // tepi petak yang terlihat dan hemat satu draw call.
@@ -2458,9 +2561,11 @@
   var yardFlowerCols = [0xe94f4f, 0xf2c94c, 0xeb6fb0, 0xffffff, 0x9b51e0, 0xf2994a];
   var flowerIdx = 0;
   function yardFlower(x, z) {
-    var h = 0.42 + ((flowerIdx * 37) % 10) / 60;
-    yCone(yardFlat, x, h / 2 + 0.15, z, 0.035, h, 0x3f9150, 4);
-    yOcta(yardFlat, x, h + 0.27, z, 0.15, yardFlowerCols[flowerIdx % yardFlowerCols.length], 1.4);
+    // V2: kepala bunga bulat berinti (bukan oktahedron runcing),
+    // tinggi bervariasi supaya bedeng terasa tumbuh alami.
+    var sc = 0.9 + ((flowerIdx * 37) % 10) / 42;
+    yFlower(yardFlat, x, z,
+      yardFlowerCols[flowerIdx % yardFlowerCols.length], sc, 0.18);
     flowerIdx++;
   }
   function flowerBed(cx, cz, w, d, count) {
@@ -2469,11 +2574,15 @@
     yBox(yardFlat, cx, 0.14, cz + d / 2, w + 0.16, 0.28, 0.12, 0xa87c4a);
     yBox(yardFlat, cx - w / 2, 0.14, cz, 0.12, 0.28, d, 0xa87c4a);
     yBox(yardFlat, cx + w / 2, 0.14, cz, 0.12, 0.28, d, 0xa87c4a);
-    var mounds = Math.max(2, Math.round(w / 1.15));
+    // V2: gundukan daun membulat berlapis + bunga pengisi di sela
+    // baris utama, bedeng terbaca rapat dua baris ala halaman ACNH.
+    var mounds = Math.max(2, Math.round(w / 0.95));
     for (var i = 0; i < mounds; i++) {
       var mxx = cx - w / 2 + (i + 0.5) * (w / mounds);
-      yCone(yardFlat, mxx, 0.3, cz + (i % 2 ? d / 6 : -d / 6), 0.52,
-        0.42, i % 2 ? 0x55b05a : 0x4da653, 6);
+      yLeaf(yardFlat, mxx, 0.3, cz + (i % 2 ? d / 6 : -d / 6), 0.46,
+        i % 2 ? 0x55b05a : 0x4da653, 0.55);
+      yOcta(yardFlat, mxx + 0.18, 0.38, cz + (i % 2 ? -d / 7 : d / 7), 0.32,
+        i % 2 ? 0x66c465 : 0x55b05a, 0.55, 1.2, 1.2);
     }
     for (var f = 0; f < count; f++) {
       var fx = cx - w / 2 + 0.45 + (f % Math.ceil(count / 2)) *
@@ -2481,6 +2590,13 @@
       var fz = cz + (f < count / 2 ? -d / 4.2 : d / 4.2) + Math.sin(f * 2.7) * 0.06;
       yardFlower(fx, fz);
     }
+    var fillers = Math.max(3, Math.round(count / 2));
+    for (var ff = 0; ff < fillers; ff++) {
+      var ffx = cx - w / 2 + 0.55 + ff * ((w - 1.1) / Math.max(1, fillers - 1));
+      yFlower(yardFlat, ffx, cz + Math.sin(ff * 3.1 + cx) * d / 7,
+        yardFlowerCols[(flowerIdx + ff * 2) % yardFlowerCols.length], 0.72, 0.2);
+    }
+    flowerIdx += fillers;
     rectObstacles.push({ x: cx, z: cz, hx: w / 2 + 0.08, hz: d / 2 + 0.08, ry: 0 });
   }
   flowerBed(-4.4, 1.55, 5.6, 1.25, 18);
@@ -2492,20 +2608,26 @@
 
   // Pohon membulat berbuah mengapit halaman + pinus latar.
   function heroTree(x, z, s, fruitHex) {
-    yCone(yardCast, x, 0.28 * s, z, 0.56 * s, 0.56 * s, 0x7a5233, 8);
-    yCyl(yardCast, x, 1.15 * s, z, 0.3 * s, 0.44 * s, 2.1 * s, 0x8a5a33, 8);
+    // V2: batang gemuk berakar melebar, kanopi gumpalan daun
+    // berlapis (gelap di bawah, sorotan terang di atas), buah bulat.
+    yRoots(yardCast, x, z, s, 0);
+    yCyl(yardCast, x, 1.15 * s, z, 0.3 * s, 0.46 * s, 2.1 * s, 0x8a5a33, 8);
     yCyl(yardCast, x - 0.45 * s, 2.15 * s, z, 0.13 * s, 0.18 * s, 1.15 * s, 0x8a5a33, 6, 0, 0.62);
     yCyl(yardCast, x + 0.45 * s, 2.2 * s, z - 0.1 * s, 0.13 * s, 0.18 * s, 1.15 * s, 0x8a5a33, 6, 0, -0.62);
-    var blobs = [[0, 3.25, 0, 1.55, 0x4da653], [-1.05, 2.8, 0.25, 1.08, 0x5cb85e],
-      [1.05, 2.85, -0.2, 1.12, 0x43934c], [0.15, 3.95, -0.35, 1.12, 0x66c465],
-      [-0.55, 3.6, 0.65, 0.92, 0x55b05a]];
+    var blobs = [[0, 2.75, 0, 1.45, 0x357a44], [0, 3.25, 0, 1.55, 0x4da653],
+      [-1.05, 2.8, 0.25, 1.08, 0x5cb85e], [1.05, 2.85, -0.2, 1.12, 0x43934c],
+      [0.15, 3.95, -0.35, 1.12, 0x66c465], [-0.55, 3.6, 0.65, 0.92, 0x55b05a],
+      [0.62, 3.55, 0.55, 0.8, 0x5cb85e], [-0.2, 4.35, 0.1, 0.72, 0x7ed37e]];
     blobs.forEach(function (b) {
-      yIco(yardCast, x + b[0] * s, b[1] * s, z + b[2] * s, b[3] * s, b[4], 0.82);
+      yLeaf(yardCast, x + b[0] * s, b[1] * s, z + b[2] * s, b[3] * s, b[4], 0.82);
     });
-    for (var f = 0; f < 9; f++) {
-      var fa = 0.25 + f * 0.33 + (x > 0 ? 0.2 : 0);
-      yOcta(yardCast, x + Math.cos(fa) * 1.6 * s, (2.55 + (f % 3) * 0.45) * s,
-        z + Math.sin(fa) * 1.6 * s, 0.18 * s, fruitHex, 1.1);
+    for (var f = 0; f < 11; f++) {
+      var fa = 0.25 + f * 0.57 + (x > 0 ? 0.2 : 0);
+      var fx2 = x + Math.cos(fa) * 1.62 * s;
+      var fy2 = (2.5 + (f % 3) * 0.48) * s;
+      var fz2 = z + Math.sin(fa) * 1.62 * s;
+      yBall(yardCast, fx2, fy2, fz2, 0.19 * s, fruitHex, 1.05);
+      yLeaf(yardCast, fx2, fy2 + 0.2 * s, fz2, 0.13 * s, 0x4da653, 0.5);
     }
     obstacles.push({ x: x, z: z, r: 0.5 * s });
     camBlockers.push({ x: x, y: 3.2 * s, z: z, r: 1.95 * s });
@@ -2513,10 +2635,23 @@
   heroTree(-8.7, -0.9, 1.12, 0xe94f4f);
   heroTree(8.9, 0.1, 1.0, 0xf2994a);
   function yardPine(x, z, s) {
-    yCyl(yardCast, x, 0.7 * s, z, 0.2 * s, 0.3 * s, 1.4 * s, 0x7a5233, 7);
-    yCone(yardCast, x, 1.85 * s, z, 1.2 * s, 1.5 * s, 0x357a44, 7);
-    yCone(yardCast, x, 2.75 * s, z, 0.92 * s, 1.35 * s, 0x3f9150, 7);
-    yCone(yardCast, x, 3.55 * s, z, 0.62 * s, 1.2 * s, 0x4da653, 7);
+    // V2 cemara: tingkat kerucut berscallop gumpalan daun di tepinya,
+    // siluet membulat ala cedar ACNH, bukan tumpukan kerucut tajam.
+    yRoots(yardCast, x, z, 0.8 * s, 0);
+    yCyl(yardCast, x, 0.7 * s, z, 0.2 * s, 0.32 * s, 1.4 * s, 0x7a5233, 7);
+    [[1.85, 1.2, 1.5, 0x357a44], [2.75, 0.92, 1.35, 0x3f9150],
+     [3.55, 0.62, 1.2, 0x4da653]].forEach(function (tier, ti) {
+      yCone(yardCast, x, tier[0] * s, z, tier[1] * s, tier[2] * s, tier[3], 9);
+      var scallops = 7 - ti;
+      for (var sc2 = 0; sc2 < scallops; sc2++) {
+        var sa = sc2 / scallops * Math.PI * 2 + ti * 0.45 + x;
+        yOcta(yardCast, x + Math.cos(sa) * tier[1] * 0.82 * s,
+          (tier[0] - tier[2] * 0.34) * s,
+          z + Math.sin(sa) * tier[1] * 0.82 * s,
+          tier[1] * 0.36 * s, ti % 2 ? 0x4da653 : 0x3f9150, 0.5, 1.15, 1.15);
+      }
+    });
+    yBall(yardCast, x, 4.18 * s, z, 0.16 * s, 0x66c465, 1.25);
     obstacles.push({ x: x, z: z, r: 0.42 * s });
     camBlockers.push({ x: x, y: 2.6 * s, z: z, r: 1.35 * s });
   }
@@ -2527,14 +2662,20 @@
   [[-4.7, -2.3, 1.1], [4.7, -2.3, 1.1], [-6.9, 1.8, 0.95], [6.9, 1.8, 0.95],
    [-2.9, 3.35, 0.8], [4.35, 3.45, 0.75], [-8.5, -3.6, 1], [8.5, -3.6, 1]
   ].forEach(function (b, bi) {
-    yIco(yardCast, b[0], 0.42 * b[2], b[1], 0.66 * b[2],
-      bi % 2 ? 0x55b05a : 0x43934c, 0.72);
-    for (var d = 0; d < 1; d++) {
-      yOcta(yardFlat, b[0] + Math.sin(bi * 3 + d * 2.1) * 0.45 * b[2],
-        0.72 * b[2], b[1] + Math.cos(bi * 3 + d * 2.1) * 0.4 * b[2],
-        0.07, d % 2 ? 0xffffff : 0xf2c94c, 0.8);
-    }
+    yBush(yardCast, b[0], b[1], b[2], bi % 2 ? 0x55b05a : 0x43934c, bi + 1);
     obstacles.push({ x: b[0], z: b[1], r: 0.55 * b[2] });
+  });
+
+  // V2: pengisi halaman depan — rumpun rumput dan bunga liar di
+  // tepi pagar, sisi jalan batu, dan sekitar bedeng depan; jalur
+  // gerbang dan jalan setapak tetap lapang.
+  [[-6.6, 3.6], [-5.2, 4.6], [-3.4, 3.4], [5.6, 4.8], [6.8, 3.8],
+   [-1.6, 6.4], [1.7, 7.2], [-6.9, 0.4], [6.9, -0.6], [-2.2, 12.9],
+   [2.3, 12.7], [-6.4, 12.4], [6.5, 12.5], [-8.6, 5.6], [8.7, 5.2]
+  ].forEach(function (fp, fi2) {
+    yTuft(yardFlat, fp[0], fp[1], 1, fi2 + 150);
+    if (fi2 % 2 === 0) yFlower(yardFlat, fp[0] + 0.45, fp[1] + 0.28,
+      v2FlowerCols[fi2 % v2FlowerCols.length], 0.85, 0);
   });
 
   // Bangku + meja teh kiri halaman; tong + penyiram kanan halaman.
@@ -2580,7 +2721,7 @@
     flowerBed(-4.9, -13.95, 3.8, 1.1, 8);
     flowerBed(4.9, -13.95, 3.8, 1.1, 8);
     [[-6.75, -12.4], [6.75, -12.4]].forEach(function (b, bi) {
-      yIco(yardCast, b[0], 0.4, b[1], 0.62, bi ? 0x55b05a : 0x43934c, 0.72);
+      yBush(yardCast, b[0], b[1], 0.95, bi ? 0x55b05a : 0x43934c, bi + 11);
       obstacles.push({ x: b[0], z: b[1], r: 0.52 });
     });
     for (var bst = 0; bst < 11; bst++) {
@@ -2794,10 +2935,13 @@
     yCyl(yardCast, treeX, 2.22, treeZ, 0.3, 0.46, 1.5, 0x8a5a33, 8);
     yCyl(yardCast, treeX - 0.5, 3.05, treeZ, 0.12, 0.17, 1.1, 0x8a5a33, 6, 0, 0.6);
     yCyl(yardCast, treeX + 0.5, 3.1, treeZ - 0.1, 0.12, 0.17, 1.1, 0x8a5a33, 6, 0, -0.6);
-    [[0, 3.95, 0, 1.95, 0x4da653], [-1.15, 3.5, 0.3, 1.4, 0x5cb85e],
-     [1.15, 3.55, -0.25, 1.45, 0x43934c], [0.2, 4.65, -0.4, 1.4, 0x66c465],
-     [-0.6, 4.3, 0.75, 1.15, 0x55b05a]].forEach(function (b) {
-      yIco(yardCast, treeX + b[0], b[1], treeZ + b[2], b[3], b[4], 0.82);
+    // V2: tajuk pohon tabungan gumpalan daun berlapis + sorotan atas.
+    [[0, 3.45, 0, 1.8, 0x357a44], [0, 3.95, 0, 1.95, 0x4da653],
+     [-1.15, 3.5, 0.3, 1.4, 0x5cb85e], [1.15, 3.55, -0.25, 1.45, 0x43934c],
+     [0.2, 4.65, -0.4, 1.4, 0x66c465], [-0.6, 4.3, 0.75, 1.15, 0x55b05a],
+     [0.75, 4.25, 0.6, 0.95, 0x5cb85e], [-0.15, 5.05, 0.05, 0.85, 0x7ed37e]
+    ].forEach(function (b) {
+      yLeaf(yardCast, treeX + b[0], b[1], treeZ + b[2], b[3], b[4], 0.82);
     });
     [[-1.5, 3.15, 0.9], [1.55, 3.3, 0.55], [0.35, 3.05, 1.55]].forEach(function (bag) {
       yIco(yardCast, treeX + bag[0], bag[1], treeZ + bag[2], 0.3, 0xe8b45a, 1.15);
@@ -2847,11 +2991,19 @@
         yBox(yardFlat, cx, 0.2, cz + 1.12, 3.26, 0.4, 0.14, 0xa87c4a);
         yBox(yardFlat, cx - 1.58, 0.2, cz, 0.14, 0.4, 2.2, 0xa87c4a);
         yBox(yardFlat, cx + 1.58, 0.2, cz, 0.14, 0.4, 2.2, 0xa87c4a);
-        yIco(yardFlat, cx, 0.36, cz, 0.5, 0x4da653, 0.45);
+        // V2: gundukan daun di tanah petak + tulip dirapatkan
+        // (6–8 kuntum per petak, dulu 3–4); tahap tumbuh, ketuk,
+        // siram, dan panen per petak tidak berubah.
+        [-1.05, -0.35, 0.35, 1.05].forEach(function (ox, oi) {
+          yLeaf(yardFlat, cx + ox, 0.34, cz + (oi % 2 ? 0.42 : -0.42),
+            0.34, oi % 2 ? 0x55b05a : 0x4da653, 0.45);
+        });
         rectObstacles.push({ x: cx, z: cz, hx: 1.63, hz: 1.18, ry: 0 });
         (ri === 0
-          ? [[-1.05, -0.45], [-0.35, 0.45], [0.35, -0.45], [1.05, 0.45]]
-          : [[-1.0, -0.4], [0, 0.45], [1.0, -0.4]]).forEach(function (tp) {
+          ? [[-1.15, -0.5], [-0.4, 0.45], [0.4, -0.5], [1.15, 0.45],
+             [-0.78, 0.02], [0, -0.05], [0.78, 0.02], [0, 0.62]]
+          : [[-1.15, -0.45], [-0.38, 0.45], [0.38, -0.45], [1.15, 0.45],
+             [-0.76, 0.05], [0.76, 0.05]]).forEach(function (tp) {
           gardenTulip(cx + tp[0], cz + tp[1], bedIdx, tulipCols[ci]);
         });
         addInteract({
@@ -3043,9 +3195,7 @@
     // membulat, dan pinus latar di luar pagar.
     flowerBed(-31.5, 5.5, 3.6, 1.1, 6);
     function gardenFlower(x, z, hex) {
-      yCone(yardFlat, x, 0.2, z, 0.035, 0.4, 0x3f9150, 5);
-      yCone(yardFlat, x - 0.11, 0.24, z, 0.07, 0.36, 0x55b05a, 5, 0, 0.55);
-      yOcta(yardFlat, x, 0.52, z, 0.15, hex, 1.3);
+      yFlower(yardFlat, x, z, hex, 1, 0);
     }
     [[-38, 23.55, 0xe94f4f], [-34.5, 23.55, 0xf2c94c], [-31, 23.55, 0xeb6fb0],
      [-28.4, 9.7, 0xffffff], [-39.8, 10.6, 0xf2994a],
@@ -3054,15 +3204,31 @@
     });
     [[-41.7, 23.1, 1], [-25.3, 23.1, 0.9], [-28.6, 5.4, 0.85], [-41.8, 9.8, 0.9]
     ].forEach(function (b, bi) {
-      yIco(yardFlat, b[0], 0.42 * b[2], b[1], 0.62 * b[2],
-        bi % 2 ? 0x55b05a : 0x43934c, 0.72);
-      for (var d = 0; d < 1; d++) {
-        yOcta(yardFlat, b[0] + Math.sin(bi * 3 + d * 2.1) * 0.45 * b[2],
-          0.72 * b[2], b[1] + Math.cos(bi * 3 + d * 2.1) * 0.4 * b[2],
-          0.07, d % 2 ? 0xffffff : 0xf2c94c, 0.8);
-      }
+      yBush(yardFlat, b[0], b[1], b[2], bi % 2 ? 0x55b05a : 0x43934c, bi + 21);
       obstacles.push({ x: b[0], z: b[1], r: 0.55 * b[2] });
     });
+    // V2: border bunga + rumpun rumput menyusuri pagar taman dan
+    // mengelilingi pot pohon tabungan — celah taman tidak kosong lagi.
+    for (var gb = 0; gb < 26; gb++) {
+      var gbx = -41.6 + gb * 0.64;
+      if (gb % 2) yTuft(yardFlat, gbx, 23.35, 0.9, gb + 40);
+      else yFlower(yardFlat, gbx, 23.3,
+        v2FlowerCols[gb % v2FlowerCols.length], 0.8, 0);
+    }
+    for (var gb2 = 0; gb2 < 14; gb2++) {
+      var gbz = 6.2 + gb2 * 1.25;
+      if (gbz > 7.4 && gbz < 11.2) continue; // gerbang taman tetap lapang
+      if (gb2 % 2) yFlower(yardFlat, -25.15, gbz,
+        v2FlowerCols[(gb2 + 2) % v2FlowerCols.length], 0.8, 0);
+      else yTuft(yardFlat, -25.15, gbz, 0.9, gb2 + 70);
+    }
+    for (var gt = 0; gt < 10; gt++) {
+      var gta = gt / 10 * Math.PI * 2 + 0.3;
+      var gtx = treeX + Math.cos(gta) * 2.05, gtz = treeZ + Math.sin(gta) * 2.05;
+      if (gt % 2) yFlower(yardFlat, gtx, gtz,
+        v2FlowerCols[gt % v2FlowerCols.length], 0.85, 0);
+      else yTuft(yardFlat, gtx, gtz, 1, gt + 90);
+    }
     yIco(yardCast, -34.9, 0.26, 6.4, 0.45, 0xa7b2b5, 0.72);
     yOcta(yardCast, -35.02, 0.57, 6.47, 0.3, 0x66c465, 0.42, 1.25, 1);
     obstacles.push({ x: -34.9, z: 6.4, r: 0.44 });
@@ -3554,17 +3720,23 @@
     // Pohon membulat berbuah mengapit alas + pinus latar.
     function picnicTree(x, z, s, cast, fruitHex) {
       var list = cast ? yardCast : yardFlat;
-      yCone(list, x, 0.26 * s, z, 0.52 * s, 0.52 * s, 0x7a5233, 7);
-      yCyl(list, x, 1.05 * s, z, 0.27 * s, 0.4 * s, 1.9 * s, 0x8a5a33, 7);
-      [[0, 3.0, 0, 1.5, 0x4da653], [-0.95, 2.6, 0.25, 1.02, 0x5cb85e],
-       [0.95, 2.65, -0.2, 1.06, 0x43934c], [0.15, 3.65, -0.3, 1.05, 0x66c465]
+      yRoots(list, x, z, s, 0);
+      yCyl(list, x, 1.05 * s, z, 0.27 * s, 0.42 * s, 1.9 * s, 0x8a5a33, 7);
+      // V2: kanopi gumpalan berlapis sama seperti pohon halaman.
+      [[0, 2.55, 0, 1.38, 0x357a44], [0, 3.0, 0, 1.5, 0x4da653],
+       [-0.95, 2.6, 0.25, 1.02, 0x5cb85e], [0.95, 2.65, -0.2, 1.06, 0x43934c],
+       [0.15, 3.65, -0.3, 1.05, 0x66c465], [-0.5, 3.35, 0.55, 0.82, 0x55b05a],
+       [0.55, 3.3, 0.5, 0.74, 0x5cb85e], [-0.1, 4.0, 0.05, 0.66, 0x7ed37e]
       ].forEach(function (b) {
-        yIco(list, x + b[0] * s, b[1] * s, z + b[2] * s, b[3] * s, b[4], 0.85);
+        yLeaf(list, x + b[0] * s, b[1] * s, z + b[2] * s, b[3] * s, b[4], 0.85);
       });
-      for (var f = 0; f < 4; f++) {
-        var fa = 0.4 + f * 0.65;
-        yOcta(list, x + Math.cos(fa) * 1.45 * s, (2.4 + (f % 3) * 0.4) * s,
-          z + Math.sin(fa) * 1.45 * s, 0.16 * s, fruitHex, 1.1);
+      for (var f = 0; f < 8; f++) {
+        var fa = 0.4 + f * 0.79;
+        var fxp = x + Math.cos(fa) * 1.48 * s;
+        var fyp = (2.35 + (f % 3) * 0.42) * s;
+        var fzp = z + Math.sin(fa) * 1.48 * s;
+        yBall(list, fxp, fyp, fzp, 0.17 * s, fruitHex, 1.05);
+        yLeaf(list, fxp, fyp + 0.18 * s, fzp, 0.12 * s, 0x4da653, 0.5);
       }
       obstacles.push({ x: x, z: z, r: 0.48 * s });
       camBlockers.push({ x: x, y: 3.0 * s, z: z, r: 1.8 * s });
@@ -3734,9 +3906,23 @@
     });
     [[23.8, -13.5, 1], [33.8, -19.6, 0.9], [40.5, -9.5, 0.95], [29.0, -18.5, 0.85]
     ].forEach(function (b, bi) {
-      yIco(yardFlat, b[0], 0.42 * b[2], b[1], 0.62 * b[2],
-        bi % 2 ? 0x55b05a : 0x43934c, 0.72);
+      yBush(yardFlat, b[0], b[1], b[2], bi % 2 ? 0x55b05a : 0x43934c, bi + 31);
       obstacles.push({ x: b[0], z: b[1], r: 0.55 * b[2] });
+    });
+    // V2: pengisi tepi alas & kolam — rumpun rumput, bunga liar,
+    // batu kecil; alas piknik dan jalur ke dermaga tetap lapang.
+    [[26.2, -8.2], [27.6, -14.9], [33.4, -8.6], [34.6, -16.2],
+     [25.2, -11.8], [32.2, -18.9], [28.8, -6.9], [36.4, -12.6]
+    ].forEach(function (tp2, ti2) {
+      yTuft(yardFlat, tp2[0], tp2[1], 1.05, ti2 + 120);
+      yFlower(yardFlat, tp2[0] + 0.42, tp2[1] + 0.3,
+        v2FlowerCols[ti2 % v2FlowerCols.length], 0.85, 0);
+    });
+    [[24.6, -15.8, 0.26], [35.8, -18.4, 0.3], [27.2, -17.8, 0.22]
+    ].forEach(function (rk) {
+      yLeaf(yardFlat, rk[0], rk[2] * 0.5, rk[1], rk[2], 0xa7b2b5, 0.66);
+      yLeaf(yardFlat, rk[0] - rk[2] * 0.3, rk[2] * 0.95, rk[1] + rk[2] * 0.2,
+        rk[2] * 0.62, 0x66c465, 0.42);
     });
     [[25.6, -18.6], [23.6, -16.2], [38.2, -20.8]].forEach(function (m) {
       yAdd(yardFlat, new THREE.CylinderGeometry(0.11, 0.14, 0.32, 6, 1, true), 0xfff3df, m[0], 0.16, m[1], 0, 1, 1, 1);
@@ -3851,14 +4037,29 @@
       [0x43934c, 0x4da653, 0x357a44]
     ];
     function worldTree(x, z, idx, kind, baseY, decorOnly) {
+      // V2: tiga varian pohon riset — buah, rindang (termasuk sakura
+      // pink yang sudah ada), cemara berscallop — semuanya kanopi
+      // gumpalan daun berlapis, batang berakar. Posisi lama tetap.
       var s = decorOnly ? 0.95 + (idx % 3) * 0.12 : 0.9 + ((idx * 37) % 10) / 22;
       var by = baseY || 0;
-      yAdd(yardFlat, new THREE.CylinderGeometry(0.24 * s, 0.38 * s, 1.7 * s, 7, 1, true),
+      yRoots(yardFlat, x, z, 0.9 * s, by);
+      yAdd(yardFlat, new THREE.CylinderGeometry(0.24 * s, 0.4 * s, 1.7 * s, 7, 1, true),
         0x8a5a33, x, by + 0.85 * s, z, 0, 1, 1, 1);
       if (kind === 'pine') {
-        yCone(yardFlat, x, by + 1.95 * s, z, 1.18 * s, 1.5 * s, 0x357a44, 7);
-        yCone(yardFlat, x, by + 2.8 * s, z, 0.9 * s, 1.35 * s, 0x3f9150, 7);
-        yCone(yardFlat, x, by + 3.55 * s, z, 0.6 * s, 1.15 * s, 0x4da653, 7);
+        [[1.95, 1.18, 1.5, 0x357a44], [2.8, 0.9, 1.35, 0x3f9150],
+         [3.55, 0.6, 1.15, 0x4da653]].forEach(function (tier, ti) {
+          yCone(yardFlat, x, by + tier[0] * s, z, tier[1] * s,
+            tier[2] * s, tier[3], 9);
+          var scallops = 7 - ti;
+          for (var sc3 = 0; sc3 < scallops; sc3++) {
+            var sa = sc3 / scallops * Math.PI * 2 + ti * 0.45 + idx;
+            yOcta(yardFlat, x + Math.cos(sa) * tier[1] * 0.82 * s,
+              by + (tier[0] - tier[2] * 0.34) * s,
+              z + Math.sin(sa) * tier[1] * 0.82 * s,
+              tier[1] * 0.36 * s, ti % 2 ? 0x4da653 : 0x3f9150, 0.5, 1.15, 1.15);
+          }
+        });
+        yBall(yardFlat, x, by + 4.16 * s, z, 0.15 * s, 0x66c465, 1.25);
         if (!decorOnly) {
           blobShadow(x, z, 1.25 * s);
           obstacles.push({ x: x, z: z, r: 0.42 });
@@ -3868,21 +4069,28 @@
       }
       yAdd(yardFlat, new THREE.CylinderGeometry(0.09 * s, 0.15 * s, 1.05 * s, 5, 1, true),
         0x8a5a33, x + 0.38 * s, by + 1.9 * s, z, 0, 1, 1, 1, 0, -0.62);
+      yAdd(yardFlat, new THREE.CylinderGeometry(0.08 * s, 0.13 * s, 0.95 * s, 5, 1, true),
+        0x8a5a33, x - 0.34 * s, by + 1.85 * s, z + 0.08 * s, 0, 1, 1, 1, 0, 0.58);
       var cols = kind === 'blossom'
-        ? [0xf2a7bb, 0xf7c3d4, 0x8fd0a0]
+        ? [0xf2a7bb, 0xf7c3d4, 0xe88ca0]
         : canopyCols[idx % canopyCols.length];
-      yIco(yardFlat, x, by + 2.95 * s, z, 1.32 * s, cols[0], 0.85);
-      yIco(yardFlat, x - 0.95 * s, by + 2.55 * s, z + 0.2 * s, 0.92 * s, cols[1], 0.85);
-      yIco(yardFlat, x + 0.85 * s, by + 3.35 * s, z - 0.25 * s, 0.98 * s, cols[2], 0.85);
-      var dots = kind === 'round' ? 3 : kind === 'blossom' ? 5 : 4;
+      var dark = kind === 'blossom' ? 0xe88ca0 : 0x357a44;
+      var light = kind === 'blossom' ? 0xfde7ee : 0x7ed37e;
+      yLeaf(yardFlat, x, by + 2.55 * s, z, 1.22 * s, dark, 0.85);
+      yLeaf(yardFlat, x, by + 2.95 * s, z, 1.32 * s, cols[0], 0.85);
+      yLeaf(yardFlat, x - 0.95 * s, by + 2.55 * s, z + 0.2 * s, 0.92 * s, cols[1], 0.85);
+      yLeaf(yardFlat, x + 0.85 * s, by + 3.35 * s, z - 0.25 * s, 0.98 * s, cols[2], 0.85);
+      yLeaf(yardFlat, x + 0.1 * s, by + 3.72 * s, z + 0.05 * s, 0.68 * s, light, 0.85);
+      var dots = kind === 'round' ? 5 : kind === 'blossom' ? 8 : 7;
       for (var f = 0; f < dots; f++) {
         var fa = 0.35 + f * (6.28 / dots) + idx * 0.4;
-        yOcta(yardFlat, x + Math.cos(fa) * 1.42 * s,
-          by + (2.5 + (f % 3) * 0.45) * s, z + Math.sin(fa) * 1.42 * s,
-          0.16 * s,
+        var fwx = x + Math.cos(fa) * 1.44 * s;
+        var fwy = by + (2.45 + (f % 3) * 0.46) * s;
+        var fwz = z + Math.sin(fa) * 1.44 * s;
+        yBall(yardFlat, fwx, fwy, fwz, 0.16 * s,
           kind === 'fruit' ? fruitCols[idx % 3]
             : kind === 'blossom' ? (f % 2 ? 0xffffff : 0xeb6fb0) : 0xf2c94c,
-          1.1);
+          1.05);
       }
       if (!decorOnly) {
         blobShadow(x, z, 1.55 * s);
@@ -4012,9 +4220,7 @@
         var nearGarden = hx < -44 && hz > 0 && hz < 26;
         var nearPicnic = hx > 44 && hz > -23 && hz < -3;
         if (!nearGarden && !nearPicnic && distPath(hx, hz) > 3) {
-          yIco(yardFlat, hx, 0.42, hz, 0.62, i % 10 ? 0x55b05a : 0x43934c, 0.72);
-          yOcta(yardFlat, hx + 0.25, 0.78, hz + 0.15, 0.11,
-            fruitCols[i % 3], 1.2);
+          yBush(yardFlat, hx, hz, 1, i % 10 ? 0x55b05a : 0x43934c, i);
           obstacles.push({ x: hx, z: hz, r: 0.55 });
           placed.push([hx, hz]);
         }
@@ -4173,59 +4379,39 @@
       }
       return null;
     }
+    // V2: kepadatan pengisi dinaikkan (semak berbunga, rumpun bunga
+    // liar, rumpun rumput, semanggi, jamur, batu kecil) supaya tidak
+    // ada sudut kosong di jalur jalan utama; semua tetap menghindari
+    // jalan, spot final, dan benda lain, tanpa tabrakan baru kecuali
+    // semak yang memang sudah berintang.
     var bushCols = [0x55b05a, 0x43934c, 0x4da653];
-    for (var b = 0; b < 12; b++) {
+    for (var b = 0; b < 16; b++) {
       var bp = scatterPoint(100 + b, 2.3, 3.2);
       if (!bp) continue;
       var bs = 0.85 + wrnd(b, 3) * 0.4;
-      yIco(yardFlat, bp[0], 0.42 * bs, bp[1], 0.62 * bs, bushCols[b % 3], 0.72);
-      for (var bf = 0; bf < 3; bf++) {
-        var ba = bf * 2.1 + b;
-        yOcta(yardFlat, bp[0] + Math.cos(ba) * 0.42 * bs, 0.72 * bs,
-          bp[1] + Math.sin(ba) * 0.38 * bs, 0.11,
-          yardFlowerCols[(b + bf) % yardFlowerCols.length], 1.2);
-      }
+      yBush(yardFlat, bp[0], bp[1], bs, bushCols[b % 3], b + 51);
       obstacles.push({ x: bp[0], z: bp[1], r: 0.52 * bs });
       placed.push(bp);
     }
-    for (var fc = 0; fc < 10; fc++) {
+    for (var fc = 0; fc < 18; fc++) {
       var cp = scatterPoint(300 + fc, 2.0, 2.6);
       if (!cp) continue;
-      for (var fl = 0; fl < 3; fl++) {
-        var fx = cp[0] + Math.cos(fl * 2.1 + fc) * 0.38;
-        var fz = cp[1] + Math.sin(fl * 2.1 + fc) * 0.34;
-        yCone(yardFlat, fx, 0.21, fz, 0.035, 0.42, 0x3f9150, 4);
-        yOcta(yardFlat, fx, 0.55, fz, 0.15,
-          yardFlowerCols[(fc * 3 + fl) % yardFlowerCols.length], 1.25);
+      for (var fl = 0; fl < 5; fl++) {
+        var fx = cp[0] + Math.cos(fl * 1.26 + fc) * (fl ? 0.42 : 0);
+        var fz = cp[1] + Math.sin(fl * 1.26 + fc) * (fl ? 0.38 : 0);
+        yFlower(yardFlat, fx, fz,
+          yardFlowerCols[(fc * 3 + fl) % yardFlowerCols.length],
+          fl ? 0.85 : 1, 0);
       }
+      yTuft(yardFlat, cp[0] + 0.55, cp[1] - 0.4, 0.9, fc + 200);
       placed.push(cp);
     }
-    for (var tu = 0; tu < 48; tu++) {
+    for (var tu = 0; tu < 96; tu++) {
       var tp = scatterPoint(500 + tu, 1.7, 1.1);
       if (!tp) continue;
-      var tPos = [], tCol = [], tTmp = new THREE.Color();
-      for (var bl = 0; bl < 3; bl++) {
-        var ba2 = tu * 1.7 + bl * 2.094;
-        var bdx = Math.cos(ba2), bdz = Math.sin(ba2);
-        var px2 = -bdz * 0.09, pz2 = bdx * 0.09;
-        var tip = [tp[0] + bdx * 0.24, 0.44, tp[1] + bdz * 0.24];
-        var v1 = [tp[0] + px2, 0.03, tp[1] + pz2];
-        var v2 = [tp[0] - px2, 0.03, tp[1] - pz2];
-        tTmp.setHex(bl % 2 ? 0x55b05a : 0x43934c);
-        [v1, v2, tip, v2, v1, tip].forEach(function (v) {
-          tPos.push(v[0], v[1], v[2]);
-          tCol.push(tTmp.r, tTmp.g, tTmp.b);
-        });
-      }
-      var tg = new THREE.BufferGeometry();
-      tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(tPos), 3));
-      tg.setAttribute('uv', new THREE.BufferAttribute(
-        new Float32Array(tPos.length / 3 * 2), 2));
-      tg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(tCol), 3));
-      tg.computeVertexNormals();
-      yardFlat.push(tg);
+      yTuft(yardFlat, tp[0], tp[1], 0.85 + wrnd(tu, 6) * 0.5, tu);
     }
-    for (var cl2 = 0; cl2 < 28; cl2++) {
+    for (var cl2 = 0; cl2 < 44; cl2++) {
       var clp = scatterPoint(700 + cl2, 1.8, 1.4);
       if (!clp) continue;
       var cg = new THREE.CircleGeometry(0.34 + wrnd(cl2, 4) * 0.2, 6);
@@ -4233,14 +4419,22 @@
       yAdd(yardFlat, cg, cl2 % 2 ? 0x8fd473 : 0x74bd58,
         clp[0], 0.045, clp[1], cl2 * 1.3, 1, 1, 0.8);
     }
-    for (var mu = 0; mu < 5; mu++) {
+    for (var mu = 0; mu < 8; mu++) {
       var mp = scatterPoint(900 + mu, 2.2, 2.4);
       if (!mp) continue;
       yCone(yardFlat, mp[0], 0.16, mp[1], 0.11, 0.32, 0xfff3df, 4);
-      yCone(yardFlat, mp[0], 0.42, mp[1], 0.3, 0.26,
-        mu % 2 ? 0xe94f4f : 0xc9853f, 6);
-      yOcta(yardFlat, mp[0] + 0.1, 0.52, mp[1] + 0.08, 0.05, 0xffffff, 0.6);
+      yLeaf(yardFlat, mp[0], 0.4, mp[1], 0.3,
+        mu % 2 ? 0xe94f4f : 0xc9853f, 0.52);
+      yBall(yardFlat, mp[0] + 0.1, 0.52, mp[1] + 0.08, 0.05, 0xffffff, 0.6);
       placed.push(mp);
+    }
+    for (var rk2 = 0; rk2 < 16; rk2++) {
+      var rkp = scatterPoint(1300 + rk2, 1.9, 1.6);
+      if (!rkp) continue;
+      var rks = 0.2 + wrnd(rk2, 8) * 0.16;
+      yLeaf(yardFlat, rkp[0], rks * 0.5, rkp[1], rks, 0xa7b2b5, 0.66);
+      yLeaf(yardFlat, rkp[0] - rks * 0.3, rks * 0.95, rkp[1] + rks * 0.2,
+        rks * 0.62, rk2 % 2 ? 0x66c465 : 0x55b05a, 0.42);
     }
     for (var st2 = 0; st2 < 4; st2++) {
       var sp2 = scatterPoint(1100 + st2, 2.4, 3);
@@ -7589,18 +7783,21 @@
   (function buildTulips() {
     if (!tulipHeads.length) return;
     var coneGeo = new THREE.ConeGeometry(1, 1, 5);
+    // V2: kepala tulip bulat (bola) + mahkota kelopak kerucut kecil
+    // sewarna di atasnya; tetap 2 instanced mesh, tahap sama.
     tulipConeMesh = new THREE.InstancedMesh(coneGeo,
       new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0 }),
-      tulipHeads.length * 3);
-    tulipHeadMesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0),
+      tulipHeads.length * 4);
+    tulipHeadMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 4),
       new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0 }),
       tulipHeads.length);
     tulipConeMesh.frustumCulled = false;
     tulipHeadMesh.frustumCulled = false;
     tulipHeads.forEach(function (h, i) {
-      tulipConeMesh.setColorAt(i * 3, _col.setHex(0x3f9150));
-      tulipConeMesh.setColorAt(i * 3 + 1, _col.setHex(0x4da653));
-      tulipConeMesh.setColorAt(i * 3 + 2, _col.setHex(0x55b05a));
+      tulipConeMesh.setColorAt(i * 4, _col.setHex(0x3f9150));
+      tulipConeMesh.setColorAt(i * 4 + 1, _col.setHex(0x4da653));
+      tulipConeMesh.setColorAt(i * 4 + 2, _col.setHex(0x55b05a));
+      tulipConeMesh.setColorAt(i * 4 + 3, _col.setHex(h.hex));
       tulipHeadMesh.setColorAt(i, _col.setHex(h.hex));
     });
     if (tulipConeMesh.instanceColor) tulipConeMesh.instanceColor.needsUpdate = true;
@@ -7664,20 +7861,27 @@
       dummy.position.set(h.x, 0.32 + stemH / 2, h.z);
       dummy.scale.set(0.045 * k, Math.max(0.001, stemH), 0.045 * k);
       dummy.updateMatrix();
-      tulipConeMesh.setMatrixAt(i * 3, dummy.matrix);
+      tulipConeMesh.setMatrixAt(i * 4, dummy.matrix);
       [-1, 1].forEach(function (sgn, li) {
         dummy.rotation.set(0, 0, sgn * (0.52 - gEff * 0.06));
         dummy.position.set(h.x + sgn * 0.11 * k, 0.32 + 0.2 * k, h.z);
         dummy.scale.set(0.13 * k, 0.55 * k, 0.13 * k);
         dummy.updateMatrix();
-        tulipConeMesh.setMatrixAt(i * 3 + 1 + li, dummy.matrix);
+        tulipConeMesh.setMatrixAt(i * 4 + 1 + li, dummy.matrix);
       });
-      var hr = g < 0.55 ? 0.001 : 0.1 + 0.065 * gEff;
+      var hr = g < 0.55 ? 0.001 : 0.11 + 0.06 * gEff;
       dummy.rotation.set(0, i * 1.3, 0);
       dummy.position.set(h.x, 0.4 + stemH, h.z);
-      dummy.scale.set(hr, hr * 1.35, hr);
+      dummy.scale.set(hr, hr * 1.22, hr);
       dummy.updateMatrix();
       tulipHeadMesh.setMatrixAt(i, dummy.matrix);
+      // Mahkota kelopak: kerucut mungil di puncak kepala, muncul
+      // bersama kepala (kuncup runcing, mekar berujung kelopak).
+      dummy.rotation.set(0, i * 1.3 + 0.6, 0);
+      dummy.position.set(h.x, 0.4 + stemH + hr * 1.28, h.z);
+      dummy.scale.set(hr * 0.62, Math.max(0.001, hr * 0.85), hr * 0.62);
+      dummy.updateMatrix();
+      tulipConeMesh.setMatrixAt(i * 4 + 3, dummy.matrix);
     });
     tulipConeMesh.instanceMatrix.needsUpdate = true;
     tulipHeadMesh.instanceMatrix.needsUpdate = true;
