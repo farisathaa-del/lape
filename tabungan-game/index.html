@@ -331,6 +331,13 @@
   #berdua, #concept, #setor { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
   #syncLine { margin-top: 4px; font-size: 11px; font-weight: 700; color: #48606e; }
   #gardenSummary { font-size: 12.5px; font-weight: 800; line-height: 1.5; color: #256b4e; }
+  #fishSummary { font-size: 12.5px; font-weight: 800; line-height: 1.5; color: #256b4e; }
+  #fishAlbumList { margin: 4px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.45; }
+  #fishAlbumList li { display: flex; justify-content: space-between; gap: 8px;
+    padding: 3px 0; border-top: 1px solid rgba(34,48,58,.08); }
+  #fishAlbumList li:first-child { border-top: none; }
+  #fishAlbumList .fc { font-weight: 800; color: #256b4e; font-variant-numeric: tabular-nums; }
+  #fishAlbumList .fnone { color: #8a9aa4; }
   #syncStatus { font-size: 12.5px; font-weight: 700; line-height: 1.45; color: #48606e;
     border: 1.5px solid rgba(46,125,91,.35); background: rgba(223,243,232,.55);
     border-radius: 12px; padding: 8px 11px; margin: 4px 0 8px; }
@@ -618,9 +625,49 @@
         Safa menunggu di luar saat Faris di dalam rumah. Budget tetap
         di bawah 50 draw call dan 100 rb segitiga.</li>
   </ul>
+  <h3>Versi 0.03 setor asli + mancing</h3>
+  <p>Tema 0.03 setor dari dalam dunia: loop inti utuh dan ada alasan
+     santai untuk mampir tiap hari. Setor asli dibuka dari panel
+     tabungan di game — bukti gambar wajib, love note opsional
+     (maks 40 huruf), nominal mengikuti aturan terkunci Rp100.000 —
+     dikirim ke endpoint GAS aplikasi live yang sama, Sheet tetap
+     sumber kebenaran. Balon hanya lahir dari cerobong sesudah
+     server menjawab tercatat; sebelum itu statusnya menunggu
+     konfirmasi yang tenang.</p>
+  <ul>
+    <li>Anti-dobel berlapis: sebelum kirim game membaca ulang
+        tabungan (minggu yang sudah terisi tidak dikirim lagi),
+        tombol terkunci selama mengirim, dan server sendiri menolak
+        minggu yang sama serta screenshot bukti yang sama. Jaringan
+        putus di tengah kirim diverifikasi ulang ke Sheet sebelum
+        dinyatakan berhasil atau gagal — gagal tampil jujur, bukti
+        tetap siap untuk dicoba lagi, balon tidak lahir dari janji.</li>
+    <li>Susulan minggu terlewat boleh kapan saja tanpa penalti dan
+        tanpa tanda guilt; setoran ekstra tercatat antre untuk
+        minggu berikutnya, balonnya tetap lahir sekarang. Minggu
+        yang diisi adalah minggu kosong paling awal per orang,
+        mengikuti minggu kontinu dari 2 Okt 2026.</li>
+    <li>Spot mancing menyatu ke dunia organik: dermaga kayu di tepi
+        tenggara danau kaki air terjun piknik, dicapai jalan kaki
+        menyusuri tepi danau — tanpa teleport. Lempar kail, tunggu
+        pelampung tenggelam, ketuk untuk menarik; jendelanya lebar
+        dan ikan yang lepas tidak menghukum. Delapan jenis ikan
+        berganti mengikuti jam WIB (pagi, siang, senja, malam),
+        yang langka murni keberuntungan baik.</li>
+    <li>Album tangkapan permanen berdua di sheet Berdua dan
+        tersinkron dua HP sebagai jejak positif; pasangan melihat
+        tangkapanmu realtime. Tanpa umpan berbayar, tanpa energi,
+        tanpa timer, tanpa kewajiban harian.</li>
+    <li>Semua hasil 0.02 dipertahankan: unduhan ringan, resolusi
+        adaptif, bayangan selang satu frame, HUD bersih tanpa FPS.
+        Audit rute dan benda interaktif baru (dermaga, alur setor)
+        dimainkan ulang; setoran uji tidak pernah dikirim ke data
+        asli — gerbang keluar 0.03 adalah satu setoran asli Faris
+        dan satu Saiba tercatat benar di Sheet tanpa dobel.</li>
+  </ul>
   <h3>Versi 0.02 audit alpha-beta &amp; perampingan</h3>
-  <p>Tema 0.02 nyaman dan stabil: tidak ada fitur besar baru, setor
-     asli dan mancing tetap 0.03. Yang dikerjakan: playtest rute
+  <p>Tema 0.02 nyaman dan stabil: tidak ada fitur besar baru.
+     Yang dikerjakan: playtest rute
      penuh semua spot dan semua benda interaktif (halaman, taman,
      piknik, area antara, interior dua lantai, Safa, lompat air
      terjun, masuk-keluar rumah), perbaikan cacat yang ditemukan,
@@ -673,8 +720,9 @@
      “Karakter” di kanan atas atau bagian atas sheet “Berdua”. Yang
      tersinkron: posisi avatar pasangan (jalan berdampingan
      sungguhan, termasuk di dalam rumah), mood, chat bubble, taman,
-     kartu harian, dan kabar jejak positif. Setor tetap terkunci
-     dan tidak ada data tabungan yang dikirim ke Firebase.</p>
+     kartu harian, album ikan, dan kabar jejak positif. Setoran
+     asli sejak 0.03 dikirim ke tabungan (Sheet), tidak pernah ke
+     Firebase.</p>
   <ul>
     <li>Aturan database sudah dipublish di konsol Firebase, jadi
         sinkron aktif otomatis. Petunjuk dan teks aturannya tetap
@@ -705,13 +753,13 @@
         dengan cipratan, berenang ke tepi, dan bisa diulang kapan
         saja. Jalurnya menyusuri permukaan tebing, tidak tembus.</li>
   </ul>
-  <h3>Tahap 12 data asli (baca saja)</h3>
-  <p>Game sekarang membaca data tabungan asli dari aplikasi live
-     (endpoint GAS yang sama, hanya GET baca): balon di rumah, hitungan
-     Faris dan Saiba, total, dan minggu berjalan di HUD adalah angka
-     asli, berlabel DATA ASLI. Setor dari game tetap terkunci —
-     tidak ada setoran yang dikirim dari sini, setor tetap di aplikasi
-     tabungan live. Love note dan bukti tidak ditampilkan di game.</p>
+  <h3>Tahap 12 data asli</h3>
+  <p>Game membaca data tabungan asli dari aplikasi live (endpoint
+     GAS yang sama): balon di rumah, hitungan Faris dan Saiba, total,
+     dan minggu berjalan di HUD adalah angka asli, berlabel DATA
+     ASLI. Sejak 0.03 setor juga bisa dari game ke endpoint yang
+     sama (lihat Versi 0.03 di atas). Love note dan bukti lama tidak
+     ditampilkan di game.</p>
   <ul>
     <li>Bila data asli gagal dimuat (offline/server), game jatuh ke
         mode MOCK LOKAL berlabel jelas dan alasannya ditampilkan apa
@@ -869,9 +917,10 @@
     <li>Batas arena jelas (sekarang tebing membulat) dan tidak bisa dilewati.</li>
   </ul>
   <h3>Sengaja belum dibuat</h3>
-  <p>Kirim setoran asli dari game (terkunci, menunggu gas eksplisit).
-     Sinkron antar-HP tahap 13 sudah aktif: config Firebase
-     tertanam dan aturan database sudah dipublish di konsol.</p>
+  <p>Setor asli dan mancing sudah hidup di 0.03. Berikutnya 0.1
+     hidup berdua: polish rilis, pegang tangan dan emote yang lebih
+     terasa, cuaca dan musim lembut, kucing tamu, dekorasi bebas
+     berdua — sesudah gerbang keluar 0.03 lolos di HP berdua.</p>
 </section>
 
 <div id="rotateHint" class="plate">Putar HP ke landscape untuk uji terbaik</div>
@@ -897,7 +946,7 @@
     <span id="proofText">Unggah bukti gambar (wajib)<small>Ketuk untuk memilih foto bukti</small></span>
   </label>
   <input id="proofInput" type="file" accept="image/*" hidden />
-  <input id="noteInput" type="text" maxlength="120" placeholder="Love note (opsional)" autocomplete="off" />
+  <input id="noteInput" type="text" maxlength="40" placeholder="Love note (opsional, maks 40 huruf)" autocomplete="off" />
   <button id="submitBtn" type="button" disabled>Setor &amp; lahirkan balon</button>
   <p id="setorStatus">Pilih siapa yang setor, unggah buktinya, lalu balonnya lahir
      dan terbang menetap di rumah.</p>
@@ -952,6 +1001,20 @@
      lari naik kap tebing bertingkat, lompat dari bibir air terjun ke kolam
      dengan cipratan, berenang ke tepi. Bisa diulang kapan saja.</p>
 
+  <h3>Mancing di dermaga danau</h3>
+  <div id="fishSummary">Album ikan masih kosong — dermaganya menunggu.</div>
+  <ul id="fishAlbumList"></ul>
+  <div class="chipRow" style="margin-top:8px">
+    <button id="fishBtn" type="button">Ke dermaga &amp; mancing</button>
+  </div>
+  <p class="sub">Di tepi tenggara danau piknik ada dermaga kayu. Ketuk
+     dermaganya (atau tombol ini): kail dilempar, tunggu pelampungnya
+     tenggelam, lalu ketuk lagi untuk menarik. Timing-nya lembut —
+     ikan yang lepas tidak menghukum, lempar lagi kapan saja. Hasil
+     tangkapan masuk album berdua dan tersinkron ke HP pasangan;
+     jenis ikan berganti mengikuti jam WIB. Tanpa umpan, tanpa
+     energi, tanpa kewajiban harian.</p>
+
   <h3>Sinkron dua HP</h3>
   <p id="syncStatus">Menghubungkan sinkron…</p>
   <textarea id="syncConfig" rows="4" spellcheck="false"
@@ -967,9 +1030,11 @@
     <button id="syncLocal" type="button">Uji dua tab lokal</button>
   </div>
   <p class="sub">Yang tersinkron: posisi avatar pasangan, mood, chat bubble,
-     taman, kartu harian, kabar jejak. Setor tetap terkunci — tidak ada data
-     tabungan yang ikut tersinkron. Kode ruang di atas sama otomatis di
-     dua HP; yang perlu dipilih hanya “HP ini: Faris / Saiba”.</p>
+     taman, kartu harian, album ikan, kabar jejak. Setoran asli tidak
+     lewat Firebase — buktinya dikirim ke tabungan (Sheet) yang sama
+     dengan aplikasi live, dan balon lahir sesudah server mencatatnya.
+     Kode ruang di atas sama otomatis di dua HP; yang perlu dipilih
+     hanya “HP ini: Faris / Saiba”.</p>
   <details id="syncSteps">
     <summary>Aturan database Firebase — sudah terpasang (pemulihan bila ditolak)</summary>
     <ol>
@@ -1011,7 +1076,7 @@
     <p class="sub">Config bukan password; jangan pernah menempel password
        Google. Tanpa login, siapa pun yang tahu alamat database + kode
        ruang bisa membaca/menulis ruang itu — isinya hanya posisi, mood,
-       chat, taman, kartu, dan jejak, bukan data tabungan. Aturan menolak
+       chat, taman, kartu, album ikan, dan jejak, bukan data tabungan. Aturan menolak
        ruang pendek (kurang dari 14 karakter).</p>
   </details>
 
@@ -1058,9 +1123,18 @@
   <p class="sub">Siang dan malam fungsi sama persis — malam hanya lebih
      hangat lampunya. Hujan lembut membantu taman tumbuh.</p>
 
+  <h3>Versi 0.03 · setor dari dalam dunia + mancing</h3>
+  <p class="sub">Loop inti akhirnya utuh: setor Rp100.000 langsung dari
+     game dengan bukti gambar wajib dan love note opsional, tercatat
+     ke tabungan yang sama dengan aplikasi live (Sheet sumber
+     kebenaran), dan balonnya lahir dari cerobong sesudah server
+     mengonfirmasi — bukan sebelumnya. Susulan santai tanpa tanda,
+     ekstra antre minggu berikutnya, kiriman gagal tampil apa adanya
+     dan tidak pernah dobel. Plus spot santai baru: dermaga mancing
+     di danau piknik, timing lembut, album ikan berdua tersinkron.</p>
   <h3>Versi 0.02 · nyaman &amp; stabil</h3>
-  <p class="sub">Audit alpha-beta + perampingan tanpa fitur besar baru
-     (setor asli dan mancing tetap menunggu 0.03). Unduhan sekali muat
+  <p class="sub">Audit alpha-beta + perampingan tanpa fitur besar baru.
+     Unduhan sekali muat
      turun dari <b>11,38 MB</b> menjadi <b>3,47 MB</b> (terkompresi
      3,16 MB → 1,07 MB): animasi avatar yang tidak pernah dipakai
      (71 dari 76 klip KayKit) dan prop tersembunyi dibuang, rumah
@@ -1311,6 +1385,33 @@
   var tulipBeds = [];   // {cx, cz, ci, stage 0 tunas/1 kuncup/2 mekar, g animasi}
   var tulipHeads = [];  // {x, z, bed, hex} tiap kuntum
   var gardenBedTap = function () {}; // diisi mekanik tahap 11
+  // Versi 0.03: dermaga mancing di tepi tenggara danau piknik.
+  // Sumbu dermaga dari tepi darat (A) ke ujung di atas air (B);
+  // pemain berjalan di atas papan (supportY), rintangan kolam
+  // dikecualikan selama di koridor dermaga.
+  var DOCK = { ax: 40.6, az: -12.35, bx: 39.15, bz: -14.75, halfW: 0.78, deckY: 0.3 };
+  DOCK.dx = DOCK.bx - DOCK.ax; DOCK.dz = DOCK.bz - DOCK.az;
+  DOCK.len = Math.hypot(DOCK.dx, DOCK.dz);
+  DOCK.ux = DOCK.dx / DOCK.len; DOCK.uz = DOCK.dz / DOCK.len;
+  DOCK.px = -DOCK.uz; DOCK.pz = DOCK.ux; // tegak lurus sumbu
+  DOCK.ry = Math.atan2(DOCK.dx, DOCK.dz);
+  DOCK.standX = DOCK.ax + DOCK.dx * 0.88;
+  DOCK.standZ = DOCK.az + DOCK.dz * 0.88;
+  function dockLocal(x, z) {
+    var rx = x - DOCK.ax, rz = z - DOCK.az;
+    return { t: (rx * DOCK.ux + rz * DOCK.uz) / DOCK.len,
+             side: rx * DOCK.px + rz * DOCK.pz };
+  }
+  function onDock(x, z) {
+    var l = dockLocal(x, z);
+    return l.t > -0.08 && l.t < 1.06 && Math.abs(l.side) < DOCK.halfW;
+  }
+  function dockSupportY(x, z) {
+    var l = dockLocal(x, z);
+    if (l.t <= -0.08 || l.t >= 1.06 || Math.abs(l.side) >= DOCK.halfW) return 0;
+    var ramp = Math.max(0, Math.min(1, (l.t + 0.08) / 0.38));
+    return DOCK.deckY * (ramp * ramp * (3 - 2 * ramp));
+  }
 
   var groundGeo = new THREE.CircleGeometry(140, 28);
   groundGeo.rotateX(-Math.PI / 2);
@@ -1563,7 +1664,11 @@
           0.82, 1.1, 5.1),
         // Cabang piknik: alas ke batu pijakan tepi kolam.
         ribbon([[29.4, -9.9], [31.2, -11.9], [32.9, -13.5], [33.9, -14.4]],
-          0.78, 1.1, 8.3)
+          0.78, 1.1, 8.3),
+        // Cabang dermaga mancing (0.03): menyusuri tepi selatan
+        // danau dari batu pijakan ke pangkal dermaga.
+        ribbon([[33.9, -14.4], [35.6, -13.1], [37.8, -12.35], [39.9, -12.2],
+          [40.75, -12.3]], 0.72, 1.1, 11.7)
       ], false),
       new THREE.MeshStandardMaterial({
         map: dirtTex, vertexColors: true, transparent: true,
@@ -2836,9 +2941,9 @@
       ].forEach(function (fm) {
         yIco(yardFlat, fm[0], 0.14, fm[1], fm[2], 0xffffff, 0.32);
       });
-      obstacles.push({ x: 35.8, z: -15.6, r: 1.85 });
-      obstacles.push({ x: 37.9, z: -16.9, r: 2.25 });
-      obstacles.push({ x: 40.0, z: -18.3, r: 1.8 });
+      obstacles.push({ x: 35.8, z: -15.6, r: 1.85, pond: true });
+      obstacles.push({ x: 37.9, z: -16.9, r: 2.25, pond: true });
+      obstacles.push({ x: 40.0, z: -18.3, r: 1.8, pond: true });
     })();
 
     // Air terjun dua tingkat: lembar melengkung bertekstur garis air
@@ -2902,6 +3007,90 @@
             : 'Ketuk air terjun untuk lompat ke kolam';
         },
         action: function () { startWaterfallJump(); }
+      });
+    })();
+
+    // Dermaga mancing (0.03): papan kayu di atas tiang pancang di
+    // tepi tenggara danau, ember pink, peti, gulungan tali, papan
+    // tanda ikan, teratai dan alang-alang di air sekitarnya.
+    // Pemain berjalan di atas papannya (dockSupportY); ketuk
+    // dermaga untuk melempar kail (mesin mancing di mekanik).
+    (function () {
+      function dockPt(t, side) {
+        return [DOCK.ax + DOCK.dx * t + DOCK.px * side,
+                DOCK.az + DOCK.dz * t + DOCK.pz * side];
+      }
+      // Balok memanjang di bawah papan, dua sisi.
+      [-0.58, 0.58].forEach(function (side) {
+        var mid = dockPt(0.5, side);
+        yBox(yardCast, mid[0], 0.16, mid[1], 0.14, 0.16, DOCK.len + 0.3,
+          0x8a623d, DOCK.ry);
+      });
+      // Papan melintang bergradasi warna kayu, ujung membulat.
+      var plankCols = [0xc9a06b, 0xbd9257, 0xd2ab74, 0xc39a5f];
+      for (var pi2 = 0; pi2 < 8; pi2++) {
+        var t = 0.02 + pi2 * 0.135;
+        var c = dockPt(t, 0);
+        var wdt = pi2 === 7 ? 1.72 : 1.56;
+        yBox(yardCast, c[0], 0.255, c[1], wdt, 0.09, 0.34,
+          plankCols[pi2 % plankCols.length], DOCK.ry);
+      }
+      var endC = dockPt(1.0, 0);
+      yAdd(yardCast, new THREE.CylinderGeometry(0.86, 0.86, 0.09, 10),
+        0xc9a06b, endC[0], 0.255, endC[1], DOCK.ry, 1, 1, 0.62);
+      // Tiang pancang berpasangan masuk air + tutup bulat.
+      [0.08, 0.42, 0.76, 1.0].forEach(function (t) {
+        [-0.66, 0.66].forEach(function (side) {
+          var q = dockPt(t, side);
+          yCyl(yardCast, q[0], 0.02, q[1], 0.085, 0.1, 0.72, 0x7a5233, 6);
+          yIco(yardFlat, q[0], 0.4, q[1], 0.1, 0xa87c4a, 0.6);
+        });
+      });
+      // Ember pink + peti kayu + gulungan tali di pangkal dermaga.
+      var bk = dockPt(0.3, -0.52);
+      yCyl(yardFlat, bk[0], 0.45, bk[1], 0.21, 0.16, 0.3, 0xe2607a, 8);
+      yAdd(yardFlat, new THREE.TorusGeometry(0.17, 0.022, 5, 10, Math.PI),
+        0x8a2c4d, bk[0], 0.6, bk[1], DOCK.ry, 1, 1, 1);
+      var cr = dockPt(0.14, 0.55);
+      yBox(yardFlat, cr[0], 0.47, cr[1], 0.52, 0.34, 0.42, 0xb08954, DOCK.ry + 0.18);
+      yBox(yardFlat, cr[0], 0.66, cr[1], 0.56, 0.05, 0.46, 0x8a623d, DOCK.ry + 0.18);
+      var rp = dockPt(0.82, 0.55);
+      yAdd(yardFlat, new THREE.TorusGeometry(0.2, 0.055, 5, 12),
+        0xd9c8a8, rp[0], 0.34, rp[1], 0, 1, 1, 1, Math.PI / 2);
+      // Papan tanda ikan di pangkal dermaga (menghadap jalan tepi danau).
+      var sg = [41.35, -11.55];
+      yCyl(yardFlat, sg[0], 0.5, sg[1], 0.055, 0.075, 1.0, 0x8a623d, 6);
+      yBox(yardFlat, sg[0], 1.12, sg[1], 0.95, 0.46, 0.07, 0xc9a06b, 0.5);
+      var fishC = [sg[0] - 0.03, sg[1] + 0.055];
+      yAdd(yardFlat, new THREE.IcosahedronGeometry(1, 0), 0x56ccf2,
+        fishC[0], 1.12, fishC[1], 0.5, 0.3, 0.13, 0.05);
+      yAdd(yardFlat, new THREE.ConeGeometry(0.14, 0.24, 4), 0x2e8fbf,
+        fishC[0] - 0.34, 1.12, fishC[1] - 0.16, 0.5, 1, 1, 0.4, 0, 1.35);
+      yOcta(yardFlat, fishC[0] + 0.17, 1.17, fishC[1] + 0.07, 0.035, 0x22303a, 1);
+      obstacles.push({ x: sg[0], z: sg[1], r: 0.24 });
+      // Teratai + bunga + alang-alang di air dekat dermaga.
+      [[36.6, -15.9, 0.42], [38.1, -14.6, 0.34], [40.6, -16.4, 0.46],
+       [35.4, -17.6, 0.38]].forEach(function (lp2) {
+        var lg = new THREE.CircleGeometry(lp2[2], 9);
+        lg.rotateX(-Math.PI / 2);
+        yAdd(yardFlat, lg, 0x4da653, lp2[0], 0.095, lp2[1], lp2[0], 1, 1, 0.85);
+      });
+      yIco(yardFlat, 36.75, 0.17, -15.75, 0.11, 0xf2a7bb, 0.9);
+      yIco(yardFlat, 40.45, 0.17, -16.25, 0.1, 0xffffff, 0.9);
+      [[41.6, -14.6], [41.9, -15.4], [34.2, -15.1], [33.9, -15.9]
+      ].forEach(function (rd) {
+        for (var rb = 0; rb < 3; rb++) {
+          yCone(yardFlat, rd[0] + (rb - 1) * 0.13, 0.42, rd[1] + (rb % 2) * 0.1,
+            0.035, 0.85, rb === 1 ? 0x8a623d : 0x55b05a, 4);
+        }
+      });
+      addInteract({
+        id: 'dermaga-mancing', kind: 'anim',
+        pos: [DOCK.standX, DOCK.standZ],
+        hit: [DOCK.standX, 0.85, DOCK.standZ], hitR: 1.7,
+        approach: [DOCK.standX, DOCK.standZ],
+        hint: function () { return fishingHint(); },
+        action: function () { fishingTap(); }
       });
     })();
 
@@ -5617,27 +5806,68 @@
   // ----- Keadaan mock -----
   var mock = {
     count: 0,
-    nextWeek: { faris: 1, saiba: 1 }, // minggu berikutnya yang belum terisi per orang
+    nextWeek: { faris: 1, saiba: 1 }, // minggu kosong paling awal per orang
     who: 'faris',
     proofOk: false,
     proofUrl: null,
+    proofData: null, // bukti terkompresi (dataURL JPEG) siap kirim
     flying: false,   // rumah sedang/sudah terbang (sekali, di 104)
     liftT: 0, lift: 0, liftWait: 0
   };
-  // ----- Tahap 12: data asli baca saja -----
-  // mode: 'loading' | 'real' (DATA ASLI) | 'mock' (fallback berlabel).
-  // Setor dari game selalu terkunci di mode real/loading; mock hanya
-  // latihan lokal bila data asli gagal dimuat. Tidak ada POST ke mana pun.
+  // ----- Tahap 12 + 0.03: data asli + setor asli -----
+  // mode: 'loading' | 'real' (TABUNGAN ASLI) | 'mock' (latihan
+  // berlabel bila data asli gagal dimuat). Di mode real setor
+  // dikirim ke endpoint GAS aplikasi live yang sama (Sheet sumber
+  // kebenaran); balon lahir dari cerobong hanya sesudah server
+  // mengonfirmasi tercatat. Demo balon hanya hidup di mode mock.
   var dataState = {
-    mode: 'loading', loading: false, total: 0,
+    mode: 'loading', loading: false, submitting: false, total: 0,
     faris: 0, saiba: 0, maxWeek: { faris: 0, saiba: 0 },
-    error: '', loadedAt: ''
+    weeks: { faris: {}, saiba: {} }, // minggu terisi per orang (dari Sheet)
+    error: '', loadedAt: '', everLoaded: false,
+    uncertain: null // {who, wk} kiriman yang belum bisa dipastikan
   };
-  function dataLocked() { return dataState.mode !== 'mock' || dataState.loading; }
+  function demoLocked() {
+    return dataState.mode !== 'mock' || dataState.loading || dataState.submitting;
+  }
+  function dataLocked() { return demoLocked(); }
+  function setorLocked() {
+    return dataState.mode === 'loading' || dataState.loading || dataState.submitting;
+  }
+  // Minggu kontinu model E: Minggu 1 = 2-8 Okt 2026 WIB, tiap
+  // minggu 7 hari (sama persis dengan aplikasi live + GAS).
+  function calendarWeekRaw() {
+    var y, m, d;
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta', year: 'numeric', month: 'numeric', day: 'numeric'
+      }).formatToParts(new Date()).forEach(function (pt) { parts[pt.type] = pt.value; });
+      y = +parts.year; m = +parts.month; d = +parts.day;
+    } catch (e) {
+      var now = new Date();
+      y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate();
+    }
+    var diff = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(2026, 9, 2)) / 86400000);
+    return Math.floor(diff / 7) + 1;
+  }
+  function weekStartParts(wk) {
+    var d = new Date(Date.UTC(2026, 9, 2 + (wk - 1) * 7));
+    return { year: d.getUTCFullYear(), monthIndex: d.getUTCMonth() };
+  }
+  function earliestMissingWeek(who) {
+    for (var w = 1; w <= WEEKS; w++) {
+      if (!dataState.weeks[who][w]) return w;
+    }
+    return WEEKS + 1;
+  }
   function fmtRp(n) {
     return 'Rp' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
   function currentWeek() {
+    if (dataState.mode === 'real') {
+      return Math.max(1, Math.min(WEEKS, calendarWeekRaw()));
+    }
     return Math.min(WEEKS, Math.min(mock.nextWeek.faris, mock.nextWeek.saiba));
   }
   function personCount(who) {
@@ -5653,14 +5883,19 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 4200);
   }
 
-  // Balon lahir dari posisi orang yang setor, terbang ke slotnya di rumah.
-  function birthBalloon(i, who, delay) {
+  // Balon lahir terbang ke slotnya di rumah. Setoran (asli maupun
+  // latihan) lahir dari mulut cerobong; demo +10 dari avatar.
+  function birthBalloon(i, who, delay, fromChimney) {
     var st = balloonState[i];
     var src = who === 'saiba' ? saiba.position : player.position;
     st.status = 1; st.t = 0; st.delay = delay || 0;
-    st.fx = src.x - balloonGroup.position.x;
-    st.fy = 1.7 - BALLOON_ANCHOR.y; // relatif titik jangkar balon di cerobong
-    st.fz = src.z - balloonGroup.position.z;
+    if (fromChimney) {
+      st.fx = 0; st.fy = -0.55; st.fz = 0; // mulut cerobong = titik jangkar
+    } else {
+      st.fx = src.x - balloonGroup.position.x;
+      st.fy = 1.7 - BALLOON_ANCHOR.y;
+      st.fz = src.z - balloonGroup.position.z;
+    }
     hideBalloon(i);
     balloonsMesh.instanceMatrix.needsUpdate = true;
     stringGeo.attributes.position.needsUpdate = true;
@@ -5755,7 +5990,16 @@
   var saveSub = document.getElementById('saveSub');
 
   function creditKind(who) {
-    // normal / susulan (pasangannya sudah lebih dulu) / ekstra (antre minggu berikut)
+    // normal / susulan (minggu terlewat) / ekstra (antre minggu berikut).
+    // Mode asli mengikuti minggu kalender kontinu; latihan mengikuti
+    // perbandingan pasangan seperti tahap 3.
+    var wk = mock.nextWeek[who];
+    if (dataState.mode === 'real') {
+      var cal = calendarWeekRaw();
+      if (wk < cal) return 'susulan';
+      if (wk > cal) return 'ekstra';
+      return 'normal';
+    }
     var other = who === 'faris' ? 'saiba' : 'faris';
     if (mock.nextWeek[who] < mock.nextWeek[other]) return 'susulan';
     if (mock.nextWeek[who] > mock.nextWeek[other]) return 'ekstra';
@@ -5779,7 +6023,8 @@
         dataState.saiba + ' balon';
       panelBadge.textContent = 'TABUNGAN ASLI'; panelBadge.className = 'real';
       setorSub.textContent = 'Angka tabungan kalian yang sebenarnya. ' +
-        'Setor tetap di aplikasi tabungan, balonnya lahir di sini.';
+        'Setor langsung dari sini: bukti gambar wajib, balon lahir ' +
+        'dari cerobong sesudah server mencatatnya.';
     } else if (dataState.mode === 'mock') {
       saveSub.textContent = mock.count >= BALLOON_TOTAL
         ? 'Total latihan ' + fmtRp(mock.count * DEPOSIT) + ' · rumah terbang'
@@ -5800,78 +6045,86 @@
         : 'Tabungan belum termuat — ini mode latihan, bukan angka sebenarnya.')
       : '';
     errLine.style.display = dataState.error ? 'block' : 'none';
-    document.getElementById('setorBtn').textContent =
-      dataState.mode === 'real' ? 'Tabungan bersama' : 'Setor Rp100.000';
-    document.getElementById('reloadData').disabled = dataState.loading;
-    document.getElementById('demoLabel').style.display = dataLocked() ? 'none' : '';
+    document.getElementById('setorBtn').textContent = 'Setor Rp100.000';
+    document.getElementById('reloadData').disabled = dataState.loading || dataState.submitting;
+    document.getElementById('demoLabel').style.display = demoLocked() ? 'none' : '';
     if (personCount(mock.who) >= WEEKS && mock.count < BALLOON_TOTAL) {
       mock.who = mock.who === 'faris' ? 'saiba' : 'faris';
     }
     [['faris', whoFarisBtn, 'whoFarisSub'], ['saiba', whoSaibaBtn, 'whoSaibaSub']].forEach(function (row) {
       var who = row[0], btn = row[1];
       var done = personCount(who) >= WEEKS;
-      document.getElementById(row[2]).textContent = dataState.mode === 'real'
-        ? personCount(who) + ' balon · s.d. Minggu ' + dataState.maxWeek[who]
-        : done
-          ? WEEKS + ' balon · selesai'
-          : personCount(who) + ' balon · Minggu ' + mock.nextWeek[who];
-      btn.disabled = dataLocked() || done || mock.count >= BALLOON_TOTAL;
+      document.getElementById(row[2]).textContent = done
+        ? WEEKS + ' balon · selesai'
+        : personCount(who) + ' balon · Minggu ' + mock.nextWeek[who];
+      btn.disabled = setorLocked() || done || mock.count >= BALLOON_TOTAL;
       btn.className = mock.who === who ? (who === 'faris' ? 'selFaris' : 'selSaiba') : '';
     });
     var whoName = mock.who === 'faris' ? 'Faris' : 'Saiba';
     var wk = mock.nextWeek[mock.who];
     var kind = creditKind(mock.who);
     weekInfo.textContent = mock.count >= BALLOON_TOTAL ? '104 / 104'
-      : dataState.mode === 'real'
-        ? 'Minggu ' + currentWeek() + ' dari ' + WEEKS + ' berjalan'
-        : 'untuk Minggu ' + wk + (kind === 'ekstra' ? ' (ekstra)' : kind === 'susulan' ? ' (menyusul)' : '');
-    submitBtn.disabled = dataLocked() ||
+      : wk > WEEKS ? whoName + ' selesai 52 minggu'
+      : 'untuk Minggu ' + wk +
+        (kind === 'ekstra' ? ' (ekstra, antre)' : kind === 'susulan' ? ' (menyusul)' : '');
+    submitBtn.disabled = setorLocked() || !!dataState.uncertain ||
       !(mock.proofOk && mock.count < BALLOON_TOTAL && personCount(mock.who) < WEEKS);
-    submitBtn.textContent = dataState.mode === 'real'
-      ? 'Setor dari game terkunci (baca saja)'
+    submitBtn.textContent = dataState.submitting
+      ? 'Mengirim bukti…'
       : dataState.loading || dataState.mode === 'loading'
-        ? 'Memuat data asli…'
-        : mock.count >= BALLOON_TOTAL
-          ? 'Sudah 104 — rumah terbang'
-          : mock.proofOk ? 'Setor & lahirkan balon' : 'Unggah bukti dulu untuk setor';
-    proofInput.disabled = dataLocked();
-    noteInput.disabled = dataLocked();
-    proofLabel.style.opacity = dataLocked() ? '.45' : '';
-    proofLabel.style.pointerEvents = dataLocked() ? 'none' : '';
-    document.getElementById('demo10').disabled = dataLocked() || mock.count >= BALLOON_TOTAL;
-    document.getElementById('demo103').disabled = dataLocked() || mock.count >= BALLOON_TOTAL - 1;
-    document.getElementById('demoReset').disabled = dataLocked();
-    document.getElementById('demo10').style.display = dataLocked() ? 'none' : '';
-    document.getElementById('demo103').style.display = dataLocked() ? 'none' : '';
-    document.getElementById('demoReset').style.display = dataLocked() ? 'none' : '';
+        ? 'Memuat tabungan…'
+        : dataState.uncertain
+          ? 'Periksa tabungan dulu'
+          : mock.count >= BALLOON_TOTAL
+            ? 'Sudah 104 — rumah terbang'
+            : mock.proofOk ? 'Setor & lahirkan balon' : 'Unggah bukti dulu untuk setor';
+    proofInput.disabled = setorLocked();
+    noteInput.disabled = setorLocked();
+    proofLabel.style.opacity = setorLocked() ? '.45' : '';
+    proofLabel.style.pointerEvents = setorLocked() ? 'none' : '';
+    document.getElementById('demo10').disabled = demoLocked() || mock.count >= BALLOON_TOTAL;
+    document.getElementById('demo103').disabled = demoLocked() || mock.count >= BALLOON_TOTAL - 1;
+    document.getElementById('demoReset').disabled = demoLocked();
+    document.getElementById('demo10').style.display = demoLocked() ? 'none' : '';
+    document.getElementById('demo103').style.display = demoLocked() ? 'none' : '';
+    document.getElementById('demoReset').style.display = demoLocked() ? 'none' : '';
     return { whoName: whoName, wk: wk, kind: kind };
   }
   function statusForSelection() {
     var info = refreshSetorUI();
-    if (dataState.mode === 'real') {
-      setorStatus.textContent = 'Faris ' + dataState.faris + ' balon, Saiba ' +
-        dataState.saiba + ' balon, total ' + fmtRp(dataState.total) + ', Minggu ' +
-        currentWeek() + ' berjalan. Setor tetap di aplikasi tabungan, lalu ketuk ' +
-        '“Muat ulang tabungan” untuk melihat balon barunya.' +
-        (dataState.error ? ' Tabungan belum bisa dimuat ulang — ini angka terakhir.' : '');
+    if (dataState.submitting) {
+      setorStatus.textContent = 'Mengirim bukti ke tabungan… balonnya ' +
+        'lahir dari cerobong sesudah server mencatat. Tunggu sebentar ya.';
+    } else if (dataState.uncertain) {
+      setorStatus.textContent = 'Kiriman terakhir belum bisa dipastikan ' +
+        'tercatat atau belum. Ketuk “Muat ulang tabungan” untuk ' +
+        'memeriksa dulu — jangan setor ulang sebelum jelas, supaya ' +
+        'tidak dobel.';
     } else if (dataState.mode === 'loading' || dataState.loading) {
       setorStatus.textContent = 'Memuat tabungan kalian…';
     } else if (mock.count >= BALLOON_TOTAL) {
-      setorStatus.textContent = '104 balon lengkap dan rumah sudah terbang. ' +
-        'Pakai “Ulang dari 0” kalau mau mengulang latihannya.';
+      setorStatus.textContent = dataState.mode === 'real'
+        ? '104 balon lengkap dan rumah sudah terbang. Tabungan ' +
+          'berdua selesai — tinggal tinggal di Paradise Falls.'
+        : '104 balon lengkap dan rumah sudah terbang. ' +
+          'Pakai “Ulang dari 0” kalau mau mengulang latihannya.';
     } else if (info.kind === 'susulan') {
       setorStatus.textContent = info.whoName + ' menyusul Minggu ' + info.wk +
-        ' — santai, bisa kapan saja, tanpa penalti. Unggah bukti untuk melahirkan balonnya.';
+        ' — santai, bisa kapan saja, tanpa penalti. Unggah bukti ' +
+        'untuk melahirkan balonnya dari cerobong.';
     } else if (info.kind === 'ekstra') {
-      setorStatus.textContent = 'Setoran ekstra ' + info.whoName + ': tercatat antre untuk Minggu ' +
-        info.wk + ', balonnya tetap lahir sekarang.';
+      setorStatus.textContent = 'Setoran ekstra ' + info.whoName +
+        ': tercatat antre untuk Minggu ' + info.wk +
+        ', balonnya tetap lahir sekarang.';
     } else {
-      setorStatus.textContent = 'Setoran Minggu ' + info.wk + ' untuk ' + info.whoName +
-        '. Unggah bukti gambar, love note boleh ditambah.';
+      setorStatus.textContent = 'Setoran Minggu ' + info.wk + ' untuk ' +
+        info.whoName + '. Unggah bukti gambar, love note boleh ditambah.' +
+        (dataState.mode === 'real' && dataState.error
+          ? ' Tabungan belum bisa dimuat ulang — ini angka terakhir.' : '');
     }
   }
-  whoFarisBtn.addEventListener('click', function () { if (dataLocked()) return; mock.who = 'faris'; statusForSelection(); });
-  whoSaibaBtn.addEventListener('click', function () { if (dataLocked()) return; mock.who = 'saiba'; statusForSelection(); });
+  whoFarisBtn.addEventListener('click', function () { if (setorLocked()) return; mock.who = 'faris'; statusForSelection(); });
+  whoSaibaBtn.addEventListener('click', function () { if (setorLocked()) return; mock.who = 'saiba'; statusForSelection(); });
   document.getElementById('setorBtn').addEventListener('click', function () {
     setorPanel.classList.toggle('open');
     document.getElementById('concept').classList.remove('open');
@@ -5883,27 +6136,66 @@
   });
 
   proofInput.addEventListener('change', function () {
-    if (dataLocked()) return;
+    if (setorLocked()) return;
     var file = proofInput.files && proofInput.files[0];
     if (!file) return;
     if (file.type.indexOf('image/') !== 0) {
-      mock.proofOk = false;
+      mock.proofOk = false; mock.proofData = null;
       setorStatus.textContent = 'Buktinya harus berupa gambar. Pilih foto bukti setornya ya.';
       refreshSetorUI();
       return;
     }
-    if (mock.proofUrl) URL.revokeObjectURL(mock.proofUrl);
-    mock.proofUrl = URL.createObjectURL(file);
-    mock.proofOk = true;
-    proofThumb.src = mock.proofUrl;
-    proofThumb.style.display = 'block';
-    proofLabel.classList.add('has');
-    proofText.innerHTML = 'Bukti siap — ketuk untuk ganti<small></small>';
-    proofText.querySelector('small').textContent = file.name;
+    // Kompresi yang sama dengan aplikasi live: sisi terpanjang
+    // 1080, JPEG 0,78 — bukti terbaca, kiriman ringan di HP.
+    mock.proofOk = false; mock.proofData = null;
+    setorStatus.textContent = 'Menyiapkan bukti…';
     refreshSetorUI();
+    var reader = new FileReader();
+    reader.onerror = function () {
+      setorStatus.textContent = 'Bukti tidak bisa dibaca. Pilih foto bukti yang lain ya.';
+      refreshSetorUI();
+    };
+    reader.onload = function (evt) {
+      var img = new Image();
+      img.onerror = function () {
+        setorStatus.textContent = 'Bukti tidak bisa dibaca browser ini ' +
+          '(formatnya mungkin HEIC). Pilih screenshot JPG atau PNG ya.';
+        refreshSetorUI();
+      };
+      img.onload = function () {
+        try {
+          var w = img.width, h = img.height, maxDim = 1080;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          var cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          mock.proofData = cv.toDataURL('image/jpeg', 0.78);
+        } catch (e) {
+          mock.proofData = null;
+        }
+        if (!mock.proofData) {
+          setorStatus.textContent = 'Bukti gagal disiapkan. Pilih foto bukti yang lain ya.';
+          refreshSetorUI();
+          return;
+        }
+        if (mock.proofUrl) URL.revokeObjectURL(mock.proofUrl);
+        mock.proofUrl = null;
+        mock.proofOk = true;
+        proofThumb.src = mock.proofData;
+        proofThumb.style.display = 'block';
+        proofLabel.classList.add('has');
+        proofText.innerHTML = 'Bukti siap — ketuk untuk ganti<small></small>';
+        proofText.querySelector('small').textContent = file.name;
+        statusForSelection();
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
   });
   function clearProof() {
     mock.proofOk = false;
+    mock.proofData = null;
     if (mock.proofUrl) { URL.revokeObjectURL(mock.proofUrl); mock.proofUrl = null; }
     proofInput.value = '';
     proofThumb.style.display = 'none';
@@ -5912,14 +6204,15 @@
     proofText.innerHTML = 'Unggah bukti gambar (wajib)<small>Ketuk untuk memilih foto bukti</small>';
   }
 
-  // Satu setoran mock terverifikasi bukti -> satu balon lahir.
+  // Satu setoran latihan terverifikasi bukti -> satu balon lahir
+  // dari cerobong. Setoran asli jalurnya submitRealDeposit (0.03).
   function doDeposit(who, note) {
     var wk = mock.nextWeek[who];
     var kind = creditKind(who);
     var idx = mock.count;
     mock.count++;
     mock.nextWeek[who]++;
-    birthBalloon(idx, who, 0);
+    birthBalloon(idx, who, 0, true);
     frameHouse();
     var whoName = who === 'faris' ? 'Faris' : 'Saiba';
     var msg = 'Balon ke-' + (idx + 1) + ' lahir untuk ' + whoName + ' · Minggu ' + wk +
@@ -5927,14 +6220,16 @@
     if ((idx + 1) % 26 === 0) msg += ' · balon emas';
     if (note) msg += ' — “' + note + '”';
     toast(msg);
-    addHistory('Setor mock ' + whoName + ' Minggu ' + wk + ' · ' + fmtRp(DEPOSIT) +
+    addHistory('Setor latihan ' + whoName + ' Minggu ' + wk + ' · ' + fmtRp(DEPOSIT) +
       ' · balon ' + (idx + 1) + '/104');
     addTrace('Balon ke-' + (idx + 1) + ' lahir untuk ' + whoName + ' ❀');
     refreshSetorUI();
     refreshSafaAccessories();
   }
   submitBtn.addEventListener('click', function () {
-    if (dataLocked() || !mock.proofOk || mock.count >= BALLOON_TOTAL) return;
+    if (setorLocked() || dataState.uncertain || !mock.proofOk ||
+        mock.count >= BALLOON_TOTAL) return;
+    if (dataState.mode === 'real') { submitRealDeposit(); return; }
     var note = noteInput.value.trim();
     doDeposit(mock.who, note);
     clearProof();
@@ -6004,16 +6299,26 @@
   });
   refreshSetorUI();
 
-  // ----- Tahap 12 loader: GET baca saja ke endpoint GAS aplikasi live -----
-  // Hanya user/nominal/minggu yang dipakai; love note, bukti, dan field
-  // lain dari respons tidak pernah ditampilkan. Tidak ada POST.
-  var GAS_DASHBOARD_URL = 'https://script.google.com/macros/s/' +
+  // ----- Loader + setor asli: endpoint GAS aplikasi live (0.03) -----
+  // Endpoint yang sama persis dengan aplikasi tabungan live.
+  // Baca: GET ?action=getDashboardData. Setor: POST JSON
+  // {action:'submitSetoran', year, monthIndex, dayId, userRole,
+  // imageBase64, mimeType, note} sebagai text/plain (tanpa
+  // preflight CORS, sama seperti aplikasi live). Server menolak
+  // minggu yang sama untuk orang yang sama dan screenshot bukti
+  // yang sama — dua lapis anti-dobel di sisi Sheet.
+  var GAS_BASE_URL = 'https://script.google.com/macros/s/' +
     'AKfycbzFL7OpHVTdM2JBaZtQrwsSQ6f1V6mqCaLCBe92uP9LJPIObS_0vWxVVB_d_qsD6zbD' +
-    '/exec?action=getDashboardData';
+    '/exec';
+  var GAS_DASHBOARD_URL = GAS_BASE_URL + '?action=getDashboardData';
   function recordWeek(r) {
     var d = +r.dayId, m = +r.monthIndex, y = +r.year;
-    if (d >= 6) return d; // encoding baru: dayId = nomor minggu kontinu
-    if (y === 2026 && m >= 9 && m <= 11) return (m - 9) * 5 + d; // encoding lama
+    if (y === 2026 && d >= 1 && d <= 5) {
+      if (m === 9) return d;
+      if (m === 10) return 5 + d;
+      if (m === 11) return 10 + d;
+    }
+    if (d >= 6) return d; // encoding kontinu: dayId = nomor minggu
     var mm = /(\d+)/.exec(r.labelMinggu || '');
     return mm ? +mm[1] : d;
   }
@@ -6031,48 +6336,76 @@
     balloonsMesh.instanceMatrix.needsUpdate = true;
     stringGeo.attributes.position.needsUpdate = true;
   }
-  function applyRealData(data) {
+  function applyRealData(data, opts) {
+    opts = opts || {};
     var records = data.records.slice().sort(function (a, b) {
       return (+a.rawTimestamp || 0) - (+b.rawTimestamp || 0);
     });
     var nominalCfg = (data.config && +data.config.nominal) || DEPOSIT;
     var faris = 0, saiba = 0, total = 0;
     var maxWeek = { faris: 0, saiba: 0 };
+    var weeks = { faris: {}, saiba: {} };
     records.forEach(function (r) {
       var who = r.user === 'B' ? 'saiba' : 'faris';
       if (who === 'faris') faris++; else saiba++;
       total += (+r.nominal || nominalCfg);
       var wk = recordWeek(r);
-      if (wk > maxWeek[who]) maxWeek[who] = wk;
+      if (wk >= 1) {
+        weeks[who][wk] = true;
+        if (wk > maxWeek[who]) maxWeek[who] = wk;
+      }
     });
     dataState.mode = 'real';
     dataState.total = total;
     dataState.faris = faris;
     dataState.saiba = saiba;
     dataState.maxWeek = maxWeek;
+    dataState.weeks = weeks;
     dataState.error = '';
+    dataState.everLoaded = true;
     try {
       dataState.loadedAt = new Intl.DateTimeFormat('id-ID', {
         timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit'
       }).format(new Date()).replace(':', '.') + ' WIB';
     } catch (e) { dataState.loadedAt = ''; }
-    mock.nextWeek.faris = Math.min(WEEKS + 1, maxWeek.faris + 1);
-    mock.nextWeek.saiba = Math.min(WEEKS + 1, maxWeek.saiba + 1);
-    mock.who = mock.nextWeek.faris <= mock.nextWeek.saiba ? 'faris' : 'saiba';
-    clearProof();
-    noteInput.value = '';
+    mock.nextWeek.faris = earliestMissingWeek('faris');
+    mock.nextWeek.saiba = earliestMissingWeek('saiba');
+    if (!opts.keepWho) {
+      // HP Faris membuka panel sebagai Faris, HP Saiba sebagai
+      // Saiba; belum memilih karakter = yang minggunya lebih awal.
+      mock.who = (typeof identityChosen !== 'undefined' && identityChosen &&
+          typeof syncIdentity !== 'undefined')
+        ? syncIdentity
+        : (mock.nextWeek.faris <= mock.nextWeek.saiba ? 'faris' : 'saiba');
+    }
+    if (!opts.keepProof) {
+      clearProof();
+      noteInput.value = '';
+    }
     resetBalloonsTo(records.length);
+    // Balon baru lahir dari cerobong, bukan muncul diam-diam:
+    // indeks sesudah birthIndex dihidupkan ulang sebagai lahir.
+    if (opts.birthIndex != null && records.length > opts.birthIndex) {
+      for (var bi = opts.birthIndex; bi < records.length; bi++) {
+        birthBalloon(bi, opts.birthWho || mock.who,
+          (bi - opts.birthIndex) * 0.35, true);
+      }
+      frameHouse();
+    }
     statusForSelection();
     if (typeof safa !== 'undefined' && safa && safa.bow) {
       safa.prevCount = mock.count; // aksesori langsung sesuai, tanpa toast unlock saat muat
       refreshSafaAccessories();
     }
-    if (typeof mech !== 'undefined' && mech) {
+    if (typeof mech !== 'undefined' && mech && !opts.silent) {
       addHistory('Data asli dimuat · Faris ' + faris + ' · Saiba ' + saiba +
         ' · total ' + fmtRp(total) + ' · Minggu ' + currentWeek());
     }
-    toast('Tabungan kalian: ' + mock.count + ' balon · ' + fmtRp(total) +
-      ' · Minggu ' + currentWeek() + ' berjalan ❀', 5200);
+    if (!opts.silent) {
+      toast(opts.toastText ||
+        ('Tabungan kalian: ' + mock.count + ' balon · ' + fmtRp(total) +
+          ' · Minggu ' + currentWeek() + ' berjalan ❀'), 5200);
+    }
   }
   function applyMockFallback(message) {
     if (dataState.mode === 'real') {
@@ -6096,45 +6429,243 @@
     }
     if (typeof mech !== 'undefined' && mech) refreshTotals();
   }
+  function fetchWithTimeout(url, options, ms) {
+    var ctrl = null, timer = null;
+    try {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { ctrl.abort(); }, ms);
+      options = options || {};
+      options.signal = ctrl.signal;
+    } catch (e) { ctrl = null; }
+    return fetch(url, options).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function fetchDashboard() {
+    return fetchWithTimeout(GAS_DASHBOARD_URL,
+      { method: 'GET', cache: 'no-store' }, 15000)
+      .then(function (res) {
+        if (!res.ok) throw new Error('server data menjawab HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || data.success !== true || !Array.isArray(data.records)) {
+          throw new Error('respons data tidak valid');
+        }
+        return data;
+      });
+  }
+  function loadErrorMessage(err) {
+    return err && err.name === 'AbortError'
+      ? 'waktu muat habis (15 detik)'
+      : err && err.message && err.message.indexOf('server data') === 0
+        ? err.message
+        : err && err.message === 'respons data tidak valid'
+          ? err.message
+          : 'tidak bisa menghubungi server data (offline/CORS)';
+  }
   function loadRealData() {
-    if (dataState.loading) return;
+    if (dataState.loading || dataState.submitting) return;
     if (/[?&]data=mock\b/.test(window.location.search || '')) {
       applyMockFallback('mode mock dipaksa untuk uji mekanik');
       return;
     }
     dataState.loading = true;
     refreshSetorUI();
-    var ctrl = null, timer = null;
-    try {
-      ctrl = new AbortController();
-      timer = setTimeout(function () { ctrl.abort(); }, 15000);
-    } catch (e) { ctrl = null; }
-    fetch(GAS_DASHBOARD_URL, {
-      method: 'GET', cache: 'no-store',
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (res) {
-      if (!res.ok) throw new Error('server data menjawab HTTP ' + res.status);
-      return res.json();
-    }).then(function (data) {
-      if (!data || data.success !== true || !Array.isArray(data.records)) {
-        throw new Error('respons data tidak valid');
-      }
+    fetchDashboard().then(function (data) {
       dataState.loading = false;
-      applyRealData(data);
+      var wasUncertain = dataState.uncertain;
+      dataState.uncertain = null;
+      applyRealData(data, {
+        keepWho: dataState.everLoaded, keepProof: true,
+        toastText: wasUncertain
+          ? 'Tabungan terperiksa — angka di layar sekarang yang ' +
+            'terbaru dari Sheet. Boleh setor lagi bila minggunya ' +
+            'memang masih kosong.'
+          : null
+      });
     }).catch(function (err) {
       dataState.loading = false;
-      var msg = err && err.name === 'AbortError'
-        ? 'waktu muat habis (15 detik)'
-        : err && err.message && err.message.indexOf('server data') === 0
-          ? err.message
-          : err && err.message === 'respons data tidak valid'
-            ? err.message
-            : 'tidak bisa menghubungi server data (offline/CORS)';
-      applyMockFallback(msg);
-    }).then(function () { if (timer) clearTimeout(timer); });
+      applyMockFallback(loadErrorMessage(err));
+    });
   }
   document.getElementById('reloadData').addEventListener('click', loadRealData);
   loadRealData();
+
+  // ----- Setor asli dari game (0.03) -----
+  // Alur: (1) baca ulang Sheet — minggu yang mau diisi harus masih
+  // kosong dan sama dengan yang dilihat pemain; (2) kirim bukti;
+  // (3) balon lahir dari cerobong hanya sesudah server mencatat,
+  // dibuktikan respons sukses + baca ulang Sheet. Putus di tengah
+  // diverifikasi ke Sheet; belum bisa dipastikan = setor dikunci
+  // sampai pemain memeriksa, tidak pernah dobel.
+  function submitRealDeposit() {
+    if (dataState.mode !== 'real' || dataState.submitting ||
+        dataState.uncertain || !mock.proofOk || !mock.proofData) return;
+    var who = mock.who;
+    var whoName = who === 'faris' ? 'Faris' : 'Saiba';
+    var wkAtClick = mock.nextWeek[who];
+    var note = noteInput.value.trim().slice(0, 40);
+    var proofData = mock.proofData;
+    if (wkAtClick > WEEKS) {
+      setorStatus.textContent = whoName + ' sudah selesai 52 minggu. ' +
+        'Tidak ada lagi yang perlu disetor.';
+      return;
+    }
+    dataState.submitting = true;
+    statusForSelection();
+    function finish() {
+      dataState.submitting = false;
+      refreshSetorUI();
+    }
+    function celebrate(birthIndex, wk, kind, extraNote) {
+      var idx = Math.min(BALLOON_TOTAL, birthIndex + 1);
+      var msg = 'Balon ke-' + idx + ' lahir dari cerobong untuk ' +
+        whoName + ' · Minggu ' + wk +
+        (kind === 'ekstra' ? ' (ekstra, antre minggu itu)'
+          : kind === 'susulan' ? ' (menyusul, santai)' : '');
+      if (idx % 26 === 0) msg += ' · balon emas';
+      if (note) msg += ' — “' + note + '”';
+      toast(msg, 6500);
+      sfx('chime');
+      addHistory('Setor asli ' + whoName + ' Minggu ' + wk + ' · ' +
+        fmtRp(DEPOSIT) + ' · balon ' + idx + '/104');
+      addTrace('Balon ke-' + idx + ' lahir untuk ' + whoName + ' ❀');
+      clearProof();
+      noteInput.value = '';
+      setorPanel.classList.remove('open'); // balonnya terlihat lahir
+      if (extraNote) {
+        setorStatus.textContent = extraNote;
+      } else {
+        statusForSelection();
+      }
+      refreshSafaAccessories();
+    }
+    // (1) Periksa Sheet terakhir sebelum mengirim apa pun.
+    fetchDashboard().then(function (data) {
+      var oldCount = data.records.length;
+      applyRealData(data, { keepWho: true, keepProof: true, silent: true });
+      var wk = mock.nextWeek[who];
+      if (wk !== wkAtClick) {
+        finish();
+        setorStatus.textContent = 'Minggu ' + wkAtClick + ' ' + whoName +
+          ' ternyata sudah tercatat di tabungan, jadi kiriman ini ' +
+          'belum dikirim. Sekarang giliran Minggu ' + wk +
+          ' — periksa, lalu ketuk setor lagi bila memang mau lanjut.';
+        toast('Minggu ' + wkAtClick + ' sudah tercatat — kiriman belum dikirim.', 5200);
+        return null;
+      }
+      var kind = creditKind(who);
+      var parts = weekStartParts(wk);
+      var payload = {
+        action: 'submitSetoran',
+        year: parts.year, monthIndex: parts.monthIndex, dayId: wk,
+        userRole: who === 'faris' ? 'A' : 'B',
+        imageBase64: proofData, mimeType: 'image/jpeg',
+        note: note
+      };
+      // (2) Kirim bukti ke endpoint yang sama dengan aplikasi live.
+      return fetchWithTimeout(GAS_BASE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow', cache: 'no-store'
+      }, 45000).then(function (res) {
+        if (!res.ok) throw new Error('server menjawab HTTP ' + res.status);
+        return res.json();
+      }).then(function (resp) {
+        if (resp && resp.success && resp.record) {
+          // (3) Server mencatat: baca ulang Sheet, balon lahir
+          // dari cerobong berdasarkan angka terbaru.
+          return fetchDashboard().then(function (fresh) {
+            finish();
+            applyRealData(fresh, {
+              keepWho: true, keepProof: true, silent: true,
+              birthIndex: oldCount, birthWho: who
+            });
+            celebrate(oldCount, wk, kind, null);
+          }, function () {
+            // Tercatat di server tapi baca ulang gagal: pakai
+            // konfirmasi record-nya, angka disegarkan nanti.
+            finish();
+            dataState[who]++;
+            dataState.total += (+resp.record.nominal || DEPOSIT);
+            dataState.weeks[who][wk] = true;
+            if (wk > dataState.maxWeek[who]) dataState.maxWeek[who] = wk;
+            mock.nextWeek[who] = earliestMissingWeek(who);
+            var idx = mock.count;
+            mock.count = Math.min(BALLOON_TOTAL, mock.count + 1);
+            birthBalloon(idx, who, 0, true);
+            frameHouse();
+            refreshSetorUI();
+            celebrate(idx, wk, kind,
+              'Setoran tercatat di server. Angka tabungan belum bisa ' +
+              'dimuat ulang — ketuk “Muat ulang tabungan” nanti untuk ' +
+              'menyegarkannya.');
+          });
+        }
+        // Server menolak: tampilkan apa adanya, balon tidak lahir.
+        finish();
+        var serverMsg = (resp && resp.message) ||
+          'server tidak mengirim konfirmasi setoran';
+        if (/duplikat|sudah pernah dicatat/i.test(serverMsg)) {
+          clearProof();
+          noteInput.value = '';
+          return fetchDashboard().then(function (fresh) {
+            applyRealData(fresh, { keepWho: true, silent: true });
+            setorStatus.textContent = serverMsg +
+              ' Tidak ada setoran dobel yang tercatat. Pilih bukti ' +
+              'yang baru untuk minggu berikutnya.';
+          }, function () {
+            setorStatus.textContent = serverMsg +
+              ' Tidak ada setoran dobel yang tercatat.';
+          });
+        }
+        setorStatus.textContent = 'Setoran belum tercatat: ' + serverMsg +
+          ' Buktinya tetap siap — periksa lalu coba lagi.';
+        return null;
+      }, function (err) {
+        // Putus di tengah kirim: jangan menebak. Verifikasi ke
+        // Sheet apakah minggu ini sudah terisi.
+        return fetchDashboard().then(function (fresh) {
+          var nowFilled = fresh.records.some(function (r) {
+            return (r.user === 'B' ? 'saiba' : 'faris') === who &&
+              recordWeek(r) === wk;
+          });
+          applyRealData(fresh, {
+            keepWho: true, keepProof: true, silent: true,
+            birthIndex: nowFilled ? oldCount : null,
+            birthWho: who
+          });
+          finish();
+          if (nowFilled) {
+            celebrate(oldCount, wk, kind, null);
+          } else {
+            setorStatus.textContent = 'Koneksi putus saat mengirim dan ' +
+              'setoran Minggu ' + wk + ' ' + whoName + ' belum tercatat ' +
+              'di Sheet. Buktinya tetap siap — coba lagi saat sinyal ' +
+              'lebih baik.';
+            toast('Setoran belum tercatat — bukti tetap siap dicoba lagi.', 5200);
+          }
+        }, function () {
+          finish();
+          dataState.uncertain = { who: who, wk: wk };
+          statusForSelection();
+          toast('Belum bisa memastikan kiriman tercatat atau belum. ' +
+            'Periksa tabungan dulu sebelum setor lagi.', 7000);
+        });
+      });
+    }, function () {
+      finish();
+      setorStatus.textContent = 'Belum bisa memeriksa tabungan terakhir, ' +
+        'jadi setoran belum dikirim. Periksa jaringan, lalu coba lagi — ' +
+        'buktinya tetap siap.';
+    });
+  }
 
   // ---------- Tahap 11: mekanik v1 berdua (MOCK lokal berlabel) ----------
   // Mood ikon kecil, taman tumbuh + panen bundle album permanen,
@@ -6229,7 +6760,8 @@
           ' · Saiba ' + dataState.saiba + ' · Minggu ' + currentWeek()
         : 'Total mock ' + fmtRp(mock.count * DEPOSIT)) +
       ' · Balon ' + mock.count + '/104 · Bundle album ' + mech.albumBundles +
-      ' · Kartu tersimpan ' + mech.albumCards;
+      ' · Kartu tersimpan ' + mech.albumCards +
+      ' · Ikan album ' + (mech.fishTotal || 0);
     renderMiniList(historyListEl, mech.history,
       'Belum ada riwayat — setor mock atau panen tulip untuk mulai.');
     renderMiniList(traceListEl, mech.traces,
@@ -6267,6 +6799,420 @@
     if (!berduaPanel.classList.contains('open')) berduaBtn.classList.add('hasNew');
     syncPublishTrace(item); // tahap 13: jejak ikut tersinkron bila aktif
   }
+
+  // ----- Mancing dermaga danau (0.03): timing lembut + album -----
+  // Ketuk dermaga: lempar kail, tunggu pelampung tenggelam, ketuk
+  // lagi untuk menarik. Jendela sambaran lebar (2,4 detik) dan
+  // ketukan di dalam jendela selalu dapat — ikan lepas hanya bila
+  // jendelanya lewat, tanpa hukuman. Jenis ikan mengikuti jam
+  // WIB; album permanen berdua tersinkron dua HP (gabung maks
+  // per jenis, seperti bundle taman).
+  var FISH_SPECIES = [
+    { id: 'nila', name: 'Ikan Nila', hex: 0x8fa8ad, belly: 0xdfe9ea,
+      rarity: 'biasa', w: 30, size: [18, 32], hours: [5, 18] },
+    { id: 'mas', name: 'Ikan Mas', hex: 0xf2994a, belly: 0xfde3b8,
+      rarity: 'biasa', w: 24, size: [20, 38], hours: [5, 19] },
+    { id: 'lele', name: 'Lele Paradise', hex: 0x5a6b76, belly: 0xb9c8ce,
+      rarity: 'biasa', w: 18, size: [24, 45], hours: [17, 5] },
+    { id: 'koi', name: 'Koi Pink', hex: 0xf2a7bb, belly: 0xffffff,
+      rarity: 'jarang', w: 11, size: [22, 40], hours: [6, 18] },
+    { id: 'gurame', name: 'Gurame Senja', hex: 0xd45d82, belly: 0xf7c8d4,
+      rarity: 'jarang', w: 8, size: [26, 48], hours: [15, 20] },
+    { id: 'betok', name: 'Betok Emas', hex: 0xffc93c, belly: 0xfff0b8,
+      rarity: 'langka', w: 5, size: [12, 20], hours: [5, 9] },
+    { id: 'safa', name: 'Ikan Safa', hex: 0xffffff, belly: 0xf2a7bb,
+      rarity: 'langka', w: 3, size: [15, 26], hours: [19, 24] },
+    { id: 'pelangi', name: 'Ikan Pelangi Up', hex: 0x56ccf2, belly: 0xf2c94c,
+      rarity: 'sangat langka', w: 1.6, size: [28, 52], hours: [0, 24] }
+  ];
+  mech.fishAlbum = {};
+  mech.fishTotal = 0;
+  mech.fishLast = null;
+  FISH_SPECIES.forEach(function (f) { mech.fishAlbum[f.id] = 0; });
+  var fishing = {
+    state: 'idle', // idle | casting | waiting | bite | reeling | escaped
+    t: 0, waitFor: 0, nibbleT: 0, species: null, sizeCm: 0,
+    bobX: 0, bobZ: 0, fromX: 0, fromY: 0, fromZ: 0
+  };
+  // Joran + senar + pelampung + ikan: hanya digambar saat mancing.
+  var rodGroup = new THREE.Group();
+  rodGroup.visible = false;
+  scene.add(rodGroup);
+  (function buildRod() {
+    var parts = [];
+    function rpart(geo, hex, x, y, z, rx, ry, rz, sx, sy, sz) {
+      if (geo.index) geo = geo.toNonIndexed();
+      var m = new THREE.Matrix4().compose(
+        new THREE.Vector3(x, y, z),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(rx || 0, ry || 0, rz || 0)),
+        new THREE.Vector3(sx == null ? 1 : sx, sy == null ? 1 : sy, sz == null ? 1 : sz));
+      geo.applyMatrix4(m);
+      parts.push(painted(geo, hex));
+    }
+    // Joran miring ke depan (+z lokal = arah hadap), gagang + reel.
+    rpart(new THREE.CylinderGeometry(0.016, 0.03, 2.1, 6), 0x8a623d,
+      0, 0.62, 0.72, 0.98);
+    rpart(new THREE.CylinderGeometry(0.035, 0.04, 0.34, 6), 0x5d4630,
+      0, -0.08, -0.02, 0.98);
+    rpart(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 8), 0xd45d82,
+      0.07, 0.02, 0.1, 0, 0, Math.PI / 2);
+    rpart(new THREE.IcosahedronGeometry(0.045, 0), 0xf2c94c, 0, 1.42, 1.55);
+    var rodMesh = new THREE.Mesh(
+      THREE.BufferGeometryUtils.mergeGeometries(parts, false),
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0 }));
+    rodGroup.add(rodMesh);
+  })();
+  var bobberMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.09, 8, 6),
+    new THREE.MeshStandardMaterial({ color: 0xe94f4f, roughness: 0.5, metalness: 0 }));
+  bobberMesh.visible = false;
+  scene.add(bobberMesh);
+  var lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position',
+    new THREE.BufferAttribute(new Float32Array(6), 3));
+  var lineMesh = new THREE.Line(lineGeo,
+    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 }));
+  lineMesh.visible = false;
+  lineMesh.frustumCulled = false;
+  scene.add(lineMesh);
+  var rippleMesh = new THREE.Mesh(
+    new THREE.RingGeometry(0.16, 0.22, 20),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true,
+      opacity: 0.7, depthWrite: false }));
+  rippleMesh.rotation.x = -Math.PI / 2;
+  rippleMesh.visible = false;
+  rippleMesh.renderOrder = 3;
+  scene.add(rippleMesh);
+  var fishMesh = new THREE.Group();
+  fishMesh.visible = false;
+  scene.add(fishMesh);
+  var fishBodyMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 });
+  var fishBellyMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0 });
+  (function buildFish() {
+    var body = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), fishBodyMat);
+    body.scale.set(0.16, 0.2, 0.42);
+    var belly = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), fishBellyMat);
+    belly.scale.set(0.13, 0.13, 0.34);
+    belly.position.y = -0.08;
+    var tail = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.3, 4), fishBodyMat);
+    tail.rotation.x = -Math.PI / 2;
+    tail.scale.set(1, 1, 0.35);
+    tail.position.z = -0.52;
+    var fin = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.2, 4), fishBellyMat);
+    fin.scale.set(0.35, 1, 1);
+    fin.position.set(0, 0.22, -0.05);
+    var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5),
+      new THREE.MeshBasicMaterial({ color: 0x22303a }));
+    eyeL.position.set(0.12, 0.05, 0.3);
+    var eyeR = eyeL.clone();
+    eyeR.position.x = -0.12;
+    fishMesh.add(body); fishMesh.add(belly); fishMesh.add(tail);
+    fishMesh.add(fin); fishMesh.add(eyeL); fishMesh.add(eyeR);
+  })();
+  var partnerRod = rodGroup.clone();
+  partnerRod.visible = false;
+  scene.add(partnerRod);
+  var partnerBobber = bobberMesh.clone();
+  partnerBobber.visible = false;
+  scene.add(partnerBobber);
+  function fishHourOk(f, hour) {
+    var a = f.hours[0], b = f.hours[1];
+    return a <= b ? (hour >= a && hour < b) : (hour >= a || hour < b);
+  }
+  function pickFish() {
+    var hour = wibNow().hour;
+    var pool = FISH_SPECIES.filter(function (f) { return fishHourOk(f, hour); });
+    if (!pool.length) pool = FISH_SPECIES;
+    var totalW = 0;
+    pool.forEach(function (f) { totalW += f.w; });
+    var roll = Math.random() * totalW, chosen = pool[0];
+    for (var i = 0; i < pool.length; i++) {
+      roll -= pool[i].w;
+      if (roll <= 0) { chosen = pool[i]; break; }
+    }
+    return chosen;
+  }
+  function refreshFishingAlbum() {
+    var sum = document.getElementById('fishSummary');
+    var list = document.getElementById('fishAlbumList');
+    if (!sum || !list) return;
+    var kinds = FISH_SPECIES.filter(function (f) {
+      return mech.fishAlbum[f.id] > 0;
+    }).length;
+    sum.textContent = mech.fishTotal > 0
+      ? 'Album ikan berdua: ' + mech.fishTotal + ' tangkapan · ' +
+        kinds + ' dari ' + FISH_SPECIES.length + ' jenis' +
+        (mech.fishLast ? ' · terakhir ' + mech.fishLast : '')
+      : 'Album ikan masih kosong — dermaganya menunggu.';
+    list.innerHTML = '';
+    FISH_SPECIES.forEach(function (f) {
+      var li = document.createElement('li');
+      var nm = document.createElement('span');
+      var n = mech.fishAlbum[f.id] || 0;
+      nm.textContent = (n > 0 ? '🐟 ' : '· ') + f.name + ' (' + f.rarity + ')';
+      if (!n) nm.className = 'fnone';
+      var ct = document.createElement('span');
+      ct.className = 'fc';
+      ct.textContent = n > 0 ? '× ' + n : 'belum dapat';
+      if (!n) ct.className = 'fc fnone';
+      li.appendChild(nm); li.appendChild(ct);
+      list.appendChild(li);
+    });
+  }
+  function syncPublishFishing() {
+    syncPublish('fishing/album', {
+      counts: mech.fishAlbum, total: mech.fishTotal,
+      last: mech.fishLast || ''
+    });
+  }
+  function applyRemoteFishing(value) {
+    if (!value || !value.counts) return;
+    var before = mech.fishTotal, changed = false;
+    FISH_SPECIES.forEach(function (f) {
+      var n = Math.max(0, value.counts[f.id] | 0);
+      if (n > (mech.fishAlbum[f.id] || 0)) {
+        mech.fishAlbum[f.id] = n;
+        changed = true;
+      }
+    });
+    mech.fishTotal = FISH_SPECIES.reduce(function (acc, f) {
+      return acc + (mech.fishAlbum[f.id] || 0);
+    }, 0);
+    if (value.last) mech.fishLast = String(value.last);
+    if (changed) {
+      refreshFishingAlbum();
+      refreshTotals();
+      // Kabar segar saja yang dirayakan; album lama saat masuk
+      // game tidak memunculkan toast.
+      if (mech.fishTotal > before && Date.now() - (+value.ts || 0) < 25000 &&
+          value.by && value.by !== syncIdentity) {
+        toast(partnerName() + ' dapat ' + (value.last || 'ikan') +
+          ' di dermaga danau 🎣', 5200);
+        sfx('chime');
+      }
+    }
+  }
+  function fishingHint() {
+    if (fishing.state === 'casting') return 'Melempar kail…';
+    if (fishing.state === 'waiting') {
+      return 'Menunggu ikan… ketuk untuk menarik kail';
+    }
+    if (fishing.state === 'bite') return 'Ikan menyambar! Ketuk sekarang!';
+    if (fishing.state === 'reeling') return 'Dapat! Menarik ikan…';
+    if (fishing.state === 'escaped') return 'Ikan lepas — ketuk dermaga untuk lempar lagi';
+    return 'Ketuk dermaga untuk mancing';
+  }
+  function fishingSpot() {
+    // Titik pelampung di air depan ujung dermaga, sedikit acak.
+    var ahead = 2.6 + Math.random() * 1.1;
+    var side = (Math.random() - 0.5) * 1.6;
+    return {
+      x: DOCK.standX + DOCK.ux * ahead + DOCK.px * side,
+      z: DOCK.standZ + DOCK.uz * ahead + DOCK.pz * side
+    };
+  }
+  function startFishing() {
+    if (inside || sitState || jumpSeq) return false;
+    var d = Math.hypot(player.position.x - DOCK.standX,
+      player.position.z - DOCK.standZ);
+    if (d > 1.6) return false; // walkTo yang mengantar ke dermaga
+    stopAuto();
+    walkTo = null;
+    vel.x = 0; vel.z = 0;
+    faceTarget = Math.atan2(DOCK.ux, DOCK.uz);
+    var spot = fishingSpot();
+    fishing.state = 'casting';
+    fishing.t = 0;
+    fishing.bobX = spot.x; fishing.bobZ = spot.z;
+    fishing.fromX = player.position.x;
+    fishing.fromY = player.position.y + 1.5;
+    fishing.fromZ = player.position.z;
+    rodGroup.visible = true;
+    bobberMesh.visible = true;
+    lineMesh.visible = true;
+    sfx('pop');
+    toast('Kail dilempar ke danau… tunggu pelampungnya tenggelam.', 3400);
+    return true;
+  }
+  function endFishing(msg) {
+    fishing.state = 'idle';
+    fishing.t = 0;
+    rodGroup.visible = false;
+    bobberMesh.visible = false;
+    lineMesh.visible = false;
+    rippleMesh.visible = false;
+    fishMesh.visible = false;
+    if (msg) toast(msg, 4200);
+  }
+  function catchFish() {
+    var f = fishing.species || pickFish();
+    fishing.species = f;
+    fishing.sizeCm = Math.round(f.size[0] +
+      Math.random() * (f.size[1] - f.size[0]));
+    fishing.state = 'reeling';
+    fishing.t = 0;
+    fishBodyMat.color.setHex(f.hex);
+    fishBellyMat.color.setHex(f.belly);
+    var sc = 0.8 + fishing.sizeCm / 60;
+    fishMesh.scale.set(sc, sc, sc);
+    fishMesh.visible = true;
+    sfx('splash');
+    spawnFx('droplets', fishing.bobX, 0.3, fishing.bobZ, 0, 0);
+  }
+  function finishCatch() {
+    var f = fishing.species;
+    mech.fishAlbum[f.id] = (mech.fishAlbum[f.id] || 0) + 1;
+    mech.fishTotal++;
+    mech.fishLast = f.name + ' ' + fishing.sizeCm + ' cm';
+    var first = mech.fishAlbum[f.id] === 1;
+    toast('Dapat ' + f.name + ' ' + fishing.sizeCm + ' cm' +
+      (first ? ' — jenis baru di album berdua!' : ' — masuk album berdua.') +
+      (f.rarity === 'langka' || f.rarity === 'sangat langka'
+        ? ' Ini yang ' + f.rarity + '!' : ''), 6000);
+    sfx('chime');
+    spawnFx('sparkle', player.position.x, player.position.y + 1.6,
+      player.position.z, 0, 0);
+    addHistory('Mancing: ' + f.name + ' ' + fishing.sizeCm + ' cm · album ' +
+      mech.fishTotal + ' tangkapan');
+    addTrace(myName() + ' dapat ' + f.name + ' ' + fishing.sizeCm +
+      ' cm di dermaga danau 🎣');
+    refreshFishingAlbum();
+    refreshTotals();
+    syncPublishFishing();
+    endFishing(null);
+  }
+  function fishingTap() {
+    if (fishing.state === 'idle' || fishing.state === 'escaped') {
+      if (!startFishing()) {
+        toast('Berdiri di ujung dermaga dulu ya, baru lempar kail.', 3600);
+      }
+      return;
+    }
+    if (fishing.state === 'bite') { catchFish(); return; }
+    if (fishing.state === 'waiting') {
+      // Menarik terlalu awal: kail kembali, tanpa hukuman.
+      endFishing('Kail ditarik — belum ada yang menyambar. ' +
+        'Lempar lagi kapan saja.');
+      sfx('pop');
+    }
+  }
+  function updateFishing(dt) {
+    // Joran pasangan terlihat realtime saat ia mancing di HP-nya.
+    var remoteFish = (typeof sync !== 'undefined' && sync.remote &&
+      sync.partnerOnline && !inside) ? sync.remote.fish : null;
+    if (remoteFish && remoteFish !== 'idle' && remoteFish !== 'escaped') {
+      partnerRod.visible = true;
+      partnerRod.position.set(saiba.position.x, saiba.position.y + 0.95,
+        saiba.position.z);
+      partnerRod.rotation.y = saiba.rotation.y;
+      partnerRod.rotation.x = Math.sin(elapsed * 1.6) * 0.03;
+      partnerBobber.visible = true;
+      partnerBobber.position.set(sync.remote.bobX || 0,
+        0.13 + Math.sin(elapsed * 2.1) * 0.035, sync.remote.bobZ || 0);
+    } else {
+      partnerRod.visible = false;
+      partnerBobber.visible = false;
+    }
+    if (fishing.state === 'idle') return;
+    fishing.t += dt;
+    // Joran mengikuti tangan pemain, menghadap danau.
+    rodGroup.position.set(player.position.x, player.position.y + 0.95,
+      player.position.z);
+    rodGroup.rotation.y = player.rotation.y;
+    var swing = fishing.state === 'casting'
+      ? Math.sin(Math.min(1, fishing.t / 0.55) * Math.PI) * -0.55
+      : fishing.state === 'reeling'
+        ? Math.sin(Math.min(1, fishing.t / 0.9) * Math.PI) * -0.4
+        : Math.sin(elapsed * 1.6) * 0.03;
+    rodGroup.rotation.x = swing;
+    var tipX = player.position.x + Math.sin(player.rotation.y) * 1.55;
+    var tipZ = player.position.z + Math.cos(player.rotation.y) * 1.55;
+    var tipY = player.position.y + 0.95 + 1.42 + swing * -0.6;
+    var lp = lineGeo.getAttribute('position');
+    lp.setXYZ(0, tipX, tipY, tipZ);
+    if (fishing.state === 'casting') {
+      var u = Math.min(1, fishing.t / 0.55);
+      var bx = fishing.fromX + (fishing.bobX - fishing.fromX) * u;
+      var bz = fishing.fromZ + (fishing.bobZ - fishing.fromZ) * u;
+      var by = fishing.fromY + (0.12 - fishing.fromY) * u +
+        Math.sin(u * Math.PI) * 1.5;
+      bobberMesh.position.set(bx, by, bz);
+      lp.setXYZ(1, bx, by, bz);
+      if (u >= 1) {
+        fishing.state = 'waiting';
+        fishing.t = 0;
+        fishing.waitFor = 2.4 + Math.random() * 3.8;
+        fishing.nibbleT = 0.9 + Math.random() * 1.2;
+        sfx('splash');
+        spawnFx('droplets', fishing.bobX, 0.22, fishing.bobZ, 0, 0);
+      }
+    } else if (fishing.state === 'waiting' || fishing.state === 'bite') {
+      var dip = fishing.state === 'bite'
+        ? -0.13 + Math.sin(elapsed * 14) * 0.03
+        : Math.sin(elapsed * 2.1) * 0.035;
+      bobberMesh.position.set(fishing.bobX, 0.13 + dip, fishing.bobZ);
+      lp.setXYZ(1, fishing.bobX, 0.16 + dip, fishing.bobZ);
+      // Riak berkala; saat menyambar riaknya besar dan cepat.
+      rippleMesh.visible = true;
+      rippleMesh.position.set(fishing.bobX, 0.1, fishing.bobZ);
+      var rp2 = fishing.state === 'bite'
+        ? 1 + (elapsed * 2.2 % 1) * 2.6
+        : 1 + (elapsed * 0.55 % 1) * 1.5;
+      rippleMesh.scale.set(rp2, rp2, 1);
+      rippleMesh.material.opacity = fishing.state === 'bite' ? 0.85 : 0.45;
+      if (fishing.state === 'waiting') {
+        fishing.nibbleT -= dt;
+        if (fishing.nibbleT <= 0) {
+          fishing.nibbleT = 1.1 + Math.random() * 1.6;
+          spawnFx('droplets', fishing.bobX, 0.16, fishing.bobZ, 0, 0);
+        }
+        if (fishing.t >= fishing.waitFor) {
+          fishing.state = 'bite';
+          fishing.t = 0;
+          fishing.species = pickFish();
+          sfx('pop');
+          spawnFx('droplets', fishing.bobX, 0.3, fishing.bobZ, 0, 0);
+          toast('Ikan menyambar! Ketuk sekarang untuk menariknya!', 2600);
+        }
+      } else if (fishing.t > 2.4) {
+        // Jendela lewat: ikan lepas lembut, kail kembali sendiri.
+        fishing.state = 'escaped';
+        fishing.t = 0;
+        rodGroup.visible = false;
+        bobberMesh.visible = false;
+        lineMesh.visible = false;
+        rippleMesh.visible = false;
+        toast('Ikannya lepas pelan-pelan… tidak apa-apa, ' +
+          'lempar lagi kapan saja.', 4600);
+      }
+    } else if (fishing.state === 'reeling') {
+      var ru = Math.min(1, fishing.t / 0.9);
+      var fx2 = fishing.bobX + (player.position.x - fishing.bobX) * ru;
+      var fz2 = fishing.bobZ + (player.position.z - fishing.bobZ) * ru;
+      var fy2 = 0.15 + Math.sin(ru * Math.PI) * 1.35 +
+        ru * (player.position.y + 0.9);
+      fishMesh.position.set(fx2, fy2, fz2);
+      fishMesh.rotation.y = Math.atan2(player.position.x - fishing.bobX,
+        player.position.z - fishing.bobZ);
+      fishMesh.rotation.z = Math.sin(elapsed * 16) * 0.45;
+      bobberMesh.position.set(fx2, fy2 + 0.25, fz2);
+      lp.setXYZ(1, fx2, fy2 + 0.25, fz2);
+      rippleMesh.visible = false;
+      if (ru >= 1) finishCatch();
+    } else if (fishing.state === 'escaped') {
+      if (fishing.t > 4) fishing.state = 'idle';
+    }
+    lp.needsUpdate = true;
+  }
+  document.getElementById('fishBtn').addEventListener('click', function () {
+    document.getElementById('berdua').classList.remove('open');
+    var it = interactables.filter(function (i) {
+      return i.id === 'dermaga-mancing';
+    })[0];
+    if (it) triggerInteract(it);
+  });
+  refreshFishingAlbum();
+
 
   // ----- Mood ikon kecil di HUD -----
   function refreshMood() {
@@ -6898,8 +7844,8 @@
   // asli baca saja tahap 12). Transportnya REST murni HTTPS
   // tanpa SDK Firebase: baca SSE, otomatis jatuh ke polling
   // REST GET bila SSE tidak terbuka (lihat makeFirebaseTransport).
-  // Setor tetap terkunci; tidak ada data
-  // tabungan yang dikirim ke Firebase.
+  // Setoran asli tidak lewat Firebase (ke Sheet via GAS); yang
+  // tersinkron di sini hanya dunia berdua termasuk album ikan.
   var SYNC_FIREBASE_CONFIG = {
     apiKey: "AIzaSyD6ivUyL5-TH09vK7FCilTYRw74wYKr4MM",
     authDomain: "tabungan-bersama-paradise-fall.firebaseapp.com",
@@ -7027,7 +7973,12 @@
       x: +player.position.x.toFixed(2), y: +player.position.y.toFixed(2),
       z: +player.position.z.toFixed(2), ry: +player.rotation.y.toFixed(3),
       speed: +(speedNow || 0).toFixed(2), inside: !!inside,
-      pose: sitState ? sitState.it.pose : 'stand'
+      pose: sitState ? sitState.it.pose : 'stand',
+      fish: (typeof fishing !== 'undefined' && fishing) ? fishing.state : 'idle',
+      bobX: (typeof fishing !== 'undefined' && fishing)
+        ? +fishing.bobX.toFixed(2) : 0,
+      bobZ: (typeof fishing !== 'undefined' && fishing)
+        ? +fishing.bobZ.toFixed(2) : 0
     });
   }
   function publishInitial() {
@@ -7038,6 +7989,7 @@
       tulipBeds.forEach(function (b, i) { syncPublishGardenBed(i); });
       syncPublishBundles();
       syncPublishCard();
+      syncPublishFishing();
     }
     // Firebase: taman/kartu awal hanya diterbitkan bila database
     // masih kosong (dicek di transport), supaya tidak menimpa
@@ -7064,7 +8016,9 @@
       sync.remote = {
         x: +value.x || 0, y: +value.y || 0, z: +value.z || 0,
         ry: +value.ry || 0, speed: Math.max(0, +value.speed || 0),
-        inside: !!value.inside, pose: value.pose || 'stand'
+        inside: !!value.inside, pose: value.pose || 'stand',
+        fish: value.fish || 'idle',
+        bobX: +value.bobX || 0, bobZ: +value.bobZ || 0
       };
       // Dari cap waktu nilai, bukan waktu terima: data avatar lama
       // yang terkirim ulang tidak membuat pasangan tampak online.
@@ -7111,6 +8065,8 @@
         tulipDirty = true;
         refreshTotals();
       }
+    } else if (path === 'fishing/album') {
+      applyRemoteFishing(value);
     } else if (path === 'garden/bundles') {
       mech.albumBundles = Math.max(mech.albumBundles, value.n | 0);
       refreshTotals();
@@ -7308,6 +8264,9 @@
       if (hit('garden/bundles') && mirror.garden) {
         applyRemote('garden/bundles', mirror.garden.bundles);
       }
+      if (hit('fishing/album') && mirror.fishing) {
+        applyRemote('fishing/album', mirror.fishing.album);
+      }
       if (hit('traces') && mirror.traces) {
         Object.keys(mirror.traces).forEach(function (k) {
           applyRemote('traces', mirror.traces[k]);
@@ -7363,6 +8322,7 @@
         syncPublishBundles();
       }
       if (!mirror || !mirror.card) syncPublishCard();
+      if (!mirror || !mirror.fishing) syncPublishFishing();
     }
     // ----- Fallback polling REST GET -----
     // Hanya bagian yang berubah sejak poll sebelumnya yang
@@ -7379,7 +8339,8 @@
     function diffSections() {
       var pk = partnerKey();
       var paths = ['avatar/' + pk, 'mood', 'chat/' + pk, 'card',
-        'garden/beds', 'garden/bundles', 'traces', 'presence/' + pk];
+        'garden/beds', 'garden/bundles', 'fishing/album', 'traces',
+        'presence/' + pk];
       var changed = [];
       paths.forEach(function (p) {
         var json = JSON.stringify(sectionValue(p) || null);
@@ -7903,7 +8864,9 @@
       var key = [player.position.x.toFixed(2), player.position.y.toFixed(2),
         player.position.z.toFixed(2), player.rotation.y.toFixed(2),
         (speedNow || 0).toFixed(1), inside ? 1 : 0,
-        sitState ? sitState.it.pose : 'stand'].join(',');
+        sitState ? sitState.it.pose : 'stand',
+        (typeof fishing !== 'undefined' && fishing) ? fishing.state : 'idle'
+      ].join(',');
       if (key !== sync.lastPubKey) {
         sync.lastPubKey = key;
         syncPublishAvatarNow();
@@ -8095,6 +9058,8 @@
   ];
   function startWaterfallJump() {
     if (jumpSeq || inside) return false;
+    if (typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle') endFishing(null);
     if (sitState) {
       toast('Berdiri dulu ya, baru lompat air terjun.', 3400);
       return false;
@@ -8924,6 +9889,10 @@
     var tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return; // sedang mengetik love note
     keys[e.key.toLowerCase()] = true;
+    if (e.key === ' ' && typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle' && !e.repeat) {
+      fishingTap();
+    }
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].indexOf(e.key.toLowerCase()) >= 0) e.preventDefault();
     stopAuto();
   });
@@ -9133,6 +10102,8 @@
   }
   function doEnter() {
     if (inside) return;
+    if (typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle') endFishing(null);
     inside = true;
     stopAuto();
     sitState = null; sitTween = null; walkTo = null; pendingTrigger = null;
@@ -9202,6 +10173,12 @@
     if (sitTween) target = sitTween.it;
     else if (sitState) target = sitState.it;
     else if (walkTo) target = walkTo.it;
+    else if (typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle') {
+      target = interactables.filter(function (i) {
+        return i.id === 'dermaga-mancing';
+      })[0] || null;
+    }
     else if (target) { /* prioritas kotak surat terbuka */ }
     else {
       var best = inside ? 3.7 : 4.3;
@@ -9237,6 +10214,11 @@
 
   function triggerInteract(it) {
     if (!it || sitTween || fadeState || jumpSeq) return;
+    if (typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle' && fishing.state !== 'escaped' &&
+        it.id !== 'dermaga-mancing') {
+      endFishing(null);
+    }
     if (!!it.inside !== inside) return;
     if (sitState) {
       if (sitState.it === it) standUp();
@@ -9361,6 +10343,16 @@
     if (!pPicnic && aPicnic) {
       if (px < 19) pts.push([19, 1]);
       pts.push([25, -5], [28.3, -9.2]);
+    }
+    // Dermaga mancing dicapai menyusuri tepi selatan danau, dan
+    // keluar dermaga lewat koridor yang sama — tidak memotong
+    // kolam, alas piknik, atau tebing.
+    var aDock = ax > 38 && az < -12;
+    var pDock = px > 38 && pz < -12;
+    if (aDock && !pDock) {
+      pts.push([33.9, -13.6], [36.6, -12.45], [39.6, -12.35], [40.55, -12.5]);
+    } else if (pDock && !aDock && aPicnic) {
+      pts.push([40.55, -12.5], [39.6, -12.35], [36.6, -12.45], [33.9, -13.6]);
     }
     // Ke depan rumah (kotak surat/lampu) dari samping pagar: lewat
     // titik aman di luar sudut pagar, jangan memotong sudutnya.
@@ -9630,7 +10622,20 @@
           statusText: document.getElementById('syncStatus').textContent,
           hud: document.getElementById('syncLine').textContent
         },
-        jump: jumpSeq ? { seg: jumpSeq.i, splashed: jumpSeq.splashed } : null
+        jump: jumpSeq ? { seg: jumpSeq.i, splashed: jumpSeq.splashed } : null,
+        fishing: {
+          state: fishing.state, species: fishing.species ? fishing.species.id : null,
+          album: mech.fishAlbum, total: mech.fishTotal,
+          bobX: fishing.bobX, bobZ: fishing.bobZ
+        },
+        setor: {
+          mode: dataState.mode, who: mock.who,
+          nextWeek: { faris: mock.nextWeek.faris, saiba: mock.nextWeek.saiba },
+          counts: { faris: dataState.faris, saiba: dataState.saiba },
+          total: dataState.total, submitting: dataState.submitting,
+          uncertain: !!dataState.uncertain, proofOk: mock.proofOk,
+          calendarWeek: calendarWeekRaw()
+        }
       };
     },
     sync: {
@@ -9645,6 +10650,7 @@
       parseConfig: parseFirebaseConfig
     },
     jump: function () { return startWaterfallJump(); },
+    fishingTap: function () { fishingTap(); return fishing.state; },
     mech: {
       mood: cycleMood,
       hold: function (on) { setHold(!!on); },
@@ -9715,6 +10721,8 @@
   }
   autoBtn.addEventListener('click', function () {
     walkTo = null;
+    if (typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle') endFishing(null);
     auto.on = !auto.on;
     autoBtn.classList.toggle('on', auto.on);
     autoBtn.textContent = auto.on ? 'Berhenti jalan' : 'Jalan otomatis';
@@ -9729,6 +10737,8 @@
   });
   document.getElementById('resetBtn').addEventListener('click', function () {
     stopAuto();
+    if (typeof fishing !== 'undefined' && fishing &&
+        fishing.state !== 'idle') endFishing(null);
     joyReset();
     sitState = null; sitTween = null; pendingTrigger = null; faceTarget = null;
     if (myAvatarObj()) myAvatarObj().setPose('stand');
@@ -9888,9 +10898,13 @@
         if (rvn < 0) { v.x -= wnx * rvn; v.z -= wnz * rvn; }
       }
     }
-    // Lingkaran rintangan (pohon, batu, Saiba)
+    // Lingkaran rintangan (pohon, batu, Saiba). Di koridor
+    // dermaga mancing rintangan kolam dikecualikan: pemain
+    // berdiri di atas papan, bukan di air.
+    var dockHere = onDock(p.x, p.z);
     for (var i = 0; i < obstacles.length; i++) {
       var o = obstacles[i];
+      if (o.pond && dockHere) continue;
       var dx = p.x - o.x, dz = p.z - o.z;
       var rr = o.r + 0.38;
       var dd = dx * dx + dz * dz;
@@ -9976,6 +10990,11 @@
 
       var wantX = 0, wantZ = 0, hasInput = false;
       var manualInput = ix !== 0 || iy !== 0;
+      if (manualInput && fishing.state !== 'idle' &&
+          fishing.state !== 'escaped' && !walkTo) {
+        endFishing('Mancing berhenti — jalan dulu saja, ' +
+          'dermaganya menunggu.');
+      }
       if (fadeState) {
         // Transisi pintu: Faris berhenti sebentar saat fade.
       } else if (jumpSeq) {
@@ -10053,6 +11072,25 @@
         moving = speedNow > 0.12;
       }
 
+      // --- dermaga mancing: pagar sisi + tinggi papan ---
+      if (!inside && !jumpSeq && !sitState && !sitTween) {
+        var dl = dockLocal(player.position.x, player.position.z);
+        if (dl.t > 0.3 && dl.t < 1.08 &&
+            Math.abs(dl.side) > 0.62 && Math.abs(dl.side) < 1.15) {
+          var clampedSide = dl.side < 0 ? -0.62 : 0.62;
+          player.position.x = DOCK.ax + DOCK.ux * dl.t * DOCK.len +
+            DOCK.px * clampedSide;
+          player.position.z = DOCK.az + DOCK.uz * dl.t * DOCK.len +
+            DOCK.pz * clampedSide;
+        }
+        var dockSup = dockSupportY(player.position.x, player.position.z);
+        player.position.y += (dockSup - player.position.y) *
+          Math.min(1, dt * 10);
+        if (Math.abs(dockSup - player.position.y) < 0.01) {
+          player.position.y = dockSup;
+        }
+      }
+
       // --- interior: ikuti lantai/tangga; pintu depan & foyer ---
       if (inside && !sitState && !sitTween) {
         var supportY = interiorSupportY(
@@ -10123,7 +11161,10 @@
             : px2 < -1.6 ? 'Ruang Keluarga'
             : px2 > 4.4 ? 'Tangga Runner Merah' : 'Foyer';
       } else {
-        spot = dGarden < 13 ? 'Taman Barat Daya'
+        var dDock = Math.hypot(player.position.x - DOCK.standX,
+          player.position.z - DOCK.standZ);
+        spot = dDock < 4.2 ? 'Dermaga Mancing'
+          : dGarden < 13 ? 'Taman Barat Daya'
           : dPicnic < 13 ? 'Piknik Timur Laut'
           : dHouse < 16.5 ? 'Rumah Up' : 'Jalan Setapak';
       }
@@ -10156,6 +11197,9 @@
 
       // --- Mekanik berdua (tahap 11): jam WIB, musim, taman, Saiba ---
       updateMechanics(dt);
+
+      // --- Mancing dermaga danau (0.03) ---
+      updateFishing(dt);
 
       // --- Sinkron dua HP (tahap 13): posisi pasangan & publish ---
       updateSync(dt);
